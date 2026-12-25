@@ -52,6 +52,14 @@ const GAMES: Card[] = [
     blurb: 'Play the unbeatable minimax computer. Good luck.',
     tags: ['minimax', 'AI'],
   },
+  {
+    to: '/kapuluan/index.html',
+    emoji: '🌋',
+    title: 'Kapuluan',
+    blurb: 'Fly over a 3D Philippines. Find its food, peaks, peoples and landmarks.',
+    tags: ['3D map', 'learn'],
+    external: true,
+  },
 ];
 
 const TOOLS: Card[] = [

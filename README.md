@@ -18,6 +18,9 @@ Small browser games and puzzle solvers, deployed to GitHub Pages at
 
 - `/poop-patrol/index.html` — splat-em-up, inspired by Damn Birds
 - `/bro-squad/index.html` — twin-stick roguelite, inspired by Gun Bros
+- `/kapuluan/index.html` — 3D map for learning about the Philippines: food, mountains, peoples,
+  engineering. Three.js comes from jsDelivr and photos from Wikimedia, so it needs a connection.
+  `engine/data/photos.js` holds the credit for each photo; a photo without an entry does not show.
 
 Game logic lives in [src/games/](src/games/) as plain TypeScript modules with no React
 imports, so it's unit-testable on its own — that's where the tests are.
