@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapuluan: 3D exploration maps of the Philippines</title>
+<link rel="stylesheet" href="engine/engine.css">
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="labels"></div>
+<div id="tip"></div>
+<div id="boot">Loading the map...</div>
+
+<div id="top">
+  <nav id="topics" aria-label="Map topic"></nav>
+  <div id="brand"><b>Kapuluan</b><span></span></div>
+  <input id="search" type="search" aria-label="Search this map" autocomplete="off" spellcheck="false">
+  <div id="results"></div>
+  <div id="tools"></div>
+</div>
+
+<div id="hint">
+  <div class="mouse">
+  <b>W A S D</b> or arrows: pan &nbsp; <b>Q E</b>: rotate<br>
+  <b>R F</b> or wheel: zoom &nbsp; <b>Z X</b>: tilt<br>
+  <b>Drag</b>: pan &nbsp; <b>Right-drag</b>: rotate and tilt<br>
+  <b>Click</b> the map &nbsp; <b>Space</b>: reset &nbsp; <b>Esc</b>: close
+  </div>
+  <div class="touch"><b>Drag</b>: pan<br><b>Two fingers</b>: zoom and rotate<br><b>Tap</b> the map to open a place</div>
+  <button id="hint-x" aria-label="Dismiss controls hint">&times;</button>
+</div>
+<div id="credit">Map: NAMRIA / PSA, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, NOAA, USGS. <button id="credit-open">All credits</button></div>
+
+<dialog id="credits" aria-labelledby="credits-title">
+  <form method="dialog"><button aria-label="Close credits">&times;</button></form>
+  <h2 id="credits-title">Credits</h2>
+  <p>Kapuluan is a map for learning. Places and outlines are approximate. The Sources list on each page shows where its text comes from.</p>
+  <h3>Map data</h3>
+  <ul>
+    <li>Region boundaries: NAMRIA and PSA, through OCHA COD-AB, <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener">CC BY 3.0 IGO</a>. Simplified for this map. From <a href="https://github.com/faeldon/philippines-json-maps" target="_blank" rel="noopener">philippines-json-maps</a>, copyright (c) James Faeldon, <a href="https://github.com/faeldon/philippines-json-maps/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.</li>
+    <li>Shapes of roads, bridges, dams and other works: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</li>
+    <li>Terrain and sea depth: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Mapzen, on AWS). Resampled, with heights exaggerated. Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric Administration. Global GMTED2010 and SRTM terrain data: courtesy of the U.S. Geological Survey. See the <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">full list of terrain sources</a>.</li>
+    <li>3D drawing: <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a>, MIT License.</li>
+  </ul>
+  <h3>Photos</h3>
+  <p>From Wikimedia Commons and Wikipedia. The map crops them to fit.</p>
+  <ul id="photo-credits"></ul>
+</dialog>
+
+<aside id="sidebar" aria-live="polite">
+  <div id="sb-bar">
+    <button id="sb-back" hidden>&larr; Back</button>
+    <button id="sb-close" aria-label="Close panel">&times;</button>
+  </div>
+  <div id="sb-body"></div>
+</aside>
+
+<!-- Plain classic scripts, no bundler: this page works when double-clicked (file://) and over http. -->
+<script src="engine/data/regions.js"></script>
+<script src="engine/data/terrain.js"></script>
+<script src="engine/data/photos.js"></script>
+<script>
+  // If the engine never starts (offline, CDN blocked), say so instead of a blank page.
+  setTimeout(function () {
+    var b = document.getElementById('boot');
+    if (b && !b.classList.contains('done')) b.textContent = 'Still loading... If this stays, check your connection: Three.js comes from cdn.jsdelivr.net.';
+  }, 9000);
+</script>
+<script src="engine/engine.js"></script>
+<script src="engine/modes/regions.js"></script>
+<script src="engine/modes/points.js"></script>
+<script src="engine/modes/pins.js"></script>
+<!-- Each topic.js must follow its own data file: the data files share the TOPIC and TOPIC_DATA globals. -->
+<script src="lasa/data/food.js"></script>
+<script src="lasa/topic.js"></script>
+<script src="bundok/data/bundok.js"></script>
+<script src="bundok/topic.js"></script>
+<script src="katutubo/data/katutubo.js"></script>
+<script src="katutubo/topic.js"></script>
+<script src="likha/data/likha.js"></script>
+<script src="likha/topic.js"></script>
+<script>Kapuluan.start();</script>
+</body>
+</html>
