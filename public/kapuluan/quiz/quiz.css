@@ -21,6 +21,10 @@
   #brand { font-size: 13px; opacity: .92; white-space: nowrap; }
   #brand b { font: 700 22px/1 Georgia, "Times New Roman", serif; letter-spacing: .5px; }
 
+  /* opens in a new tab, so a round that is not finished stays open */
+  #foot { padding-top: 4px; text-align: center; }
+  #foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #cfe0d8; font-size: 13px; }
+
   /* topic colours: a dark shade each, all readable under white text */
   .t-mixed { --tc: #7a4d12; } .t-lasa { --tc: #a8371a; } .t-bundok { --tc: #2c6a38; } .t-katutubo { --tc: #6b3f8f; } .t-likha { --tc: #1c5f8c; }
 
