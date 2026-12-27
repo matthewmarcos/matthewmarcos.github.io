@@ -129,7 +129,7 @@
         "Mount Batolusong, on the west side of this valley, can be closed: guide sites did not agree in December 2026. Ask before you add it.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
-      "map": "The line joins the mapped ridge path and the mapped creek path. Guides describe the same idea, up one side and down the other, but the exact paths can be different. A guide site gives 10 km for its route. The satellite pictures from 2024 to 2026 show a dirt road across the north side of the mountain. OpenStreetMap does not have this road, and it can change the path there. Do not use this map for navigation.",
+      "map": "The line joins the mapped ridge path and the mapped creek path. Guides describe the same idea, up one side and down the other, but the exact paths can be different. A guide site gives 10 km for its route. The satellite pictures from 2024 to 2026 show a dirt road that crosses the north side and follows a part of the upper ridge. OpenStreetMap does not have this road, and it can change the path there. Do not use this map for navigation.",
       "sources": [
         {
           "title": "Mt. Mapalad guide, Hike to Mountains (2022)",
@@ -230,7 +230,7 @@
       "rank": 4,
       "shape": "loop",
       "top": "Mount Maynoba",
-      "look": { "heading": 0, "pitch": 54 },
+      "look": { "heading": 262, "pitch": 56 },
       "via": [
         { "at": [121.3418832, 14.6637235], "name": "Cayabu", "kind": "start" },
         { "at": [121.3323, 14.6678], "name": "Mount Cayabu", "kind": "peak" },
