@@ -1,6 +1,7 @@
 /* Lasa: a food map. Regions are the items, dishes live inside each region (data/food.js). */
-Kapuluan.topic({
-  slug: 'lasa',
+Kapuluan.overlay({
+  slug: 'lasa', bases: ['philippines'], group: 'people', icon: 'bowl',
+  data: 'lasa/data/food.js',
   title: 'Lasa', tab: 'Food', subtitle: 'a 3D food map of the Philippines',
   searchHint: 'Search dishes (try: lechon, batchoy)',
   mode: 'regions',

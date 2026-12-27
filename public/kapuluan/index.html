@@ -56,30 +56,23 @@
   <div id="sb-body"></div>
 </aside>
 
-<!-- Plain classic scripts, no bundler: this page works when double-clicked (file://) and over http. -->
-<script src="engine/data/regions.js"></script>
-<script src="engine/data/terrain.js"></script>
-<script src="engine/data/photos.js"></script>
-<script>
-  // If the engine never starts (offline, CDN blocked), say so instead of a blank page.
-  setTimeout(function () {
-    var b = document.getElementById('boot');
-    if (b && !b.classList.contains('done')) b.textContent = 'Still loading... If this stays, check your connection: Three.js comes from cdn.jsdelivr.net.';
-  }, 9000);
-</script>
-<script src="engine/engine.js"></script>
+<!-- Plain classic scripts, no bundler: this page works when double-clicked (file://) and over http.
+     Data files are not listed here: the engine loads the ones that the open map needs. -->
+<script src="engine/kit.js"></script>
+<script src="engine/registry.js"></script>
+<script src="engine/panel.js"></script>
+<script src="engine/sky.js"></script>
+<script src="engine/grounds/regions.js"></script>
 <script src="engine/modes/regions.js"></script>
 <script src="engine/modes/points.js"></script>
 <script src="engine/modes/pins.js"></script>
-<!-- Each topic.js must follow its own data file: the data files share the TOPIC and TOPIC_DATA globals. -->
-<script src="lasa/data/food.js"></script>
+<script src="engine/engine.js"></script>
+<script src="bases/philippines/base.js"></script>
 <script src="lasa/topic.js"></script>
-<script src="bundok/data/bundok.js"></script>
 <script src="bundok/topic.js"></script>
-<script src="katutubo/data/katutubo.js"></script>
 <script src="katutubo/topic.js"></script>
-<script src="likha/data/likha.js"></script>
 <script src="likha/topic.js"></script>
+<script src="ui/shell.js"></script>
 <script>Kapuluan.start();</script>
 </body>
 </html>

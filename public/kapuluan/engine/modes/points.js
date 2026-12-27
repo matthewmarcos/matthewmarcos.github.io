@@ -1,28 +1,30 @@
-/* Mode "points": one marker per item, optionally with a real line or area shape draped on the terrain.
+/* Mode "points": one marker per item, or a real line or area shape draped on the ground (routes, bridges, islands, straits).
    Used by Bundok (cones plus range outlines) and Likha (cones plus lines and polygons).
    Items come from cfg.items (the file's TOPIC_DATA), the topic from cfg.topic (TOPIC). Hooks in cfg.points change wording only. */
 (function () {
+'use strict';
+const { esc, clamp, refine, layoutLabels, searchItems, onDate } = Kapuluan.kit;
 Kapuluan.modes.points = function (K, cfg) {
-const { THREE, scene, camera, canvas, byId, $, esc, clamp, damp, DEG, MAX_D, MIN_D, cur, goal, flyTo, fwd, rgt, kmX, kmZ, surfaceY, ui, tip } = K;
+const { THREE, scene, camera, byId, damp, DEG, cur, frame, lonX, latZ, unitsPerKm, surfaceY, ui } = K;
 const PC = cfg.points || {};
 const statText = PC.stat || ((it) => it.stat || '');
 const tipHTML = PC.tip || ((it) => esc(it.name) + ' &middot; ' + esc(it.stat || it.cat.short || it.cat.label));
 const searchSub = PC.searchSub || ((it) => esc(it.cat.short || it.cat.label) + (it.regionName ? ' &middot; ' + esc(it.regionName) : ''));
-const frameDist = PC.frameDist || ((it) => (it.sbox ? Math.max(it.sbox.w, it.sbox.h) * 2.4 + 30 : 70));
+const frameDist = PC.frameDist || ((it) => (it.sbox ? Math.max(it.sbox.w, it.sbox.h) / unitsPerKm * 2.4 + 30 : 70)); // km
 const listHint = PC.listHint || 'a shape';
 const _v = new THREE.Vector3();
-let hoverId = -1, time = 0;
+let hoverId = -1;
 
 const TOPIC = cfg.topic, catById = {};
 TOPIC.categories.forEach((c) => (catById[c.id] = c));
 const items = cfg.items.map((d, i) => {
-  const x = kmX(d.lon), z = kmZ(d.lat), y = surfaceY(x, z);
+  const x = lonX(d.lon), z = latZ(d.lat), y = surfaceY(x, z);
   return { ...d, i, x, z, y, pos: new THREE.Vector3(x, y, z), hover: 0, sel: 0, cat: catById[d.category] || TOPIC.categories[0],
-    regionName: (byId[d.region] || {}).name || '' };
+    regionName: byId ? (byId[d.region] || {}).name || '' : d.province || '' };
 });
 const itemById = {}; items.forEach((it) => (itemById[it.id] = it));
-let selected = -1, catFilter = null, dim = 0;
-const catOn = (it) => !catFilter || it.category === catFilter;
+let selected = -1, catFilter = null, dim = 0, date = null;
+const catOn = (it) => (!catFilter || it.category === catFilter) && onDate(it, date);
 
 const coneGeo = new THREE.ConeGeometry(0.5, 1, 14, 1).translate(0, 0.5, 0);
 const cones = new THREE.InstancedMesh(coneGeo, new THREE.MeshBasicMaterial({ fog: false, toneMapped: false }), items.length);
@@ -45,7 +47,6 @@ function makeGlow() {
   return { group, ring, ringMat, beam, beamMat };
 }
 const glowSel = makeGlow(), glowHov = makeGlow();
-
 
 /* ---------------- shapes: lines and areas that take their real form, draped on the terrain ---------------- */
 const SHAPE_COL = { casing: new THREE.Color(0x2a1809), gold: new THREE.Color(0xffc545), hot: new THREE.Color('#fff2c4') };
@@ -113,7 +114,7 @@ function ribbonGeometry(paths, closed) {
   g.setIndex(idx);
   return g;
 }
-/* triangulate a ring and split long edges so the fill follows the terrain */
+/* triangulate a ring and split long edges so the fill follows the ground */
 function fillGeometry(rings) {
   const P = [], I = [];
   for (const ring of rings) {
@@ -125,30 +126,7 @@ function fillGeometry(rings) {
   let xmin = 1e9, xmax = -1e9, zmin = 1e9, zmax = -1e9;
   for (let k = 0; k < P.length; k += 2) { xmin = Math.min(xmin, P[k]); xmax = Math.max(xmax, P[k]); zmin = Math.min(zmin, P[k + 1]); zmax = Math.max(zmax, P[k + 1]); }
   const maxEdge = clamp(Math.max(xmax - xmin, zmax - zmin) / 14, 0.5, 4);
-  let tris = I;
-  for (let pass = 0; pass < 8; pass++) {
-    const mid = new Map(); let any = false;
-    const ek = (a, b) => (a < b ? a * 4194304 + b : b * 4194304 + a);
-    const split = (a, b) => {
-      const dx = P[2 * a] - P[2 * b], dz = P[2 * a + 1] - P[2 * b + 1];
-      if (dx * dx + dz * dz <= maxEdge * maxEdge) return -1;
-      const k = ek(a, b); let m = mid.get(k);
-      if (m === undefined) { m = P.length / 2; P.push((P[2 * a] + P[2 * b]) / 2, (P[2 * a + 1] + P[2 * b + 1]) / 2); mid.set(k, m); any = true; }
-      return m;
-    };
-    const out = [];
-    for (let t = 0; t < tris.length; t += 3) {
-      const a = tris[t], b = tris[t + 1], c = tris[t + 2];
-      const ab = split(a, b), bc = split(b, c), ca = split(c, a);
-      if (ab < 0 && bc < 0 && ca < 0) { out.push(a, b, c); continue; }
-      // 1-to-4 split, with any unsplit edge midpoint created on demand so the mesh stays conforming
-      const mk = (u, v, m) => (m >= 0 ? m : (() => { const k = ek(u, v); let q = mid.get(k); if (q === undefined) { q = P.length / 2; P.push((P[2 * u] + P[2 * v]) / 2, (P[2 * u + 1] + P[2 * v + 1]) / 2); mid.set(k, q); } return q; })());
-      const m1 = mk(a, b, ab), m2 = mk(b, c, bc), m3 = mk(c, a, ca);
-      out.push(a, m1, m3, m1, b, m2, m3, m2, c, m1, m2, m3);
-    }
-    tris = out;
-    if (!any) break;
-  }
+  const tris = refine(P, I, maxEdge, 8);
   const pos = [];
   for (let v = 0; v < P.length / 2; v++) pos.push(P[2 * v], surfaceY(P[2 * v], P[2 * v + 1]) + 0.35, P[2 * v + 1]);
   const g = new THREE.BufferGeometry();
@@ -159,7 +137,7 @@ function fillGeometry(rings) {
 items.forEach((it) => {
   const sh = it.shape; if (!sh || !sh.parts || !sh.parts.length) { it.shape = null; return; }
   const closed = sh.type === 'polygon';
-  const km = sh.parts.map((p) => p.map((c) => [kmX(c[0]), kmZ(c[1])]));
+  const km = sh.parts.map((p) => p.map((c) => [lonX(c[0]), latZ(c[1])]));
   const dense = km.map((p) => densify(p, closed, closed ? 1.5 : 1.0));
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
   for (const p of km) for (const c of p) { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); z0 = Math.min(z0, c[1]); z1 = Math.max(z1, c[1]); }
@@ -180,7 +158,7 @@ items.forEach((it) => {
   const pts = [];
   for (let k = 0; k < it.outline.length - 1; k++) {
     const a = it.outline[k], b = it.outline[k + 1];
-    const ax = kmX(a[0]), az = kmZ(a[1]), bx = kmX(b[0]), bz = kmZ(b[1]);
+    const ax = lonX(a[0]), az = latZ(a[1]), bx = lonX(b[0]), bz = latZ(b[1]);
     const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 6));
     for (let s = 0; s < n; s++) {
       const t0 = s / n, t1 = (s + 1) / n, x0 = ax + (bx - ax) * t0, z0 = az + (bz - az) * t0, x1 = ax + (bx - ax) * t1, z1 = az + (bz - az) * t1;
@@ -202,20 +180,6 @@ items.forEach((it) => {
   it.el = el; it.lw = 0; it.lh = 0;
 });
 function measureLabels() { items.forEach((it) => { it.lw = it.el.offsetWidth; it.lh = it.el.offsetHeight; }); }
-
-/* ---- framing ---- */
-function frameItem(it) {
-  const heading = goal.heading, pitch = 50 * DEG;
-  const sideOpen = innerWidth >= 760;
-  const dist = clamp(it.frame || frameDist(it), MIN_D, MAX_D);
-  const kpp = (2 * dist * Math.tan(camera.fov * DEG / 2)) / innerHeight;
-  const [rx, rz] = rgt(heading), [fx, fz] = fwd(heading);
-  let tx = it.x, tz = it.z;
-  if (it.sbox) { tx = it.sbox.cx; tz = it.sbox.cz; }
-  if (sideOpen) { tx += rx * 210 * kpp; tz += rz * 210 * kpp; }          // keep the feature left of the sidebar
-  else { const f = (innerHeight * 0.2) * kpp / Math.cos(pitch); tx -= fx * f; tz -= fz * f; } // above the bottom sheet
-  flyTo({ tx, tz, dist, pitch, heading });
-}
 
 const markerPx = (it) => 2 * camera.position.distanceTo(it.pos) * Math.tan(camera.fov * DEG / 2) / innerHeight; // km per pixel at the marker
 /* screen-space picking: markers within 24 px, lines within 11 px, areas when the pointer is inside or within 8 px of the edge */
@@ -275,23 +239,22 @@ function pick(x, y) {
 }
 
 /* ---- selection ---- */
-let currentView = null;
+let inList = false;
 function selectItem(id) {
   const it = itemById[id]; if (!it) return;
-  selected = it.i;
-  frameItem(it);
+  selected = it.i; inList = false;
+  frame(it.sbox ? it.sbox.cx : it.x, it.sbox ? it.sbox.cz : it.z, (it.frame || frameDist(it)) * K.closeUp, 0.22); // the filter chips make the header tall
   ui.open();
-  showItem(it);
+  const stat = statText(it);
+  ui.showItem(it, { sections: TOPIC.sections, meta: `${catChip(it.cat)}${stat ? `<span>${esc(stat)}</span>` : ''}${it.regionName ? `<span>${esc(it.regionName)}</span>` : ''}` });
+  K.selected(it);
 }
-function deselect() { selected = -1; currentView = null; ui.close(); }
-function openList() { ui.open(); showList(); }
+function deselect() { selected = -1; inList = false; ui.close(); K.selected(null); }
 function hover(h) {
-  if (h == null) h = -1;   // the core passes null for "nothing"
+  if (h == null) h = -1;   // the engine passes null for "nothing"
   if (h === hoverId) return;
   hoverId = h;
-  canvas.style.cursor = h >= 0 ? 'pointer' : 'default';
-  tip.innerHTML = h >= 0 ? tipHTML(items[h]) : '';
-  tip.style.opacity = h >= 0 ? 1 : 0;
+  K.showTip(h >= 0 ? tipHTML(items[h]) : '');
 }
 function click(x, y) { const hit = pick(x, y); if (hit >= 0) selectItem(items[hit].id); else deselect(); }
 
@@ -306,57 +269,33 @@ function setFilter(id) {
   catFilter = catFilter === id ? null : id;
   if (selected >= 0 && !catOn(items[selected])) deselect();
   renderCats();
-  if (currentView && currentView.type === 'list') showList();
+  if (inList) showList();
 }
 catsEl.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.list) openList(); else setFilter(b.dataset.cat);
+  if (b.dataset.list) showList(); else setFilter(b.dataset.cat);
 });
 renderCats();
 
-/* ---- sidebar ---- */
+/* ---- list page ---- */
 const catChip = (c) => `<span class="cat"><i style="background:${esc(c.color)}"></i>${esc(c.short || c.label)}</span>`;
 function showList() {
-  currentView = { type: 'list' };
-  ui.sbBack.hidden = true;
+  inList = true;
+  ui.open();
   const list = byRank.filter(catOn);
-  ui.sbBody.innerHTML = `
+  ui.show(`
     <div class="eyebrow">${esc(TOPIC.title)}</div>
     <h1 class="rname">${catFilter ? esc(catById[catFilter].label) + 's' : 'All ' + esc(TOPIC.itemNounPlural)}</h1>
     <p class="intro">${list.length} ${esc(list.length === 1 ? TOPIC.itemNoun : TOPIC.itemNounPlural)}, most important first. Click a card or ${listHint} on the map.</p>
-    <div class="grid">${list.map((d) => `
-      <button class="card" data-id="${esc(d.id)}">${ui.photoHTML(d, '')}
-        <div class="ct"><div class="nm">${esc(d.name)}</div><div class="hk">${esc(d.hook)}</div>${catChip(d.cat)}</div></button>`).join('')}</div>`;
-  ui.sbBody.scrollTop = 0;
-  ui.observePhotos();
-  ui.sbBody.querySelectorAll('.card').forEach((c) => (c.onclick = () => selectItem(c.dataset.id)));
-}
-function showItem(d) {
-  currentView = { type: 'item', id: d.id };
-  ui.sbBack.hidden = false;
-  const stat = statText(d);
-  ui.sbBody.innerHTML = `
-    ${ui.photoHTML(d, 'big')}
-    <div class="credit" id="credit-line"></div>
-    ${d.placeholder ? '<div class="ph-note">Placeholder entry. Verified content comes in the next phase.</div>' : ''}
-    <h1 class="dname">${esc(d.name)}</h1>
-    ${d.local ? `<p class="local">${esc(d.local)}</p>` : ''}
-    <div class="meta">${catChip(d.cat)}${stat ? `<span>${esc(stat)}</span>` : ''}${d.regionName ? `<span>${esc(d.regionName)}</span>` : ''}</div>
-    ${TOPIC.sections.map((s) => ui.sectionHTML(s, d)).join('')}
-    ${ui.sourcesHTML(d.sources)}`;
-  ui.sbBody.scrollTop = 0;
-  ui.loadBigPhoto(d);
+    ${ui.cardsHTML(list, (d) => catChip(d.cat))}`, { onCard: selectItem });
 }
 
 /* ---- search ---- */
 items.forEach((it) => (it.hay = [it.name, it.local, it.regionName, it.province, it.hook, it.cat.label].join(' ').toLowerCase()));
-function search(q) {
-  const sw = (it) => (it.name.toLowerCase().startsWith(q) ? 0 : 1);
-  return items.filter((e) => e.hay.includes(q)).sort((a, b) => sw(a) - sw(b) || a.rank - b.rank).slice(0, 8).map((e) => ({
-    name: e.name, sub: searchSub(e),
-    choose: () => { if (catFilter && !catOn(e)) setFilter(catFilter); selectItem(e.id); },
-  }));
-}
+const search = (q) => searchItems(items, q, (it) => it.name, (a, b) => a.rank - b.rank).map((e) => ({
+  name: e.name, sub: searchSub(e),
+  choose: () => { if (catFilter && !catOn(e)) setFilter(catFilter); selectItem(e.id); },
+}));
 
 /* ---- per frame ---- */
 const mObj = new THREE.Object3D(), mCol = new THREE.Color(), HOTW = new THREE.Color('#fff2c4'), SELC = new THREE.Color('#ffc545');
@@ -412,29 +351,22 @@ function updateLabels() {
   const frac = 0.14 + 0.86 * clamp(Math.log(2000 / cur.dist) / Math.log(2000 / 220), 0, 1);
   const limit = Math.ceil(frac * items.length);
   const order = items.slice().sort((a, b) => (b.i === selected) - (a.i === selected) || (b.i === hoverId) - (a.i === hoverId) || a.order - b.order);
-  const placed = [];
-  const sbw = document.body.classList.contains('sb-open') && W >= 760 ? 420 : 0;
-  for (const it of order) {
-    const off = markerPx(it) * 15 * (it.shape ? 0.6 : 1.9);
-    _v.set(it.x, it.y + off, it.z).project(camera);
+  layoutLabels(order, (it) => {
+    if (!catOn(it) || !(it.order < limit || it.i === selected || it.i === hoverId)) return null;
+    _v.set(it.x, it.y + markerPx(it) * 15 * (it.shape ? 0.6 : 1.9), it.z).project(camera);
     const x = (_v.x * 0.5 + 0.5) * W, y = (-_v.y * 0.5 + 0.5) * H - 14;
-    let show = catOn(it) && (it.order < limit || it.i === selected || it.i === hoverId) && _v.z < 1 && x > 0 && x < W - sbw && y > 0 && y < H;
-    if (show) {
-      const hw = it.lw / 2 + 4, hh = it.lh / 2 + 2;
-      for (const p of placed) if (Math.abs(p.x - x) < hw + p.hw && Math.abs(p.y - y) < hh + p.hh) { show = false; break; }
-      if (show) placed.push({ x, y, hw, hh });
-    }
-    it.el.style.opacity = show ? 1 : 0;
-    if (show) it.el.style.transform = `translate(${(x - it.lw / 2).toFixed(1)}px, ${(y - it.lh / 2).toFixed(1)}px)`;
-    it.el.classList.toggle('sel', it.i === selected);
-  }
+    return _v.z < 1 && K.onScreen(x, y) ? { x: x - it.lw / 2, y: y - it.lh / 2 } : null;
+  }, (it) => (it.el.style.opacity = 0), (it) => (it.el.style.opacity = 1));
+  for (const it of items) it.el.classList.toggle('sel', it.i === selected);
 }
 
 return {
-  pick, hover, click, deselect, back: () => showList(), continuousPick: true,
-  search, searchNone: PC.searchNone || 'Nothing found.', update, updateLabels, measureLabels,
+  pick, hover, click, deselect, back: showList, showList, setFilter, continuousPick: true,
+  setTime(iso) { date = iso; if (selected >= 0 && !catOn(items[selected])) deselect(); if (inList) showList(); },
+  legend: () => ({ kind: 'category', items: TOPIC.categories.map((c) => ({ id: c.id, label: c.label, color: c.color, on: !catFilter || catFilter === c.id })) }),
+  search, searchNone: PC.searchNone, update, updateLabels, measureLabels,
   resize: (w, h) => shapeRes.value.set(w, h),
-  api: { selectItem, deselect, items, setFilter, openList, glowSel, get selected() { return selected; }, get hover() { return hoverId; } },
+  api: { selectItem, deselect, items, setFilter, openList: showList, glowSel, get selected() { return selected; }, get hover() { return hoverId; } },
 };
 };
 })();
