@@ -1,6 +1,6 @@
 /* Kapuluan engine: one renderer, one camera rig and one input loop. It opens a base map with an overlay on it.
    Classic scripts (no ES modules), so the page works when index.html is double-clicked from file://.
-   Three.js is pulled in with a dynamic import() from jsDelivr, which browsers allow from file://.
+   Three.js is a classic script too: engine/vendor/three.js sets window.THREE. See tools/kapuluan/build_three.mjs.
 
    What the page can use:
      Kapuluan.bases, Kapuluan.overlays      the definitions (engine/registry.js)
@@ -14,7 +14,6 @@
    Events on document: kapuluan:loading, kapuluan:change, kapuluan:ready (first picture), kapuluan:error, kapuluan:select, kapuluan:camera */
 (function () {
 'use strict';
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
 const { clamp, plane, decodeTerrain, heightReader } = Kapuluan.kit;
 const $ = (s) => document.querySelector(s);
 const damp = (k, dt) => 1 - Math.exp(-k * dt);
@@ -30,9 +29,10 @@ Kapuluan.mode = null;
 Kapuluan.start = async function start() {
 const photos = Kapuluan.loadScript('engine/data/photos.js');
 photos.catch(() => {}); // reported below
-let THREE;
-try { THREE = await import(THREE_URL); } catch (e) { emit('error', { message: 'Three.js did not load from cdn.jsdelivr.net. Check your connection.' }); throw e; }
-try { await photos; } catch (e) { emit('error', { message: e.message }); throw e; }
+const three = Kapuluan.loadScript('engine/vendor/three.js');
+three.catch(() => {}); // reported below
+try { await three; await photos; } catch (e) { emit('error', { message: e.message }); throw e; }
+const THREE = window.THREE;
 
 /* ---------------- renderer ---------------- */
 const canvas = $('#view');

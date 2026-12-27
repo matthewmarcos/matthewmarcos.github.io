@@ -29,8 +29,7 @@ Kapuluan.CREDITS = [
       changes: 'Resampled from 30 m to 83 m. Tall buildings on flat ground are removed. Heights are drawn 2.5 times higher than they are.' },
   ] },
   { title: 'Software in the page', items: [
-    { name: 'Three.js', by: '\u00a9 2010-2026 three.js authors', url: 'https://threejs.org', license: 'MIT License', licenseUrl: 'https://github.com/mrdoob/three.js/blob/dev/LICENSE', changes: 'Draws all 3D. It loads from jsDelivr.' },
-    { name: 'jsDelivr', by: 'jsDelivr', url: 'https://www.jsdelivr.com', changes: 'Delivers Three.js to your browser.' },
+    { name: 'Three.js', by: '\u00a9 2010-2026 three.js authors', url: 'https://threejs.org', license: 'MIT License', licenseUrl: 'https://github.com/mrdoob/three.js/blob/dev/LICENSE', changes: 'Draws all 3D. Version 0.187.0, made into one file for this site.' },
     { name: 'GitHub Pages', by: 'GitHub', url: 'https://pages.github.com', changes: 'Hosts this site.' },
   ] },
   { title: 'Tools that made the data', items: [
