@@ -203,7 +203,7 @@ Kapuluan.createSky = function ({ THREE, scene, renderer, base, bounds, center })
 
   return {
     U, patch, set, state, options: { hours: [5, 19], weather: Object.keys(WEATHER) },
-    /* Draw the shadows again only when the sun moves. Not for a ground that lifts its land. */
+    /* Draw the shadows again only when the sun moves. A ground that lifts its land calls this after each move. */
     still() { sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true; },
     reflect(mat, intensity) { reflectors.push(mat); mat.envMap = env.texture; mat.envMapIntensity = intensity; },
     update(time, dist, camera) {

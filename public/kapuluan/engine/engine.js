@@ -26,10 +26,15 @@ const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-redu
 Kapuluan.state = { base: null, overlay: null };
 Kapuluan.mode = null;
 
+/* the files that a base map needs before it can open */
+const baseFiles = (base) => [base.terrain, base.regions, ...(base.pictures || [])].filter((f) => f && f.file && !f.late).map((f) => f.file);
+
 Kapuluan.start = async function start() {
 const photos = Kapuluan.loadScript('engine/data/photos.js');
 photos.catch(() => {}); // reported below
 const three = Kapuluan.loadScript('engine/vendor/three.js');
+// ask for the first base map now, so that it comes at the same time as the code. Not the overlay: those files share one global name.
+for (const f of baseFiles(Kapuluan.bases.find((b) => b.slug === Kapuluan.parseHash(location.hash).base))) Kapuluan.loadScript(f).catch(() => {}); // createWorld reports it
 three.catch(() => {}); // reported below
 try { await three; await photos; } catch (e) { emit('error', { message: e.message }); throw e; }
 const THREE = window.THREE;
@@ -114,7 +119,7 @@ Kapuluan.view = {
 /* ---------------- base maps: each one is a scene of its own, made on first use and then kept ---------------- */
 const worlds = {};
 async function createWorld(base) {
-  await Promise.all([base.terrain, base.regions, ...(base.pictures || [])].filter((f) => f && f.file && !f.late).map((f) => Kapuluan.loadScript(f.file)));
+  await Promise.all(baseFiles(base).map(Kapuluan.loadScript));
   const { lonX, latZ } = plane(base), u = base.unitsPerKm, m = base.margin * u, a = base.area;
   const west = lonX(a.west), east = lonX(a.east), north = latZ(a.north), south = latZ(a.south);
   const BOUNDS = { minX: west - m, maxX: east + m, minZ: north - m, maxZ: south + m };
@@ -322,8 +327,28 @@ function update(dt) {
   moving = !still;
 }
 
+/* While nobody touches the map, only the clouds and the sea move, and slowly: fewer pictures look the same and save the battery.
+   The browser itself stops the loop while the tab is hidden. */
+const AWAKE = 1500, IDLE_FPS = 20, RAIN_FPS = 30;
+let touched = performance.now();
+for (const name of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'input', 'resize']) addEventListener(name, () => { touched = performance.now(); }, { capture: true, passive: true });
+const busy = (now) => moving || fly || keys.size || drag || pinch || now - touched < AWAKE;
+
+/* A phone that cannot draw 25 pictures a second while the map moves gets fewer pixels, one step at a time. */
+let slow = 0, counted = 0;
+function easeOff(ms) {
+  counted++; if (ms > 40) slow++;
+  if (counted < 40) return;
+  const ratio = renderer.getPixelRatio();
+  if (slow > 30 && ratio > 1.25) { renderer.setPixelRatio(ratio > 1.5 ? 1.5 : 1.25); resize(); }
+  slow = counted = 0;
+}
+
 function draw(now) {
   requestAnimationFrame(draw);
+  const active = busy(now), gap = now - last;
+  if (!active && !firstFrame && gap < 1000 / (world.sky.state.weather === 'rain' ? RAIN_FPS : IDLE_FPS) - 4) return;
+  if (moving && gap < 500) easeOff(gap);
   const dt = Math.min((now - last) / 1000, 0.1); last = now; time += dt;
   update(dt);
   const dragging = drag && drag.moved;

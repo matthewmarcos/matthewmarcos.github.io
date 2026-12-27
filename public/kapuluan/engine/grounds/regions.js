@@ -159,8 +159,16 @@ window[base.regions.name].forEach((r, i) => {
   regions.push(obj); byId[r.id] = obj;
 });
 
+let lifted = NaN;
 return {
   regions, byId, meshes, proxies,
+  /* The shadows are half of the work of a picture, so draw them again only while a region moves up or down. */
+  update() {
+    let now = 0;
+    for (let i = 0; i < meshes.length; i++) now += meshes[i].position.y * (i + 1);
+    if (Math.abs(now - lifted) < 1e-3) return;
+    lifted = now; sky.still();
+  },
   /* The "regions" mode tints and lifts the land, so every overlay starts from a clean one. */
   reset(cfg) {
     const opacity = cfg.mode === 'regions' ? 0.8 : 0.38;
