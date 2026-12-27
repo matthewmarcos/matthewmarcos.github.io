@@ -243,7 +243,7 @@ let inList = false, listed = new Set();
 function selectItem(id) {
   const it = itemById[id]; if (!it) return;
   selected = it.i; inList = false;
-  frame(it.sbox ? it.sbox.cx : it.x, it.sbox ? it.sbox.cz : it.z, (it.frame || frameDist(it)) * K.closeUp, 0.22); // the filter chips make the header tall
+  frame(it.sbox ? it.sbox.cx : it.x, it.sbox ? it.sbox.cz : it.z, (it.frame || frameDist(it)) * K.closeUp);
   ui.open();
   const stat = statText(it);
   ui.showItem(it, { sections: TOPIC.sections, meta: `${catChip(it.cat)}${stat ? `<span>${esc(stat)}</span>` : ''}${it.regionName ? `<span>${esc(it.regionName)}</span>` : ''}` });
@@ -259,23 +259,11 @@ function hover(h) {
 function click(x, y) { const hit = pick(x, y); if (hit >= 0) selectItem(items[hit].id); else deselect(); }
 
 /* ---- category filter ---- */
-const catsEl = K.toolsEl;
-catsEl.className = 'filters';
-function renderCats() {
-  catsEl.innerHTML = TOPIC.categories.map((c) => `<button data-cat="${esc(c.id)}" class="${catFilter === c.id ? 'on' : ''}" title="${esc(c.label)}"><i style="background:${esc(c.color)}"></i>${esc(c.short || c.label)}</button>`).join('')
-    + '<button data-list="1" class="list">Browse list</button>';
-}
 function setFilter(id) {
   catFilter = catFilter === id ? null : id;
   if (selected >= 0 && !catOn(items[selected])) deselect();
-  renderCats();
   if (inList) showList();
 }
-catsEl.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.list) showList(); else setFilter(b.dataset.cat);
-});
-renderCats();
 
 /* ---- list page ---- */
 const catChip = (c) => `<span class="cat"><i style="background:${esc(c.color)}"></i>${esc(c.short || c.label)}</span>`;

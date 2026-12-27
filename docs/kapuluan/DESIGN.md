@@ -25,4 +25,4 @@ Platform: web, phone first. One look, one mode.
 ## Known gaps
 
 - There is no dark mode for the paper surfaces.
-- `engine/engine.css` still has its own colour values, and rules that the page does not use now: `#top`, `#brand`, `#quiz-link`, `#topics`, `#results`, `#hint`, `#note`, `#sky`, `.browse`, `.filters`. Remove them after the merge.
+- `engine/engine.css` still has its own colour values.

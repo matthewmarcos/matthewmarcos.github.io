@@ -89,27 +89,25 @@ function cancelFly() { if (fly) { Object.assign(goal, cur); fly = null; } }
 const nearestTurn = () => Math.round(cur.heading / (2 * Math.PI)) * 2 * Math.PI;
 function resetView() { flyTo({ ...world.home, heading: nearestTurn() }, 900); }
 
-/* What the interface covers while the panel is open. Until the page calls setPadding, these are the sizes in engine.css. */
-let given = null;
-const padding = (phoneTop = 0) => given || (innerWidth >= 760 ? { top: 0, right: 420, bottom: 0, left: 0 } : { top: innerHeight * phoneTop, right: 0, bottom: innerHeight * 0.62, left: 0 });
-Kapuluan.setPadding = (p) => { given = p && { top: 0, right: 0, bottom: 0, left: 0, ...p }; };
-/* Fly to a ground point so that it lands in the middle of the part of the screen that stays free.
-   phoneTop is the part of a phone screen that a tall header covers. It counts only until the page calls setPadding. */
-function frame(x, z, dist, phoneTop) {
-  const p = padding(phoneTop), heading = goal.heading, pitch = 50 * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
+/* What the interface covers while the panel is open. */
+let padding = { top: 0, right: 0, bottom: 0, left: 0 };
+Kapuluan.setPadding = (p) => { padding = { top: 0, right: 0, bottom: 0, left: 0, ...p }; };
+/* Fly to a ground point so that it lands in the middle of the part of the screen that stays free. */
+function frame(x, z, dist) {
+  const p = padding, heading = goal.heading, pitch = 50 * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
   const [rx, rz] = rgt(heading), [fx, fz] = fwd(heading);
   const side = (p.right - p.left) / 2 * upp, down = (p.bottom - p.top) / 2 * upp / Math.cos(pitch);
   flyTo({ tx: x + rx * side - fx * down, tz: z + rz * side - fz * down, dist: d, pitch, heading });
 }
 /* Distance at which a ground box of w by h fits the free part of the screen. */
 function distToFit(w, h) {
-  const p = padding(), pitch = 50 * DEG, tanH = Math.tan(camera.fov * DEG / 2);
+  const p = padding, pitch = 50 * DEG, tanH = Math.tan(camera.fov * DEG / 2);
   const aspect = Math.max(innerWidth - p.left - p.right, 200) / Math.max(innerHeight - p.top - p.bottom, 200);
   return Math.max((h * Math.cos(pitch) + 30) * 1.75 / (2 * tanH), (w + 30) * 1.75 / (2 * tanH * aspect));
 }
 /* true when a label at px (x, y) is on screen and not under the open panel */
 function onScreen(x, y, inset = 0) {
-  const p = document.body.classList.contains('sb-open') ? padding() : { right: 0 };
+  const p = document.body.classList.contains('sb-open') ? padding : { right: 0 };
   return x > 0 && x < innerWidth - p.right - inset && y > 0 && y < innerHeight;
 }
 
@@ -175,11 +173,11 @@ async function createWorld(base) {
   return W;
 }
 
-/* ---------------- overlays: each one draws into its own group, label layer and tools row, so switching is show and hide ---------------- */
+/* ---------------- overlays: each one draws into its own group and label layer, so switching is show and hide ---------------- */
 async function createOverlay(W, cfg) {
   const { topic, items } = await loadOverlay(cfg);
-  const own = { scene: new THREE.Group(), labelsEl: document.createElement('div'), toolsEl: document.createElement('div') };
-  W.scene.add(own.scene); $('#labels').append(own.labelsEl); $('#tools').append(own.toolsEl);
+  const own = { scene: new THREE.Group(), labelsEl: document.createElement('div') };
+  W.scene.add(own.scene); $('#labels').append(own.labelsEl);
   // The same overlay on a smaller base map shows only what lies on that map.
   const local = { ...cfg, topic, items: items && items.filter((d) => W.contains(d.lon, d.lat)) };
   const K = {
@@ -190,7 +188,7 @@ async function createOverlay(W, cfg) {
   };
   return { cfg, ...own, mode: Kapuluan.modes[cfg.mode](K, local) };
 }
-function showLayer(o, on) { o.scene.visible = on; o.labelsEl.hidden = o.toolsEl.hidden = !on; }
+function showLayer(o, on) { o.scene.visible = on; o.labelsEl.hidden = !on; }
 
 /* Keep the address equal to what is open, also after a link that failed, so that the same link works again. */
 function showHash() {

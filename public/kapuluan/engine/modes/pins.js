@@ -151,8 +151,6 @@ function showList(cat) {
     ${ui.cardsHTML(items, (d) => tagHTML(d.tag))}`, { onCard: selectItem });
   ui.body.querySelectorAll('.cats button').forEach((b) => (b.onclick = () => showList(b.dataset.cat)));
 }
-K.toolsEl.innerHTML = `<button class="browse" type="button">${esc(PC.browse || 'Browse all')}</button>`;
-K.toolsEl.firstChild.onclick = () => showList();
 
 /* ---- search ---- */
 const index = ITEMS.map((d) => ({ d, hay: plain([d.name, d.local, d.origin, d.hook, regionName(d), (CATS[d.category] || {}).label, ...(d.language || []).map((f) => f.v)].join(' ')) }));
