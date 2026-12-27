@@ -264,6 +264,7 @@ on('change', ({ base }) => {
 function layout() {
   root.style.setProperty('--k-dock', dock.offsetHeight + 'px');
   sheet.refresh(); syncPanel();
+  if (!Kapuluan.setPadding) return;   // the screen can turn before the engine is ready
   const top = $('#k-top').getBoundingClientRect().bottom;
   Kapuluan.setPadding(sheet.phone
     ? { top, bottom: sheet.half + dock.offsetHeight }

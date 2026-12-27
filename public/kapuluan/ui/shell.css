@@ -165,7 +165,8 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
   #k-dock .k-timeline { border-width: 1px 0 0; border-radius: 0; box-shadow: none; padding-bottom: calc(var(--space-2) + var(--k-safe-b)); }
 
   #k-controls { bottom: calc(var(--k-edge) + var(--k-dock)); transform: translateY(calc(-1 * var(--k-sheet))); transition: opacity var(--motion-fast); }
-  body:has(#sidebar[data-at="full"]) #k-controls { opacity: 0; visibility: hidden; }
+  body:has(#sidebar[data-at="full"]) :is(#k-controls, #credit) { opacity: 0; visibility: hidden; }
+  body:has(#sidebar[data-at="half"]) #quiz-link { display: none; }   /* no space for it below the time and weather */
   /* on a short screen the raised sheet leaves space for zoom only */
   @media (max-height: 760px) { body:has(#sidebar[data-at="half"]) #k-controls .k-stack:last-child { display: none; } }
   #credit, body.sb-open #credit { right: auto; left: calc(var(--k-edge) + var(--k-safe-l)); bottom: calc(6px + var(--k-dock)); max-width: calc(100vw - 3 * var(--k-edge) - var(--size-target)); transform: translateY(calc(-1 * var(--k-sheet))); transition: none; }
