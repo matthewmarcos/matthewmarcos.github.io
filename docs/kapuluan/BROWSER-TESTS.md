@@ -13,7 +13,7 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 
 ## The four maps (first server)
 
-1. Open `/kapuluan/index.html`. The map shows. The button at the top left says Food, and "Lasa, Philippines". There are no errors in the console.
+1. Open `/kapuluan/index.html`. The map shows. The button at the top left says Food, and "Lasa, Philippines" (only "Philippines" on a phone). There are no errors in the console.
 2. Open `#lasa`, `#bundok`, `#katutubo` and `#likha`. Each link opens its overlay.
 3. In each overlay: click a place on the map, open a page, press Back, press Close. The selected place is in the part of the map that you can see, not below the panel.
 4. In each overlay: search for a word from the hint in the search box. Press Enter. The page opens.
@@ -25,7 +25,7 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 7. Press the button at the top left. On a phone it comes up from the bottom. On a desktop it opens below the button.
 8. Press Escape, press outside it, press the X. Each one closes it, and the button gets the focus.
 9. Second server: the picker has a search box. Search for "mountain". One row stays. Scroll to the end of the list. The last row is fully visible.
-10. If there are two base maps: change the base map. The picker stays open, and the map behind it changes. Then press a row below "On a different base map". The two change together.
+10. Change the base map to Metro Manila. The picker stays open, and the map behind it changes. Then press a row below "On a different base map". The two change together.
 
 ## The panel on a phone
 
@@ -56,3 +56,16 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 
 27. Set the text size of the browser to 200%. No text is cut, and no control covers a different control.
 28. Set the network to offline, then open an overlay that you did not open before. A message with "Try again" shows. Set it to online and press "Try again". The overlay opens.
+
+## Metro Manila, the sky and the quiz (first server)
+
+29. Open `#metro-manila/kasaysayan`. The satellite map shows, and the button at the top left says History. Record the time to the first picture. There are no errors in the console.
+30. Open `#metro-manila/likha` and `#metro-manila/bundok`. Only places in the area of the map show.
+31. In History: press a filter, search for "dasmarinas", and open a site. The site is in the part of the map that you can see.
+32. Press Sky. A box opens beside the button, and it covers no other control. Drag the time from 5 AM to 7 PM. The light follows. Press each kind of weather. The icon of the button changes.
+33. With the box open, move the map. The box stays. Press Escape or the X. The box closes.
+34. On a phone: open a site while the box is open. The box closes and the panel opens. Pull the panel down. The Sky button is there again.
+35. Change to the Philippines. The Sky button is not there. Change back. The time and the weather are as you set them.
+36. Read the credit line on both base maps. The names are different. Press All credits. The credits page opens in a new tab.
+37. Press Quiz. The quiz opens. Press Back to the map. The map opens.
+38. In the quiz, answer one question and press the link to the map. The correct overlay opens in a new tab.

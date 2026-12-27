@@ -23,6 +23,7 @@
       <span class="k-switch-text"><b>Kapuluan</b><small>&nbsp;</small></span>
       <span class="k-chevron" data-icon="chevron-down"></span>
     </button>
+    <a id="k-quiz" href="quiz/index.html"><span data-icon="quiz"></span>Quiz</a>
     <button type="button" id="k-search-open" class="k-btn" aria-label="Search" data-icon="search"></button>
     <div id="k-search" role="search">
       <button type="button" id="k-search-cancel" class="k-btn" aria-label="Close search" data-icon="back"></button>
@@ -34,12 +35,6 @@
     </div>
   </div>
   <div id="k-legend"></div>
-  <div id="k-sky" role="group" aria-label="Time of day and weather" hidden>
-    <span data-icon="sun"></span>
-    <input id="k-hour" type="range" min="5" max="19" step="0.25" aria-label="Time of day">
-    <output for="k-hour"></output>
-    <select id="k-weather" aria-label="Weather"><option value="clear">Clear</option><option value="fair">Some clouds</option><option value="cloudy">Cloudy</option><option value="rain">Rain</option></select>
-  </div>
   <div id="k-hint" hidden>
     <span class="touch">Drag to move. Use two fingers to zoom and turn. Tap a place to open it.</span>
     <span class="mouse">Drag to move. Scroll to zoom. Click a place to open it.</span>
@@ -51,8 +46,8 @@
 <div id="tools" hidden></div>
 
 <div id="k-controls" role="group" aria-label="Map controls">
-  <a id="quiz-link" class="k-btn" href="quiz/index.html" title="Take the quiz">Quiz</a>
   <button type="button" id="k-north" class="k-btn" aria-label="Turn north up" title="Turn north up" data-icon="compass"></button>
+  <div id="k-sky" hidden></div>
   <div class="k-stack">
     <button type="button" id="k-in" class="k-btn" aria-label="Zoom in" title="Zoom in (R)" data-icon="plus"></button>
     <button type="button" id="k-out" class="k-btn" aria-label="Zoom out" title="Zoom out (F)" data-icon="minus"></button>
@@ -62,7 +57,6 @@
     <button type="button" id="k-help-open" class="k-btn" aria-label="Help" title="Help (?)" data-icon="help"></button>
   </div>
 </div>
-
 <div id="credit"><span></span> <a href="credits.html" target="_blank" rel="noopener">All credits</a></div>
 
 <aside id="sidebar" role="region" aria-labelledby="k-panel-title">
@@ -116,6 +110,7 @@
 <script src="ui/timeline-clock.js"></script>
 <script src="ui/timeline.js"></script>
 <script src="ui/sheet.js"></script>
+<script src="ui/sky.js"></script>
 <script src="ui/picker.js"></script>
 <script src="ui/shell.js"></script>
 <script>Kapuluan.start().catch(() => {}); // the shell shows the message</script>

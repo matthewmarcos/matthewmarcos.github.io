@@ -1,9 +1,9 @@
 /* Kapuluan shell: everything on the page that is not the map. Loading messages, the switcher and its picker, search, filters
-   and number scale, map controls, the panel, the timeline, help and credits.
-   It uses only what engine.js lists at its top. Other parts of the interface: icons.js, picker.js, sheet.js, timeline.js. */
+   and number scale, map controls, the panel, the timeline, help and the credit line.
+   It uses only what engine.js lists at its top. Other parts of the interface: icons.js, picker.js, sheet.js, sky.js, timeline.js. */
 (function () {
 'use strict';
-const { esc } = Kapuluan.kit, ui = Kapuluan.ui;
+const { esc, plain } = Kapuluan.kit, ui = Kapuluan.ui;
 const $ = (s) => document.querySelector(s);
 const on = (name, fn) => document.addEventListener('kapuluan:' + name, (e) => fn(e.detail));
 const root = document.documentElement;
@@ -21,7 +21,8 @@ let ready = false;
 function bootFailed(text) { bootText.textContent = text; $('#boot-again').hidden = false; }
 $('#boot-again').onclick = () => location.reload();
 on('ready', () => { ready = true; boot.classList.add('done'); boot.inert = true; });
-setTimeout(() => { if (!ready) bootFailed('The map still loads. If this message stays, check your connection.'); }, 9000);
+setTimeout(() => { if (!ready && $('#boot-again').hidden) bootText.textContent = 'The map still loads. The first time takes longer.'; }, 9000);
+setTimeout(() => { if (!ready) bootFailed('The map still loads. Check your connection.'); }, 30000);
 
 /* ---- later loads: a quiet message under the switcher, only if the load takes some time ---- */
 const note = $('#k-note'), noteText = $('#k-note-text'), again = $('#k-note-again');
@@ -32,8 +33,8 @@ on('loading', (d) => {
   if (ready) noteTimer = setTimeout(() => { noteText.textContent = `Loading ${baseOf(d.base).title}, ${ui.overlayName(overlayOf(d.overlay))}`; note.classList.add('on'); }, 200);
 });
 on('error', (d) => {
-  if (!ready) { bootFailed(d.message); return; }
   hideNote();
+  if (!ready) { bootFailed(/^Three/.test(d.message) ? d.message : 'The map did not load. Check your connection.'); return; }
   noteText.textContent = 'The map did not load. Check your connection.'; again.hidden = false; note.classList.add('on');
 });
 again.onclick = () => { hideNote(); Kapuluan.open(wanted).catch(() => {}); };
@@ -47,8 +48,10 @@ on('change', ({ base, overlay }) => {
   hideNote();
   $('#k-switch-icon').innerHTML = ui.icon(o.icon);
   $('#k-switch b').textContent = ui.overlayName(o);
-  $('#k-switch small').textContent = alias ? `${alias}, ${b.title}` : b.title;
+  $('#k-switch small').innerHTML = (alias ? `<span class="k-alias">${esc(alias)}, </span>` : '') + esc(b.title);
   document.title = `${o.title}: ${o.subtitle}`;
+  $('#credit span').innerHTML = Kapuluan.creditLine(base);   // the sources of this base map
+  skyControl.show(b);
   endSearch(); search.placeholder = o.searchHint || 'Search this map';
   drawLegend(); mountTimeline(o); titlePanel(null);
 });
@@ -59,7 +62,7 @@ let hits = [], active = 0, foundTimer = 0;
 function hideResults() { clearTimeout(foundTimer); results.hidden = true; results.innerHTML = ''; hits = []; search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant'); }
 function endSearch() { search.value = ''; hideResults(); searchBox.classList.remove('filled'); document.body.classList.remove('k-searching'); }
 function mark(name, q) {
-  const i = name.toLowerCase().indexOf(q);
+  const p = plain(name), i = p.length === name.length ? p.indexOf(q) : -1;   // "n" also finds "\u00f1"
   return i < 0 ? esc(name) : `${esc(name.slice(0, i))}<mark>${esc(name.slice(i, i + q.length))}</mark>${esc(name.slice(i + q.length))}`;
 }
 function point(i) {
@@ -68,7 +71,7 @@ function point(i) {
   if (hits.length) search.setAttribute('aria-activedescendant', 'k-hit-' + i);
 }
 function runSearch() {
-  const q = search.value.trim().toLowerCase();
+  const q = plain(search.value.trim());
   searchBox.classList.toggle('filled', !!search.value);
   if (!q || !Kapuluan.mode) { hideResults(); return; }
   hits = Kapuluan.mode.search(q);
@@ -161,6 +164,7 @@ new MutationObserver(() => {
   isOpen = now;
   const focus = document.activeElement;
   if (now) {
+    if (sheet.phone) skyControl.close();   // the sheet needs the space
     if (!opener && focus !== document.body && !inPanel(focus)) opener = focus;
     if (sheet.at === 'low') sheet.go('half');
   } else {
@@ -207,14 +211,14 @@ function mountTimeline(o) {
     timeline: o.timeline, autoplay: true,
     onTime: (iso) => Kapuluan.mode.setTime(iso),
     onEvent(e) {
-      const m = Kapuluan.mode, open = m.select || (m.api && m.api.selectItem);
-      if (open) { opener = $('.k-tl-event'); open(e.id); focusPanel(); }
+      opener = $('.k-tl-event'); Kapuluan.mode.select(e.id); focusPanel();
     },
   });
   layout();
 }
 
 /* ---- map controls ---- */
+const skyControl = ui.sky($('#k-sky'));
 const zoomIn = $('#k-in'), zoomOut = $('#k-out'), north = $('#k-north'), needle = north.querySelector('svg');
 zoomIn.onclick = () => Kapuluan.view.zoomBy(1.7);
 zoomOut.onclick = () => Kapuluan.view.zoomBy(1 / 1.7);
@@ -240,25 +244,6 @@ $('#k-help-open').onclick = () => help.showModal();
 addEventListener('keydown', (e) => { if (e.key === '?' && !document.querySelector('dialog[open]')) { e.preventDefault(); help.showModal(); } });
 
 help.addEventListener('click', (e) => { if (e.target === help || e.target.closest('.k-close')) help.close(); });
-
-/* ---- credit line: the sources of the open base map. credits.html has all of them. ---- */
-on('change', ({ base }) => { $('#credit span').innerHTML = Kapuluan.creditLine(base); });
-
-/* ---- time of day and weather, on base maps that have a sky ---- */
-const sky = $('#k-sky'), hourEl = $('#k-hour'), clockEl = $('#k-sky output'), weatherEl = $('#k-weather');
-function showHour(h) {
-  const m = Math.round((h % 1) * 60), n = Math.floor(h);
-  clockEl.textContent = `${((n + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${n < 12 ? 'AM' : 'PM'}`;
-  hourEl.setAttribute('aria-valuetext', clockEl.textContent);
-}
-hourEl.oninput = () => { showHour(+hourEl.value); Kapuluan.setSky({ hour: +hourEl.value }); };
-weatherEl.onchange = () => Kapuluan.setSky({ weather: weatherEl.value });
-for (const el of [hourEl, weatherEl]) el.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });   // arrows change the control, not the map
-on('change', ({ base }) => {
-  sky.hidden = !baseOf(base).sky;
-  if (!sky.hidden) { const s = Kapuluan.setSky({}); hourEl.value = s.hour; weatherEl.value = s.weather; showHour(s.hour); }
-  layout();
-});
 
 /* ---- what the interface covers: the camera puts a place in the middle of the part that stays free ---- */
 function layout() {
