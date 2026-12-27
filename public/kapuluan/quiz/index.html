@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3f45">
+<title>Kapuluan quiz: how well do you know the Philippines?</title>
+<link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<header id="bar">
+  <a id="back" href="../index.html"><span aria-hidden="true">&larr;</span> Back to the map</a>
+  <span id="brand"><b>Kapuluan</b> quiz</span>
+</header>
+<main id="app">
+  <noscript><p class="panel">The quiz needs JavaScript.</p></noscript>
+</main>
+<p id="live" class="sr" aria-live="polite" role="status"></p>
+
+<!-- Plain classic scripts, no bundler: this page works when double-clicked (file://) and over http.
+     It loads only its own bank and the photo credits, so it opens fast on a phone. -->
+<script src="../engine/data/photos.js"></script>
+<script src="data/questions.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

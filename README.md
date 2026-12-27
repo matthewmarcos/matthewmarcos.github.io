@@ -25,6 +25,8 @@ Small browser games and puzzle solvers, deployed to GitHub Pages at
   A map is a **base map** ([bases/](public/kapuluan/bases/): the Philippines, Metro Manila) with an
   **overlay** on it (a folder with a `topic.js`, such as `likha/`). `#metro-manila/likha` opens both.
   To add a place, see [tools/kapuluan](tools/kapuluan/README.md).
+  A quiz on the same data is at `/kapuluan/quiz/index.html`; after editing its questions or a topic's
+  data, run `node public/kapuluan/quiz/check.cjs`.
 
 Kapuluan has two parts. `engine/` draws the map. `ui/` is everything around it: the picker, the search,
 the panel, the timeline and the controls. The design and the reasons for it are in
