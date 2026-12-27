@@ -54,7 +54,7 @@ window.TOPIC_DATA = [
     "value": "Active"
    }
   ],
-  "why": "It is among the most active volcanoes in the country. The 1814 eruption killed about 1,200 people in Cagsawa, and the belfry ruin still stands.",
+  "why": "It is among the most active volcanoes in the country. The 1814 eruption killed about 1,200 people in Cagsawa and nearby towns, and Cagsawa's belfry ruin still stands.",
   "visit": [
    "Viewpoints at Legazpi, Daraga and the Cagsawa Ruins give classic views.",
    "The permanent danger zone around the volcano is closed to the public."

@@ -151,7 +151,7 @@ window.TOPIC_DATA = [
     "value": "Cagsawa Branch of the National Museum, 1992"
    }
   ],
-  "why": "The 1814 eruption is described as the strongest recorded of Mayon, killing about 2,000 people. The belfry is what remains, and the site is managed by the Daraga government and the National Museum.",
+  "why": "PHIVOLCS lists the 1814 eruption as Mayon's most destructive, killing about 1,200 people. The belfry is what remains, and the site is managed by the Daraga government and the National Museum.",
   "visit": [
    "In Daraga, Albay. Managed by the municipality and the National Museum of the Philippines."
   ],
@@ -159,6 +159,10 @@ window.TOPIC_DATA = [
    {
     "title": "Cagsawa Ruins (Wikipedia)",
     "url": "https://en.wikipedia.org/wiki/Cagsawa_Ruins"
+   },
+   {
+    "title": "PHIVOLCS: Mayon eruption history (archived)",
+    "url": "https://web.archive.org/web/20150625192321/http://www.phivolcs.dost.gov.ph/html/update_VMEPD/vmepd/vmepd/mayonHistErupChron.htm"
    }
   ],
   "wiki": "Cagsawa Ruins"
