@@ -114,7 +114,7 @@ function onScreen(x, y, inset = 0) {
 Kapuluan.view = {
   zoomBy(factor) { flyTo({ dist: goal.dist / factor }, 300); },
   resetView, resetNorth() { flyTo({ heading: nearestTurn() }, 500); },
-  get heading() { return cur.heading; }, get pitch() { return cur.pitch; },
+  get heading() { return cur.heading; },
   get atMin() { return goal.dist <= world.MIN_D * 1.001; }, get atMax() { return goal.dist >= world.MAX_D * 0.999; },
 };
 
@@ -142,7 +142,7 @@ function reliefMap(T, elev, rise, alpha) {
       }`,
   }));
   quad.frustumCulled = false;
-  const make = () => { renderer.setRenderTarget(target); renderer.render(quad, camera); renderer.setRenderTarget(null); };
+  const make = () => { renderer.setRenderTarget(target); renderer.render(quad, camera); renderer.setRenderTarget(null); uniforms.uHeights.value.dispose(); if (alpha) uniforms.uAlpha.value.dispose(); }; // 8 MB that nothing else reads
   make(); redraw.add(make);
   return target.texture;
 }

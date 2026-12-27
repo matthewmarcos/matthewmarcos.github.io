@@ -11,7 +11,7 @@ Object.assign(globalThis, { window: globalThis });
 ['engine/kit.js', 'engine/registry.js'].forEach(load);
 readdirSync(resolve(root, 'bases')).forEach((slug) => load(`bases/${slug}/base.js`));
 
-type Terrain = { w: number; h: number; maxLand: number };
+type Terrain = { w: number; h: number; x0: number; z0: number; cell: number; maxLand: number };
 type FileRef = { file: string; name: string };
 type Place = { lon: number; lat: number };
 type Base = {
@@ -29,8 +29,32 @@ const K = win.Kapuluan as unknown as {
     decodeTerrain: (t: Terrain) => Promise<{ elev: Uint16Array; plane: Uint8Array }>;
     refine: (p: number[], tris: number[], maxEdge: number, passes: number) => number[];
     readRing: (steps: number[]) => number[];
+    inside: (ring: number[], x: number, z: number) => boolean;
     plane: (b: Base) => { lonX: (v: number) => number; latZ: (v: number) => number };
   };
+};
+
+// The second plane is sea depth (regions) or water (photo): 0 on land, high at sea.
+const SEA: Record<string, [number, number][]> = {
+  philippines: [
+    [118.5, 14.5],
+    [120.5, 8.5],
+    [126.5, 14],
+  ], // West Philippine Sea, Sulu Sea, Philippine Sea
+  'metro-manila': [
+    [120.8, 14.5],
+    [121.2, 14.35],
+  ], // Manila Bay, Laguna de Bay
+};
+const LAND: Record<string, [number, number][]> = {
+  philippines: [
+    [121, 16.8],
+    [125, 7.8],
+  ], // the Cordilleras, Mindanao
+  'metro-manila': [
+    [121.05, 14.65],
+    [121.0, 14.4],
+  ], // Quezon City, Las Piñas
 };
 
 describe.each(K.bases)('ground of $slug', (base) => {
@@ -41,10 +65,20 @@ describe.each(K.bases)('ground of $slug', (base) => {
     expect(elev.length).toBe(T.w * T.h);
     expect(plane.length).toBe(base.ground === 'photo' ? T.w * T.h : (T.w * T.h) / 4);
     expect(elev.reduce((m, v) => Math.max(m, v), 0)).toBe(T.maxLand); // one wrong step moves all cells after it
+    const { lonX, latZ } = K.kit.plane(base);
+    const w = Math.sqrt((plane.length * T.w) / T.h);
+    const cell = (T.cell * T.w) / w;
+    const at = ([lon, lat]: [number, number]) =>
+      plane[Math.floor((latZ(lat) - T.z0) / cell) * w + Math.floor((lonX(lon) - T.x0) / cell)];
+    expect(Math.min(...SEA[base.slug].map(at))).toBeGreaterThan(100);
+    expect(Math.max(...LAND[base.slug].map(at))).toBe(0);
   });
-  it.runIf(base.regions)('has region rings inside its area', () => {
+  it.runIf(base.regions)('has region rings inside its area, each around its own label', () => {
     load(base.regions!.file);
-    const regions = win[base.regions!.name] as unknown as { polys: number[][] }[];
+    const regions = win[base.regions!.name] as unknown as {
+      polys: number[][];
+      label: [number, number];
+    }[];
     const { lonX, latZ } = K.kit.plane(base);
     const { west, south, east, north } = base.area;
     for (const ring of regions.flatMap((r) => r.polys.map(K.kit.readRing))) {
@@ -54,6 +88,9 @@ describe.each(K.bases)('ground of $slug', (base) => {
       expect(Math.max(...xs)).toBeLessThan(lonX(east));
       expect(Math.min(...zs)).toBeGreaterThan(latZ(north));
       expect(Math.max(...zs)).toBeLessThan(latZ(south));
+    }
+    for (const { polys, label } of regions) {
+      expect(polys.some((p) => K.kit.inside(K.kit.readRing(p), ...label))).toBe(true);
     }
   });
 });

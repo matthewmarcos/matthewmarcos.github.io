@@ -38,4 +38,4 @@ the `regions` ground.
 The first point is a step from 0, 0.
 
 The scripts that made `engine/data/terrain.js` and `engine/data/regions.js` (the Philippines) are not in
-this repository.
+this repository. They write plain numbers, so pack their output as described above (`steps()` in `build_ground.py`).

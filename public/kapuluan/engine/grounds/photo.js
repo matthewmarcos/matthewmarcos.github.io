@@ -49,9 +49,10 @@ async function loadPicture(spec) {
   const t = new THREE.Texture();
   t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   t.onUpdate = () => t.image.close();
-  const decode = async () => { t.image = null; t.image = await createImageBitmap(window[spec.name]); t.needsUpdate = true; };
-  await decode(); redraw.add(decode);
-  t.addEventListener('dispose', () => redraw.delete(decode));
+  const decode = async () => { t.image = null; t.image = await createImageBitmap(window[spec.name]); t.needsUpdate = true; renderer.initTexture(t); }; // now, because a hidden map is not drawn
+  const again = () => decode().catch(() => setTimeout(() => redraw.has(again) && again(), 3000));
+  await decode(); redraw.add(again);
+  t.addEventListener('dispose', () => redraw.delete(again));
   return t;
 }
 /* Get a picture once the map shows. The map is complete without it, so after a failure just try again later. */

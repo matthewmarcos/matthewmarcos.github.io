@@ -358,7 +358,7 @@ return {
     const now = byRank.filter(catOn); if (inList && (now.length !== was || now.some((it) => !listed.has(it.i)))) showList();
   },
   legend: () => ({ kind: 'category', items: TOPIC.categories.map((c) => ({ id: c.id, label: c.label, short: c.short, color: c.color, on: !catFilter || catFilter === c.id })) }),
-  search, searchNone: PC.searchNone, update, updateLabels, measureLabels,
+  search, update, updateLabels, measureLabels,
   resize: (w, h) => shapeRes.value.set(w, h),
   api: { selectItem, deselect, items, setFilter, openList: showList, glowSel, get selected() { return selected; }, get hover() { return hoverId; } },
 };

@@ -178,7 +178,7 @@ return {
   },
   setTime(iso) { date = iso; if (selected && !shown(selected.item)) deselect(); },
   legend: () => ({ kind: 'category', items: TOPIC.categories.map((c) => ({ id: c.id, label: c.label, short: c.short, color: c.color, on: !only || only === c.id })) }),
-  search, searchNone: PC.searchNone, update: updateMarkers, updateLabels, measureLabels,
+  search, update: updateMarkers, updateLabels, measureLabels,
   api: { selectItem, deselect, showList, markers, get selected() { return selected && selected.item.id; }, get hover() { return hoverM && hoverM.item.id; } },
 };
 };

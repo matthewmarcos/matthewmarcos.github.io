@@ -3,7 +3,7 @@
    { provinces, intro, dishes: [...], sources }. Wording and fields come from cfg.regions. */
 (function () {
 'use strict';
-const { esc, clamp, layoutLabels, plain, searchItems } = Kapuluan.kit;
+const { esc, clamp, layoutLabels, plain, searchItems, inside } = Kapuluan.kit;
 Kapuluan.modes.regions = function (K, cfg) {
 const { THREE, regions, byId, camera, T, rise, surfaceY, damp, MAX_D, cur, frame, distToFit, ui } = K;
 const RC = cfg.regions;
@@ -36,13 +36,6 @@ function pick(x, y) {
   let t = Math.max(0, (HIGHEST - o.y) / d.y);
   while (o.y + t * d.y > surfaceY(o.x + t * d.x, o.z + t * d.z)) t += 0.05 + t * 0.001; // about one pixel
   return regions.findIndex((r) => r.rings.some((ring) => inside(ring, o.x + t * d.x, o.z + t * d.z)));
-}
-function inside(ring, x, z) {
-  let is = false;
-  for (let k = 0, j = ring.length - 2; k < ring.length; j = k, k += 2) {
-    if (ring[k + 1] > z !== ring[j + 1] > z && x < ring[k] + (z - ring[k + 1]) / (ring[j + 1] - ring[k + 1]) * (ring[j] - ring[k])) is = !is;
-  }
-  return is;
 }
 
 /* ---- selection ---- */
@@ -131,7 +124,7 @@ function updateLabels() {
 return {
   pick, hover, click, deselect, showList, select: selectRegion, setFilter() {}, setTime() {}, legend: () => null,
   back() { if (page === 'region') showList(); else if (selected >= 0) showRegion(regions[selected]); },
-  search, searchNone: RC.searchNone, update, updateLabels, measureLabels,
+  search, update, updateLabels, measureLabels,
   api: { selectRegion, deselect, showList, showDish: showItem, get selected() { return selected; }, get hover() { return hoverId; } },
 };
 };

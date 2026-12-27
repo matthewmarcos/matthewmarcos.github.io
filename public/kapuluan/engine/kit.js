@@ -85,6 +85,14 @@ function readRing(steps) {
   let x = 0, z = 0;
   return steps.map((d, k) => (k % 2 ? z += d : x += d) / 100);
 }
+/* true when the point is inside a ring [x, z, x, z...] */
+function inside(ring, x, z) {
+  let is = false;
+  for (let k = 0, j = ring.length - 2; k < ring.length; j = k, k += 2) {
+    if (ring[k + 1] > z !== ring[j + 1] > z && x < ring[k] + (z - ring[k + 1]) / (ring[j + 1] - ring[k + 1]) * (ring[j] - ring[k])) is = !is;
+  }
+  return is;
+}
 /* bilinear height in metres at world (x, z) */
 function heightReader(T, elev) {
   return (x, z) => {
@@ -138,6 +146,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, readRing, bytesOf, decodeTerrain, heightReader, layoutLabels, plain, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, readRing, inside, bytesOf, decodeTerrain, heightReader, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();

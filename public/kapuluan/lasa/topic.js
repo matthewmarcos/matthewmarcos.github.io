@@ -13,7 +13,6 @@ Kapuluan.overlay({
     defaultTag: 'staple',
     noSources: 'No sources yet for this region.',
     placeholderNote: 'Placeholder dish. Verified content comes in the next phase.',
-    searchNone: 'No dish found.',
     sections: [
       { key: 'what', title: 'What it is', type: 'text' },
       { key: 'ingredients', title: 'Key ingredients', type: 'chips' },
