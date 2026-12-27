@@ -25,7 +25,7 @@ const TYPES = {
 };
 const SAMPLE_FILES = ['samples.js', 'sample-overlays.js', 'sample-data.js'];
 const TAGS =
-  '<script src="samples/samples.js"></script>\n<script src="samples/sample-overlays.js"></script>\n';
+  '<script src="samples/samples.js" defer></script>\n<script src="samples/sample-overlays.js" defer></script>\n';
 
 createServer(async (req, res) => {
   try {
@@ -37,7 +37,7 @@ createServer(async (req, res) => {
       : join(site, path.endsWith(sep) ? join(path, 'index.html') : path);
     let body = await readFile(file);
     if (samples && path.endsWith(join('kapuluan', 'index.html')))
-      body = body.toString().replace('<script src="ui/icons.js">', TAGS + '$&');
+      body = body.toString().replace('<script src="ui/icons.js"', TAGS + '$&');
     res.writeHead(200, {
       'content-type': TYPES[extname(file)] || 'application/octet-stream',
       'cache-control': 'no-store',
