@@ -21,6 +21,8 @@ Small browser games and puzzle solvers, deployed to GitHub Pages at
 - `/kapuluan/index.html` — 3D map for learning about the Philippines: food, mountains, peoples,
   engineering. Three.js comes from jsDelivr and photos from Wikimedia, so it needs a connection.
   `engine/data/photos.js` holds the credit for each photo; a photo without an entry does not show.
+  A quiz on the same data is at `/kapuluan/quiz/index.html`; after editing its questions or a topic's
+  data, run `node public/kapuluan/quiz/check.cjs`.
 
 Game logic lives in [src/games/](src/games/) as plain TypeScript modules with no React
 imports, so it's unit-testable on its own — that's where the tests are.
