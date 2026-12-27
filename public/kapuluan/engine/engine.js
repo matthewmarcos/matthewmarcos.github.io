@@ -121,7 +121,7 @@ Kapuluan.view = {
 };
 
 /* ---------------- base maps: each one is a scene of its own, made on first use and then kept ---------------- */
-const worlds = {}, redraw = [];
+const worlds = {}, redraw = new Set();
 /* The browser can take the GPU away, for example from a phone in the background. Three.js uploads its textures again when it comes back.
    What only the GPU had must be made again here. */
 canvas.addEventListener('webglcontextrestored', () => redraw.forEach((make) => make()));
@@ -145,7 +145,7 @@ function reliefMap(T, elev, rise, alpha) {
   }));
   quad.frustumCulled = false;
   const make = () => { renderer.setRenderTarget(target); renderer.render(quad, camera); renderer.setRenderTarget(null); };
-  make(); redraw.push(make);
+  make(); redraw.add(make);
   return target.texture;
 }
 
@@ -156,7 +156,7 @@ async function createWorld(base) {
   const MAP_CENTER = new THREE.Vector2((west + east) / 2, (north + south) / 2);
   const scene = new THREE.Scene();
   const sky = Kapuluan.createSky({ THREE, scene, renderer, base, bounds: BOUNDS, center: MAP_CENTER });
-  redraw.push(sky.redraw);
+  redraw.add(sky.redraw);
   const W = {
     THREE, scene, camera, renderer, canvas, base, sky, redraw, rise: base.exaggeration * u, BOUNDS, MAP_CENTER, lonX, latZ, unitsPerKm: u,
     closeUp: (base.camera.closeUp || 1) * u,   // an item's own viewing distance (km) to world units on this map

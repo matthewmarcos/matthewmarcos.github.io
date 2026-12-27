@@ -160,6 +160,13 @@ def write_js(base, spec, note, value):
     print(f"{path.name}: {raw / 1e6:.2f} MB, {len(zlib.compress(path.read_bytes(), 6)) / 1e6:.2f} MB as sent (gzip)")
 
 
+def write_picture(base, pic, image):
+    out, years = io.BytesIO(), base["build"]["years"]
+    image.save(out, "webp", quality=pic["quality"], method=6)
+    write_js(base, pic, f"Contains modified Copernicus Sentinel data {min(years)}-{max(years)}. Sentinel-2 L2A, several dates, clouds removed.",
+             json.dumps("data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()))
+
+
 def steps(plane, bits):
     """Each value as its step from left + up - corner, folded so that small steps of both signs are small numbers."""
     v = np.pad(plane.astype(np.int32), ((1, 0), (1, 0)))
@@ -202,14 +209,14 @@ if __name__ == "__main__":
     write_terrain(base, d["elev"], d["water"])
 
     scenes = None
-    for i, pic in enumerate(base["pictures"]):
+    small, *pictures = base["pictures"]
+    for i, pic in enumerate(pictures):
         saved = work / f"{args.slug}-picture{i}.npy"
         if not saved.exists():
             scenes = scenes or list_scenes(todo["tiles"], [(y, m) for y in todo["years"] for m in todo["months"]], todo["dates"])
             print("dates:", ", ".join(sorted(date for date, _ in scenes)))
             np.save(saved, build_picture(Grid(pic.get("area", base["area"]), pic["w"], pic["h"]), scenes)[0])
-        out = io.BytesIO()
-        finish_picture(np.load(saved)).save(out, "webp", quality=pic["quality"], method=6)
-        years = f"{min(todo['years'])}-{max(todo['years'])}"
-        write_js(base, pic, f"Contains modified Copernicus Sentinel data {years}. Sentinel-2 L2A, several dates, clouds removed.",
-                 json.dumps("data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()))
+        image = finish_picture(np.load(saved))
+        write_picture(base, pic, image)
+        if i == 0:  # the first view shows a small copy of the wide picture
+            write_picture(base, small, image.resize((small["w"], small["h"]), Image.LANCZOS))

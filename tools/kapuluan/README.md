@@ -16,11 +16,14 @@ The work folder keeps the raw results. Delete a file there to make it again.
 1. Write `public/kapuluan/bases/<slug>/base.js`. It is one `Kapuluan.base({...});` call around plain JSON.
 2. In `build`, list the Sentinel-2 tiles that cover the area, the years, the dry months, the number of
    dates, and `flattenCity` (how many cells wide a tower can be, or 0 for no change).
-3. Run the tool.
-4. Add the slug to `bases` in each overlay that has content there.
-5. Add the `base.js` line to `public/kapuluan/index.html`.
-6. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
-7. Run `npm test`.
+3. In `pictures`, name three files: a small copy for the first view (about 2048 px), the whole area at full
+   size, and, if you want it, a sharper picture of a part with its own `area`. The last two are `late`: they load
+   when the map already shows.
+4. Run the tool.
+5. Add the slug to `bases` in each overlay that has content there.
+6. Add the `base.js` line to `public/kapuluan/index.html`.
+7. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
+8. Run `npm test`.
 
 ## Terrain file
 

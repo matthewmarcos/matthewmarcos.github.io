@@ -1,5 +1,6 @@
 /* Ground "photo": one height grid with a satellite picture on it. Rivers, lakes and the sea are part of the grid and get moving water.
-   Used by regional maps such as Metro Manila. A second, sharper picture can cover a part of the map; it loads after the first view shows.
+   Used by regional maps such as Metro Manila. base.pictures has a small picture for the first view, the same one at full size, which takes its place,
+   and optionally a sharper one of a part of the map, for when the camera comes near.
    Past the edge of the map the land goes into haze, because the data stops there. */
 (function () {
 'use strict';
@@ -29,9 +30,9 @@ const NORMAL = `
   roughnessFactor = mix(0.96, 0.24, water);`;
 
 Kapuluan.grounds.photo = async function ({ THREE, scene, camera, base, sky, heights, redraw, renderer, lonX, latZ, MAP_CENTER }) {
-const [wide, close] = base.pictures;
-const widePicture = loadPicture(wide);
-widePicture.catch(() => {}); // reported below
+const [first, wide, close] = base.pictures;
+const firstPicture = loadPicture(first);
+firstPicture.catch(() => {}); // reported below
 const { T, terrain, surfaceY, relief } = await heights;
 const width = T.w * T.cell, depth = T.h * T.cell;
 const boxOf = (a) => new THREE.Vector4(lonX(a.west), latZ(a.north), lonX(a.east) - lonX(a.west), latZ(a.south) - latZ(a.north));
@@ -49,8 +50,18 @@ async function loadPicture(spec) {
   t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   t.onUpdate = () => t.image.close();
   const decode = async () => { t.image = null; t.image = await createImageBitmap(window[spec.name]); t.needsUpdate = true; };
-  await decode(); redraw.push(decode);
+  await decode(); redraw.add(decode);
+  t.addEventListener('dispose', () => redraw.delete(decode));
   return t;
+}
+/* Get a picture once the map shows. The map is complete without it, so after a failure just try again later. */
+function later(spec, show) {
+  let asked = false;
+  return () => {
+    if (asked) return;
+    asked = true;
+    loadPicture(spec).then(show).catch(() => setTimeout(() => { asked = false; }, 30000));
+  };
 }
 const hazeEdge = (mat, fade) => { // runs after the fog, in the same colour space as the fog
   const before = mat.onBeforeCompile;
@@ -92,15 +103,13 @@ for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
 
 renderer.compile(scene, camera); // the graphics driver makes the shaders while the picture still loads
 sky.still(); // the land does not move, so one shadow picture for each position of the sun is enough
-let asked = false;
-own.uWide.value = await widePicture;
+own.uWide.value = await firstPicture;
+const sharpen = later(wide, (t) => { own.uWide.value.dispose(); own.uWide.value = t; });
+const addClose = close && later(close, (t) => { own.uClose.value = t; own.uCloseOn.value = 1; });
 return {
-  /* The sharp picture matters only when the camera comes near, so a person who stays far away never downloads it. */
   update(cur) {
-    if (asked || !close || cur.dist > 1100) return;
-    asked = true;
-    loadPicture(close).then((c) => { own.uClose.value = c; own.uCloseOn.value = 1; })
-      .catch(() => setTimeout(() => { asked = false; }, 30000)); // the map stays complete with the wide picture; try again later
+    sharpen();
+    if (close && cur.dist < 1100) addClose(); // a person who stays far away never downloads it
   },
 };
 };
