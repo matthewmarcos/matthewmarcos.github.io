@@ -354,7 +354,7 @@ function update(dt) {
 function updateLabels() {
   const W = innerWidth, H = innerHeight;
   const frac = 0.14 + 0.86 * clamp(Math.log(2000 / cur.dist) / Math.log(2000 / 220), 0, 1);
-  const limit = Math.max(8, Math.ceil(frac * items.length));   // a short list needs no thinning
+  const limit = Math.max(PC.minLabels || 0, Math.ceil(frac * items.length));
   const order = items.slice().sort((a, b) => (b.i === selected) - (a.i === selected) || (b.i === hoverId) - (a.i === hoverId) || a.order - b.order);
   layoutLabels(order, (it) => {
     if (!catOn(it) || !(it.order < limit || it.i === selected || it.i === hoverId)) return null;

@@ -6,6 +6,7 @@
 'use strict';
 const { esc, clamp, layoutLabels } = Kapuluan.kit;
 const W = 320, H = 96, TOP = 16;   // the profile picture, in its own units
+const STEPS = 200;                 // of the slider
 const kmText = (v) => v.toFixed(1) + ' km', mText = (v) => Math.round(v).toLocaleString('en-US') + ' m';
 
 /* the profile as an area. `scale` is the height in metres that fills the picture, so that all cards share one scale. */
@@ -25,7 +26,7 @@ function pageHTML(it) {
   const { line, y } = profilePath(it, Math.max(...it.profile) * 1.04);
   const marks = it.stops.filter((s) => s.kind !== 'end').map((s) => `<line class="t-mark" x1="${(W * s.km / it.length).toFixed(1)}" x2="${(W * s.km / it.length).toFixed(1)}" y1="${y(s.m)}" y2="${H}"/>`).join('');
   return `<div class="t-head"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${area(line)}${marks}<line class="t-now" y1="0" y2="${H}"/></svg>
-    <input type="range" min="0" max="${it.length}" step="0.05" value="0" aria-label="Position on the trail">
+    <input type="range" min="0" max="${STEPS}" value="0" aria-label="Position on the trail">
     <div class="t-read"><b></b><span></span></div></div>`;
 }
 const stopsHTML = (it) => `<div class="block"><h3>Stops</h3><ol class="t-stops">${it.stops.map((s) => `<li><button type="button" data-km="${s.km}"><b>${esc(s.name)}</b><span>${kmText(s.km)}</span><span>${mText(s.m)}</span></button></li>`).join('')}</ol></div>`;
@@ -39,9 +40,14 @@ const ui = { ...K.ui,
     const body = K.ui.body;
     body.querySelector('.big').outerHTML = pageHTML(it);
     body.querySelector('.meta').insertAdjacentHTML('afterend', stopsHTML(it));
-    const slider = body.querySelector('.t-head input');
-    slider.addEventListener('input', () => moveTo(+slider.value));
-    body.querySelector('.t-stops').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { slider.value = b.dataset.km; moveTo(+b.dataset.km); } });
+    const slider = body.querySelector('.t-head input'), read = body.querySelector('.t-read');
+    slider.addEventListener('input', () => { read.removeAttribute('role'); moveTo(slider.value / STEPS * it.length); });
+    slider.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });   // the finger moves the slider, not the sheet on a phone
+    body.querySelector('.t-stops').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      read.setAttribute('role', 'status');   // the slider speaks for itself, a button does not
+      slider.value = b.dataset.km / it.length * STEPS; moveTo(+b.dataset.km);
+    });
     moveTo(0);
   },
 };
@@ -59,7 +65,7 @@ function toScreen(x, z) {
 const place = (el, p) => { el.style.opacity = p ? 1 : 0; if (p) el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; };
 
 function openTrail(it) {
-  layer.replaceChildren(dot); at = null;
+  layer.replaceChildren(dot); at = null; K.labelsEl.classList.toggle('t-open', !!it);
   open = it && { it, line: it.shape.parts[0].map((c) => [lonX(c[0]), latZ(c[1])]), stops: [] };
   if (!open) return;
   // distance along the line in km, so that the slider and the stops use the same numbers as the profile
@@ -70,7 +76,7 @@ function openTrail(it) {
     const pin = document.createElement('div'), el = document.createElement('div');
     pin.className = 't-pin ' + s.kind; el.className = 'lbl t-lbl'; el.textContent = s.kind === 'start' ? `Start: ${s.name}` : s.name;
     layer.append(pin, el);
-    open.stops.push({ x: lonX(s.lon), z: latZ(s.lat), pin, el, lw: el.offsetWidth, lh: el.offsetHeight, first: ['start', 'summit'].includes(s.kind) });
+    open.stops.push({ x: lonX(s.lon), z: latZ(s.lat), pin, el, lw: el.offsetWidth, lh: el.offsetHeight, first: ['start', 'summit', 'river'].includes(s.kind) });
   }
 }
 function moveTo(km) {
@@ -91,10 +97,11 @@ function moveTo(km) {
 const mode = Kapuluan.modes.points({ ...K, ui,
   get time() { return K.time; },
   selected(item) { if (!item) openTrail(null); K.selected(item); },
-}, { ...cfg, points: { listHint: 'a line', solid: true, tip: (it) => `${esc(it.name)} &middot; ${esc(it.stat)}`, frameDist: (it) => (Math.max(it.sbox.w, it.sbox.h) / K.unitsPerKm * 1.35 + 3.6) * (innerWidth < 760 ? 1.5 : 1), ...cfg.points } });
+}, { ...cfg, points: { listHint: 'a line', solid: true, minLabels: 8, tip: (it) => `${esc(it.name)} &middot; ${esc(it.stat)}`, frameDist: (it) => (Math.max(it.sbox.w, it.sbox.h) / K.unitsPerKm * 1.35 + 3.6) * (innerWidth < 760 ? 1.5 : 1), ...cfg.points } });
 K.labelsEl.append(layer); layer.append(dot);
 
 return { ...mode,
+  back() { openTrail(null); mode.back(); },
   updateLabels() {
     mode.updateLabels();
     place(dot, open && at && toScreen(...at));

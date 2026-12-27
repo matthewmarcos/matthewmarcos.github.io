@@ -69,9 +69,10 @@ def join(G, p, name):
         q = (round(a[0] + (b[0] - a[0]) * t, 7), round(a[1] + (b[1] - a[1]) * t, 7))
         if km(q, p) < best[0]:
             best = (km(q, p), q, (a, b))
-    off, q, (a, b) = best
+    off, q, edge = best
     if off > SNAP:
-        raise SystemExit(f"{name}: the point {p} is {off * 1000:.0f} m from the nearest mapped path")
+        raise SystemExit(f"{name}: the point {p} is not near a mapped path" + (f", {off * 1000:.0f} m" if edge else ""))
+    a, b = edge
     if q not in G:
         old = G.edges[a, b]
         G.remove_edge(a, b)
@@ -98,6 +99,8 @@ def heights(points):
             col, row = ~src.transform * (lon, lat)
             r0, c0 = max(0, int(row.min()) - 3), max(0, int(col.min()) - 3)
             z = src.read(1, window=((r0, int(row.max()) + 4), (c0, int(col.max()) + 4)))
+            if (min(row.min(), col.min()) < 1 or row.max() > src.height - 1 or col.max() > src.width - 1):
+                raise SystemExit("This trail goes across two height tiles. Teach heights() to join them first.")
             y, x = row - r0 - 0.5, col - c0 - 0.5
             i, j = np.floor(y).astype(int), np.floor(x).astype(int)
             a, b = y - i, x - j

@@ -22,7 +22,8 @@ The work folder keeps the raw results. Delete a file there to make it again.
 6. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
 7. Run `npm test`.
 
-`sharpen` on a picture (0 to 1) makes edges sharper. `camera.follow` keeps the camera above the mountains. Use it on a
+`sharpen` on a picture (0 to 1) makes edges sharper. `from` on the late picture is the camera distance, in world units,
+at which it loads. `camera.startPhone` is the first distance on a narrow screen. `camera.follow` keeps the camera above the mountains. Use it on a
 map where a person can come nearer than about 10 km.
 
 ## Add a trail

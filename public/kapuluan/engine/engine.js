@@ -21,7 +21,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const DEG = Math.PI / 180;
 const MIN_P = 25 * DEG, MAX_P = 80 * DEG;
 const emit = (name, detail) => document.dispatchEvent(new CustomEvent('kapuluan:' + name, { detail }));
-const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)'), calm = () => reduced && reduced.matches;
 
 Kapuluan.state = { base: null, overlay: null };
 Kapuluan.mode = null;
@@ -71,8 +71,10 @@ function clampGoal(g) {
 let lift = 0;
 function groundLevel() {
   if (!world.base.camera.follow) return 0;
-  const r = cur.dist * 0.12, y = world.surfaceY;   // a mean of five points, so that a drag over small hills stays calm
-  return (2 * y(cur.tx, cur.tz) + y(cur.tx - r, cur.tz) + y(cur.tx + r, cur.tz) + y(cur.tx, cur.tz - r) + y(cur.tx, cur.tz + r)) / 6;
+  const r = cur.dist * 0.12, y = world.surfaceY, [fx, fz] = fwd(cur.heading), back = cur.dist * Math.sin(cur.pitch);
+  const mean = (2 * y(cur.tx, cur.tz) + y(cur.tx - r, cur.tz) + y(cur.tx + r, cur.tz) + y(cur.tx, cur.tz - r) + y(cur.tx, cur.tz + r)) / 6; // so that a drag over small hills stays calm
+  const x = cur.tx - fx * back, z = cur.tz - fz * back, side = cur.dist * 0.22;   // below the camera and on both sides, so that it starts to climb before a mountain comes
+  return Math.max(mean, Math.max(y(x, z), y(x - fz * side, z + fx * side), y(x + fz * side, z - fx * side)) + 10 - cur.dist * Math.cos(cur.pitch));
 }
 const fwd = (h) => [Math.sin(h), -Math.cos(h)];     // ground direction the camera faces
 const rgt = (h) => [Math.cos(h), Math.sin(h)];
@@ -80,7 +82,7 @@ const rgt = (h) => [Math.cos(h), Math.sin(h)];
 function applyCamera() {
   const sinP = Math.sin(cur.pitch), cosP = Math.cos(cur.pitch), [fx, fz] = fwd(cur.heading);
   camera.position.set(cur.tx - fx * cur.dist * sinP, lift + cur.dist * cosP, cur.tz - fz * cur.dist * sinP);
-  if (world.base.camera.follow) camera.position.y = Math.max(camera.position.y, world.surfaceY(camera.position.x, camera.position.z) + 12);
+  if (world.base.camera.follow) camera.position.y = Math.max(camera.position.y, world.surfaceY(camera.position.x, camera.position.z) + 5); // the last guard: groundLevel() comes first and is smooth
   camera.lookAt(cur.tx, lift, cur.tz);
 }
 const unitsPerPx = (dist = cur.dist) => (2 * dist * Math.tan(camera.fov * DEG / 2)) / innerHeight;
@@ -91,7 +93,7 @@ function flyTo(to, ms = 1200) {
   fly = { from: { ...cur }, to: t, t0: performance.now(), ms };
 }
 function cancelFly() { if (fly) { Object.assign(goal, cur); fly = null; } }
-const nearestTurn = () => Math.round(cur.heading / (2 * Math.PI)) * 2 * Math.PI;
+const nearestTurn = (want = 0) => Math.round((cur.heading - want) / (2 * Math.PI)) * 2 * Math.PI; // whole turns, so that the map takes the short way
 function resetView() { flyTo({ ...world.home, heading: nearestTurn() }, 900); }
 
 /* What the interface covers while the panel is open. Until the page calls setPadding, these are the sizes in engine.css. */
@@ -102,7 +104,7 @@ Kapuluan.setPadding = (p) => { given = p && { top: 0, right: 0, bottom: 0, left:
    phoneTop is the part of a phone screen that a tall header covers. It counts only until the page calls setPadding.
    look can name a heading and a pitch in degrees, for a thing that has a best side. */
 function frame(x, z, dist, phoneTop, look = {}) {
-  const p = padding(phoneTop), heading = look.heading == null ? goal.heading : nearestTurn() + look.heading * DEG, pitch = (look.pitch || 50) * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
+  const p = padding(phoneTop), heading = look.heading == null ? goal.heading : nearestTurn(look.heading * DEG) + look.heading * DEG, pitch = (look.pitch || 50) * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
   const [rx, rz] = rgt(heading), [fx, fz] = fwd(heading);
   const side = (p.right - p.left) / 2 * upp, down = (p.bottom - p.top) / 2 * upp / Math.cos(pitch);
   flyTo({ tx: x + rx * side - fx * down, tz: z + rz * side - fz * down, dist: d, pitch, heading });
@@ -147,7 +149,7 @@ async function createWorld(base) {
       t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
       return t;
     },
-    home: { tx: MAP_CENTER.x, tz: MAP_CENTER.y, heading: 0, pitch: 55 * DEG, dist: base.camera.start * u, ...base.camera.home },
+    home: { tx: MAP_CENTER.x, tz: MAP_CENTER.y, heading: 0, pitch: 55 * DEG, dist: (innerWidth < 760 && base.camera.startPhone || base.camera.start) * u, ...base.camera.home },
     contains: (lon, lat) => lon >= a.west && lon <= a.east && lat >= a.south && lat <= a.north,
     overlays: {},
   };
@@ -196,7 +198,7 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
     showLayer(active, false);
     document.body.classList.remove('m-' + active.cfg.mode);
   }
-  if (world !== W) { world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); lift = groundLevel(); applyCamera(); }
+  if (world !== W) { if (world && world.ground.free) world.ground.free(); world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); lift = groundLevel(); applyCamera(); }
   active = next; mode = Kapuluan.mode = active.mode;
   showLayer(active, true);
   document.body.classList.add('m-' + cfg.mode);
@@ -331,7 +333,7 @@ function update(dt) {
     cur.dist = Math.exp(Math.log(cur.dist) + (Math.log(goal.dist) - Math.log(cur.dist)) * damp(8, dt));
   }
   const level = groundLevel();
-  lift = fly || !calm() ? lift + (level - lift) * damp(4, dt) : level;
+  lift = calm() ? level : lift + (level - lift) * damp(level > lift ? 7 : 3, dt);
   applyCamera();
   const still = !fly && Math.abs(level - lift) < cur.dist * 1e-3 && Math.hypot(goal.tx - cur.tx, goal.tz - cur.tz) < cur.dist * 1e-3 && Math.abs(goal.heading - cur.heading) < 1e-3
     && Math.abs(goal.pitch - cur.pitch) < 1e-3 && Math.abs(goal.dist / cur.dist - 1) < 1e-3;

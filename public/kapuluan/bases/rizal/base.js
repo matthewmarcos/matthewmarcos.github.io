@@ -7,12 +7,12 @@ Kapuluan.base({
   "area": { "west": 121.08, "south": 14.33021, "east": 121.56, "north": 14.875 },
   "margin": -5,
   "exaggeration": 1.7,
-  "camera": { "start": 46, "min": 4.5, "max": 92, "closeUp": 1, "follow": true, "home": { "tx": 110, "tz": -90, "pitch": 0.98 } },
+  "camera": { "start": 31, "startPhone": 56, "min": 4.5, "max": 92, "closeUp": 1, "follow": true, "home": { "tx": 145, "tz": -205, "pitch": 0.72 } },
   "ground": "photo",
   "terrain": { "file": "bases/rizal/terrain.js", "name": "RIZAL_TERRAIN", "w": 1536, "h": 1800 },
   "pictures": [
     { "file": "bases/rizal/ground.js", "name": "RIZAL_GROUND", "w": 3072, "h": 3600, "quality": 78, "sharpen": 0.5 },
-    { "file": "bases/rizal/trails.js", "name": "RIZAL_TRAILS", "w": 4096, "h": 3364, "quality": 80, "sharpen": 0.8, "late": true,
+    { "file": "bases/rizal/trails.js", "name": "RIZAL_TRAILS", "w": 4096, "h": 3364, "quality": 80, "sharpen": 0.8, "late": true, "from": 450,
       "area": { "west": 121.14, "south": 14.56, "east": 121.48, "north": 14.83 } }
   ],
   "clouds": { "from": 700, "to": 1900, "layers": 5, "height": 120, "gap": 3.2 },

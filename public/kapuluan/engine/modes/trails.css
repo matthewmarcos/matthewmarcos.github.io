@@ -6,12 +6,11 @@
 .t-mark { stroke: var(--color-line-strong); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .t-now { stroke: var(--color-bad); stroke-width: 2; vector-effect: non-scaling-stroke; }
 /* the slider lies on the same line as the picture: a thumb of 1.5rem runs half its width past each end */
-.t-head input { display: block; width: calc(100% + 1.5rem); margin: 0 -0.75rem; height: var(--size-target); accent-color: var(--color-bad); cursor: pointer; background: none; appearance: none; -webkit-appearance: none; }
-.t-head input::-webkit-slider-runnable-track { height: 4px; margin: 0 0.75rem; border-radius: 2px; background: var(--color-line-strong); }
-.t-head input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--color-line-strong); }
-.t-head input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; margin: calc(2px - 0.75rem) -0.75rem 0; border-radius: 50%; background: var(--color-bad); border: 3px solid var(--color-surface); box-shadow: var(--shadow-sm); }
+.t-head input { display: block; width: calc(100% + 1.5rem); margin: 0 -0.75rem; height: var(--size-target); accent-color: var(--color-bad); cursor: pointer; background: none; appearance: none; -webkit-appearance: none; touch-action: none; }
+.t-head input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(var(--color-line-strong) 0 0) center / calc(100% - 1.5rem) 100% no-repeat; }
+.t-head input::-moz-range-track { height: 4px; background: linear-gradient(var(--color-line-strong) 0 0) center / calc(100% - 1.5rem) 100% no-repeat; }
+.t-head input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; margin: calc(2px - 0.75rem) 0 0; border-radius: 50%; background: var(--color-bad); border: 3px solid var(--color-surface); box-shadow: var(--shadow-sm); }
 .t-head input::-moz-range-thumb { width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); border-radius: 50%; background: var(--color-bad); border: 3px solid var(--color-surface); box-shadow: var(--shadow-sm); }
-.t-head input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -8px; border-radius: var(--radius-sm); }
 .t-read { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--type-size-sm); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
 .t-read b { color: var(--color-ink); }
 
@@ -21,13 +20,11 @@
 .t-stops button { display: grid; grid-template-columns: 1fr 4rem 4.5rem; align-items: center; width: 100%; min-height: var(--size-target); padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; font-size: var(--type-size-base); text-align: right; cursor: pointer; font-variant-numeric: tabular-nums; }
 .t-stops b { text-align: left; font-weight: var(--type-weight-semibold); }
 .t-stops button:hover { background: var(--color-surface-raised); }
-.t-stops button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; border-radius: var(--radius-sm); }
 body.m-trails dl.facts { display: grid; grid-template-columns: minmax(6.5rem, max-content) 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
 body.m-trails dl.facts dt { color: var(--color-ink-muted); font-weight: 600; }
 
 /* on the map */
-body.m-trails .lbl.sel { visibility: hidden; } /* the stops name the open trail */
-.lbl.t-lbl { visibility: visible; }
+.t-open > .lbl.sel { visibility: hidden; } /* the stops name the open trail */
 .t-pin, .t-dot { position: absolute; left: 0; top: 0; border-radius: 50%; }
 .t-pin { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: #fff; border: 2.5px solid #2a1809; }
 .t-pin.start { background: #5fd36b; width: 14px; height: 14px; margin: -7px 0 0 -7px; }

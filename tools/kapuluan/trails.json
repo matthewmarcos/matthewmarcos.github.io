@@ -40,7 +40,7 @@
       "via": [
         { "at": [121.3262, 14.7128], "name": "Santa Inez", "kind": "start" },
         { "at": [121.3201, 14.7591], "name": "Sitio Kinabuan" },
-        { "at": [121.3172, 14.775], "name": "Sitio Sadlak", "kind": "camp" },
+        { "at": [121.3165, 14.7744], "name": "Sitio Sadlak", "kind": "camp" },
         { "at": [121.3182, 14.7815], "name": "Irid campsite", "kind": "camp" },
         { "at": [121.3241, 14.7892], "name": "Mount Irid", "kind": "summit" }
       ],
@@ -55,17 +55,17 @@
       "route": [
         "Santa Inez to Sitio Kinabuan: an easy walk along the river, with many crossings. Kinabuan Falls is a short side trip.",
         "Sitio Kinabuan to Sitio Sadlak: the valley becomes narrow. Sadlak has water and is a common place to camp.",
-        "Sitio Sadlak to the top: more than 800 m of climb through forest, then slippery rock near the end.",
+        "Sitio Sadlak to the top: more than 700 m of climb through forest, then slippery rock near the end.",
         "Go back the same way."
       ],
       "know": [
         "You need a permit in writing, a guide and registration at the barangay hall. Ask about one week before.",
-        "There are 11 or more river crossings. After heavy rain you cannot cross them.",
+        "There are about 11 river crossings. After heavy rain you cannot cross them.",
         "Expect leeches and plants that burn the skin (lipa).",
         "The army closed this mountain in December 2015. We found no closure for 2026, but ask.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
-      "map": "The path from Santa Inez to Sadlak has good detail. The last 2 km are drawn with few points, so the real path has more turns. The line ends near the top that Pinoy Mountaineer gives. In the height data, the highest ground is about 400 m farther east, at about 1,470 m. One hiker measured about 31 km there and back by GPS, so expect to walk more than the length of this line. Do not use this map for navigation.",
+      "map": "The path from Santa Inez to Sadlak has good detail. The last 2 km are drawn with few points, so the real path has more turns. The line ends near the place that Pinoy Mountaineer gives as the top, at about 1,410 m in the height data. OpenStreetMap and the height data put the highest ground about 400 m farther east, at about 1,470 m, but no path is mapped to it. One hiker recorded about 31 km there and back, so expect to walk more than the length of this line. Do not use this map for navigation.",
       "sources": [
         {
           "title": "Mt. Irid in Tanay, Rizal, Pinoy Mountaineer (2015, changed 2016)",
@@ -76,12 +76,16 @@
           "url": "https://www.pinoymountaineer.com/2015/12/mountain-news-mt-irid-and-mt-tukduang-banoi-closed-due-to-military-operations.html"
         },
         {
-          "title": "A hiker's GPS record of Mt. Irid, Pinoy Solo Hiker (2018)",
+          "title": "A hiker's record of Mt. Irid, Pinoy Solo Hiker (2018)",
           "url": "https://pinoysolohiker.blogspot.com/2018/11/mt-irid.html"
         },
         {
           "title": "Tanay opens all tourism activities, Manila Bulletin (6 December 2026)",
           "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
+        },
+        {
+          "title": "Tanay cancels outdoor activities because of bad weather, Manila Bulletin (October 2024)",
+          "url": "https://mb.com.ph/2024/10/22/tanay-lgu-cancels-outdoor-tourism-activities-due-to-inclement-weather"
         },
         {
           "title": "Trail line: OpenStreetMap contributors",
@@ -123,13 +127,13 @@
       ],
       "know": [
         "You need a local guide. Register at the barangay hall in San Andres.",
-        "The guide chooses the direction of the loop and the paths that are open on that day.",
+        "Ask the guide which paths are open and in which direction you will go.",
         "The rocks are loose and slippery on the steep parts, and there are stream crossings.",
-        "There is little shade near the top. Bring water.",
-        "Mount Batolusong, on the west side of this valley, can be closed: guide sites did not agree in December 2026. Ask before you add it.",
+        "The sun can be very strong. Bring water.",
+        "Mount Batolusong, on the west side of this valley, can be closed. A guide site said so in December 2026. Ask before you add it.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
-      "map": "The line joins the mapped ridge path and the mapped creek path. Guides describe the same idea, up one side and down the other, but the exact paths can be different. A guide site gives 10 km for its route. The satellite pictures from 2024 to 2026 show a dirt road that crosses the north side and follows a part of the upper ridge. OpenStreetMap does not have this road, and it can change the path there. Do not use this map for navigation.",
+      "map": "The line joins the mapped ridge path and the mapped creek path. Guides describe the same idea, up one side and down the other, but the exact paths can be different. A guide site gives 10 km for its route and 765 m for the top. The height data gives 714 m, and OpenStreetMap gives 710 m. The satellite pictures from 2024 to 2026 show a dirt road that crosses the north side and follows a part of the upper ridge. OpenStreetMap does not have this road, and it can change the path there. Do not use this map for navigation.",
       "sources": [
         {
           "title": "Mt. Mapalad guide, Hike to Mountains (2022)",
@@ -148,6 +152,10 @@
           "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
         },
         {
+          "title": "Tanay cancels outdoor activities because of bad weather, Manila Bulletin (October 2024)",
+          "url": "https://mb.com.ph/2024/10/22/tanay-lgu-cancels-outdoor-tourism-activities-due-to-inclement-weather"
+        },
+        {
           "title": "Trail line: OpenStreetMap contributors",
           "url": "https://www.openstreetmap.org/copyright"
         }
@@ -155,14 +163,14 @@
     },
     {
       "id": "daraitan",
-      "name": "Mount Daraitan and Tinipak",
+      "name": "Daraitan and Tinipak",
       "province": "Tanay, Rizal",
       "region": "calabarzon",
       "category": "day",
       "rank": 3,
       "shape": "loop",
       "top": "Mount Daraitan",
-      "look": { "heading": 75, "pitch": 60 },
+      "look": { "heading": 20, "pitch": 50 },
       "via": [
         { "at": [121.4292, 14.6039], "name": "Daraitan", "kind": "start" },
         { "at": [121.4388, 14.6135], "name": "Mount Daraitan", "kind": "summit" },
@@ -180,19 +188,19 @@
       ],
       "route": [
         "Daraitan to the top: a steep forest climb of about 500 m, then sharp limestone near the end.",
-        "The top to the river path: a steep way down on the other side of the mountain.",
-        "The river path to Tinipak: a short walk upstream to the white rocks.",
+        "Back along the ridge for about 600 m, then a steep path down to the river.",
+        "The river path to Tinipak: a short walk downstream to the white rocks.",
         "Back to Daraitan: about 2.6 km along the river, below the cliffs."
       ],
       "know": [
         "You need a registered guide, at most 5 hikers for each guide. Register at the barangay hall. A guide site gives a limit of 300 hikers a day.",
         "The rocks are sharp and slippery. There is no water on the upper mountain.",
-        "The river can rise fast. On 30 November 2026 a flood stopped more than 400 visitors in Daraitan.",
+        "The river can rise fast. At the end of November 2026 a flood trapped more than 400 visitors in Daraitan. If clear water turns brown, leave the river at once.",
         "Tinipak Cave is closed so that it can recover (one guide site, 2026). The river is open.",
         "Be quiet and respectful at Tinipak. It is a sacred place.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
-      "map": "The line goes to the top that Pinoy Mountaineer gives. In the height data, the highest ground of the ridge is about 250 m farther north. A guide site gives 8 to 9 km for the full loop. Do not use this map for navigation.",
+      "map": "The line goes to the top that Pinoy Mountaineer gives. It is at about 655 m in the height data, and the highest ground of the ridge is about 250 m farther north, at about 700 m. OpenStreetMap also has a second path down that starts near the top. The river is in a deep, narrow valley that the height data cannot show well, so the heights along it are not exact. A guide site gives 8 to 9 km for the full loop. Do not use this map for navigation.",
       "sources": [
         {
           "title": "Mt. Daraitan, Pinoy Mountaineer (2014, changed 2017)",
@@ -215,6 +223,10 @@
           "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
         },
         {
+          "title": "Tanay cancels outdoor activities because of bad weather, Manila Bulletin (October 2024)",
+          "url": "https://mb.com.ph/2024/10/22/tanay-lgu-cancels-outdoor-tourism-activities-due-to-inclement-weather"
+        },
+        {
           "title": "Trail line: OpenStreetMap contributors",
           "url": "https://www.openstreetmap.org/copyright"
         }
@@ -222,7 +234,7 @@
     },
     {
       "id": "maynoba",
-      "name": "Mount Maynoba and Mount Cayabu",
+      "name": "Maynoba and Cayabu",
       "local": "Also written Maynuba",
       "province": "Tanay, Rizal",
       "region": "calabarzon",
@@ -233,24 +245,24 @@
       "look": { "heading": 262, "pitch": 56 },
       "via": [
         { "at": [121.3418832, 14.6637235], "name": "Cayabu", "kind": "start" },
-        { "at": [121.3323, 14.6678], "name": "Mount Cayabu", "kind": "peak" },
+        { "at": [121.3323, 14.6678], "name": "First top", "kind": "peak" },
         { "at": [121.32728, 14.6684], "name": "Main ridge" },
-        { "at": [121.3261, 14.6626], "name": "North top", "kind": "peak" },
+        { "at": [121.3261, 14.6626], "name": "Mount Cayabu", "kind": "peak" },
         { "at": [121.3232, 14.658], "name": "Mount Maynoba", "kind": "summit" },
         { "at": [121.3418832, 14.6637235], "name": "Cayabu", "kind": "end" }
       ],
       "hook": "Two tops on one ridge, then a valley with eight small waterfalls.",
-      "about": "The trail climbs Mount Cayabu first. Then it follows the ridge to Mount Maynoba, with open grass and wide views. The way down goes through a valley with eight small waterfalls. Local guides say that the name Maynoba comes from a plant, the tuba.",
+      "about": "The trail climbs through forest to a long ridge. It follows the ridge over Mount Cayabu to Mount Maynoba, with open grass and wide views. The way down goes through a valley with eight small waterfalls. Local guides say that the name Maynoba comes from a plant, the tuba.",
       "facts": [
         { "label": "Height", "value": "728 m (Pinoy Mountaineer)" },
         { "label": "Difficulty", "value": "3 of 9 to the top, 4 of 9 for the loop" },
-        { "label": "Time", "value": "4 to 7 hours for the loop" },
+        { "label": "Time", "value": "4 to 9 hours for the loop" },
         { "label": "Start and end", "value": "Barangay Cayabu, Tanay" }
       ],
       "route": [
-        "Cayabu to the top of Mount Cayabu: steep and through trees. Some parts have ropes.",
-        "Mount Cayabu to the main ridge, then south along it, through tall grass.",
-        "Over the north top to the highest point of the loop.",
+        "Cayabu to the first top: steep and through trees. Some parts have ropes.",
+        "The first top to the main ridge, then south to Mount Cayabu, through tall grass.",
+        "Along the ridge to Mount Maynoba, the highest point of the loop.",
         "Down the valley to Cayabu: past the waterfalls. The last one is Maynoba Falls."
       ],
       "know": [
@@ -260,7 +272,7 @@
         "There is almost no shade on the ridge and almost no phone signal.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
-      "map": "OpenStreetMap does not have the eight waterfalls, so this map does not mark them. OpenStreetMap puts the name of the peak on the north top, at about 650 m. The highest point of the loop is 600 m farther south. In the height data it is about 720 m, which fits the 728 m that hikers give, so this map puts the name there. A guide site gives 8 km for the loop. Do not use this map for navigation.",
+      "map": "OpenStreetMap does not have the eight waterfalls, so this map does not mark them. Sources do not agree on the names of the tops. Hikers give 728 m for Mount Maynoba and about 660 m for Mount Cayabu. In the height data, that fits the highest point of the loop (about 720 m) and the top before it (about 660 m), so this map puts the names there. OpenStreetMap puts them on the two lower tops, at about 660 m and 490 m. The ridge goes higher to the south-west, but the loop does not. A guide site gives 8 km for the loop. Do not use this map for navigation.",
       "sources": [
         {
           "title": "Mt. Maynoba in Tanay, Rizal, Pinoy Mountaineer (2016)",
@@ -277,6 +289,10 @@
         {
           "title": "Tanay opens all tourism activities, Manila Bulletin (6 December 2026)",
           "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
+        },
+        {
+          "title": "Tanay cancels outdoor activities because of bad weather, Manila Bulletin (October 2024)",
+          "url": "https://mb.com.ph/2024/10/22/tanay-lgu-cancels-outdoor-tourism-activities-due-to-inclement-weather"
         },
         {
           "title": "Trail line: OpenStreetMap contributors",

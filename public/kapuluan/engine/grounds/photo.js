@@ -94,11 +94,13 @@ return loadPicture(wide).then((t) => {
   return {
     /* The sharp picture matters only when the camera comes near, so a person who stays far away never downloads it. */
     update(cur) {
-      if (asked || !close || cur.dist > 1100) return;
+      if (asked || !close || cur.dist > (close.from || 1100)) return;
       asked = true;
       Kapuluan.loadScript(close.file).then(() => loadPicture(close)).then((c) => { own.uClose.value = c; own.uCloseOn.value = 1; })
         .catch(() => setTimeout(() => { asked = false; }, 30000)); // the map stays complete with the wide picture; try again later
     },
+    /* A phone has not enough memory for two of these maps. Three.js sends the pictures again when the map comes back. */
+    free() { for (const k of ['uWide', 'uClose', 'uRelief']) own[k].value.dispose(); },
   };
 });
 };
