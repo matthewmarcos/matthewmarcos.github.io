@@ -87,6 +87,7 @@ for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
   scene.add(outside);
 }
 
+sky.still(); // the land does not move, so one shadow picture for each position of the sun is enough
 let asked = false;
 return loadPicture(wide).then((t) => {
   own.uWide.value = t;
@@ -96,7 +97,7 @@ return loadPicture(wide).then((t) => {
       if (asked || !close || cur.dist > 1100) return;
       asked = true;
       Kapuluan.loadScript(close.file).then(() => loadPicture(close)).then((c) => { own.uClose.value = c; own.uCloseOn.value = 1; })
-        .catch(() => { asked = true; }); // the map stays complete with the wide picture
+        .catch(() => setTimeout(() => { asked = false; }, 30000)); // the map stays complete with the wide picture; try again later
     },
   };
 });

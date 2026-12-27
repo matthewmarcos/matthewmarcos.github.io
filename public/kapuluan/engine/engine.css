@@ -10,6 +10,11 @@
     font: 600 18px system-ui, sans-serif; z-index: 50; text-align: center; padding: 24px; transition: opacity .6s; }
   #boot.done { opacity: 0; pointer-events: none; }
 
+  #boot button { margin-top: 14px; padding: 8px 18px; border: 0; border-radius: 99px; background: var(--gold); color: #3a2200; font: inherit; cursor: pointer; }
+  #note { position: fixed; left: 50%; bottom: 40px; z-index: 30; transform: translateX(-50%); max-width: calc(100vw - 28px); padding: 9px 16px; border-radius: 12px;
+    background: rgba(30,18,8,.9); color: #ffe7b0; font-size: 14px; }
+  #note:empty { display: none; }
+
   /* top-left brand + search */
   #top { position: fixed; top: 14px; left: 14px; z-index: 10; width: min(340px, calc(100vw - 28px)); }
   #brand { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px 4px; color: #fff4dc; text-shadow: 0 1px 8px rgba(0,0,0,.45); }

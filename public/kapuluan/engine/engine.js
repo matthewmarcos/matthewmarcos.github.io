@@ -11,7 +11,7 @@
      Kapuluan.view                          zoomBy(factor), resetView(), resetNorth(), heading, pitch, atMin, atMax
      Kapuluan.setPadding({ top, right, bottom, left })   px that the interface covers while the panel is open
      Kapuluan.setSky({ hour, weather })     time of day and weather
-   Events on document: kapuluan:loading, kapuluan:change, kapuluan:error, kapuluan:select, kapuluan:camera */
+   Events on document: kapuluan:loading, kapuluan:change, kapuluan:ready (first picture), kapuluan:error, kapuluan:select, kapuluan:camera */
 (function () {
 'use strict';
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
@@ -28,10 +28,11 @@ Kapuluan.state = { base: null, overlay: null };
 Kapuluan.mode = null;
 
 Kapuluan.start = async function start() {
+const photos = Kapuluan.loadScript('engine/data/photos.js');
+photos.catch(() => {}); // reported below
 let THREE;
-try {
-  [THREE] = await Promise.all([import(THREE_URL), Kapuluan.loadScript('engine/data/photos.js')]);
-} catch (e) { emit('error', { message: 'Three.js did not load from cdn.jsdelivr.net. Check your connection.' }); throw e; }
+try { THREE = await import(THREE_URL); } catch (e) { emit('error', { message: 'Three.js did not load from cdn.jsdelivr.net. Check your connection.' }); throw e; }
+try { await photos; } catch (e) { emit('error', { message: e.message }); throw e; }
 
 /* ---------------- renderer ---------------- */
 const canvas = $('#view');
@@ -72,7 +73,7 @@ const unitsPerPx = (dist = cur.dist) => (2 * dist * Math.tan(camera.fov * DEG / 
 
 function flyTo(to, ms = 1200) {
   const t = { ...goal, ...to }; clampGoal(t);
-  if (calm()) { fly = null; Object.assign(goal, t); Object.assign(cur, t); return; }
+  if (calm()) { fly = null; moving = true; Object.assign(goal, t); Object.assign(cur, t); return; }
   fly = { from: { ...cur }, to: t, t0: performance.now(), ms };
 }
 function cancelFly() { if (fly) { Object.assign(goal, cur); fly = null; } }
@@ -158,24 +159,29 @@ async function createOverlay(W, cfg) {
 }
 function showLayer(o, on) { o.scene.visible = on; o.labelsEl.hidden = o.toolsEl.hidden = !on; }
 
+/* Keep the address equal to what is open, also after a link that failed, so that the same link works again. */
+function showHash() {
+  const hash = Kapuluan.hashFor(Kapuluan.state);
+  if (location.hash && location.hash !== hash) history.replaceState(null, '', hash);
+}
 let opening = Promise.resolve();
 Kapuluan.open = (want) => (opening = opening.catch(() => {}).then(() => openNow(want)));
 async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.overlay }) {
   const baseDef = Kapuluan.bases.find((b) => b.slug === base) || Kapuluan.bases[0], here = Kapuluan.overlaysOn(baseDef.slug);
   const cfg = here.find((o) => o.slug === overlay) || here[0];
-  if (world && world.base === baseDef && active && active.cfg === cfg) return;
+  if (world && world.base === baseDef && active && active.cfg === cfg) return showHash();
   emit('loading', { base: baseDef.slug, overlay: cfg.slug });
   let W, next;
   try {
     W = worlds[baseDef.slug] = worlds[baseDef.slug] || await createWorld(baseDef);
     next = W.overlays[cfg.slug] = W.overlays[cfg.slug] || await createOverlay(W, cfg);
-  } catch (e) { emit('error', { message: e.message }); throw e; }
+  } catch (e) { emit('error', { message: e.message }); if (active) showHash(); throw e; }
   if (active) {
     mode.hover(null); mode.deselect();
     showLayer(active, false);
     document.body.classList.remove('m-' + active.cfg.mode);
   }
-  if (world !== W) { world = W; fly = null; Object.assign(goal, W.home); Object.assign(cur, W.home); applyCamera(); }
+  if (world !== W) { world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); applyCamera(); }
   active = next; mode = Kapuluan.mode = active.mode;
   showLayer(active, true);
   document.body.classList.add('m-' + cfg.mode);
@@ -184,8 +190,7 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
   mode.measureLabels();
   needPick = true;
   Kapuluan.state = { base: baseDef.slug, overlay: cfg.slug };
-  const hash = Kapuluan.hashFor(Kapuluan.state);
-  if (location.hash && location.hash !== hash) history.replaceState(null, '', hash);
+  showHash();
   /* small hook for testing and debugging: window.kapuluan */
   window.kapuluan = Object.assign({ slug: cfg.slug, renderer, cur, goal, regions: W.ground.regions, resetView, camera, world: W }, mode.api);
   emit('change', { ...Kapuluan.state });
@@ -193,13 +198,13 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
 Kapuluan.setSky = (want) => world.sky.set(want);
 $('#sb-close').onclick = () => mode.deselect();
 $('#sb-back').onclick = () => mode.back();
-addEventListener('hashchange', () => Kapuluan.open(Kapuluan.parseHash(location.hash)));
+addEventListener('hashchange', () => { if (active) Kapuluan.open(Kapuluan.parseHash(location.hash)).catch(() => {}); }); // the error event tells the page
 
 await Kapuluan.open(Kapuluan.parseHash(location.hash));
 
 /* ---------------- input ---------------- */
 const keys = new Set();
-const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable); };
+const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA' || a.isContentEditable); };
 const MOVES = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'KeyZ', 'KeyX', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;

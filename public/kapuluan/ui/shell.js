@@ -9,16 +9,30 @@ const on = (name, fn) => document.addEventListener('kapuluan:' + name, (e) => fn
 /* ---- loading message ---- */
 const boot = $('#boot');
 on('ready', () => boot.classList.add('done'));
-on('error', (d) => { boot.textContent = d.message; boot.classList.remove('done'); });
+/* A failure before the first map covers the page, with a button. Later, the open map stays and a short note shows. */
+on('error', (d) => {
+  clearTimeout(slow);
+  if (!Kapuluan.mode) { boot.innerHTML = `<div>${esc(d.message)}<br><button type="button">Try again</button></div>`; boot.querySelector('button').onclick = () => location.reload(); return; }
+  note.textContent = d.message + '. Try again in a moment.';
+  clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.textContent = ''; }, 8000);
+});
+const note = document.createElement('div');
+note.id = 'note'; note.setAttribute('role', 'status'); document.body.append(note);
+let noteTimer = 0;
 // If the engine never starts (offline, CDN blocked), say so instead of a blank page.
-setTimeout(() => {
+const slow = setTimeout(() => {
   if (!boot.classList.contains('done')) boot.textContent = 'Still loading... If this stays, check your connection: Three.js comes from cdn.jsdelivr.net.';
 }, 9000);
 
 /* ---- topic tabs and title ---- */
+let tabsFor = null;
 on('change', ({ base, overlay }) => {
   const o = Kapuluan.overlays.find((x) => x.slug === overlay);
-  $('#topics').innerHTML = Kapuluan.overlaysOn(base).map((t) => `<a href="${esc(Kapuluan.hashFor({ base, overlay: t.slug }))}" aria-current="${t === o}">${esc(t.title)}<small>${esc(t.tab)}</small></a>`).join('');
+  if (base !== tabsFor) { // draw the tabs again only for a new base map, so that the keyboard focus stays
+    tabsFor = base;
+    $('#topics').innerHTML = Kapuluan.overlaysOn(base).map((t) => `<a href="${esc(Kapuluan.hashFor({ base, overlay: t.slug }))}">${esc(t.title)}<small>${esc(t.tab)}</small></a>`).join('');
+  }
+  Kapuluan.overlaysOn(base).forEach((t, i) => $('#topics').children[i].setAttribute('aria-current', t === o));
   $('#brand b').textContent = o.title; $('#brand span').textContent = o.subtitle;
   document.title = `${o.title}: ${o.subtitle}`;
   search.value = ''; search.placeholder = o.searchHint; hideResults();
@@ -72,7 +86,11 @@ sky.innerHTML = `<label>Time <input type="range" min="5" max="19" step="0.25" ar
 $('#top').append(sky);
 const hourEl = sky.querySelector('input'), clockEl = sky.querySelector('output'), weatherEl = sky.querySelector('select');
 const clock = (h) => { const m = Math.round((h % 1) * 60), n = Math.floor(h); return `${((n + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${n < 12 ? 'AM' : 'PM'}`; };
-hourEl.oninput = () => { clockEl.textContent = clock(+hourEl.value); Kapuluan.setSky({ hour: +hourEl.value }); };
+let skyFrame = 0;
+hourEl.oninput = () => { // a drag sends many events, so change the light once for each picture
+  clockEl.textContent = clock(+hourEl.value);
+  cancelAnimationFrame(skyFrame); skyFrame = requestAnimationFrame(() => Kapuluan.setSky({ hour: +hourEl.value }));
+};
 weatherEl.onchange = () => Kapuluan.setSky({ weather: weatherEl.value });
 on('change', ({ base }) => {
   sky.hidden = !Kapuluan.bases.find((b) => b.slug === base).sky;

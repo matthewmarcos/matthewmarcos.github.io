@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s);
 
 const PLACEHOLDER_NOTE = 'Placeholder entry. Verified content comes in the next phase.';
 const extLink = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-Kapuluan.photoCredit = (p) => `${extLink(p.page, p.by)}, ${p.licenseUrl ? extLink(p.licenseUrl, p.license) : esc(p.license)}, via Wikimedia Commons`;
+Kapuluan.photoCredit = (p) => `${extLink(p.page, p.by)}, ${p.licenseUrl ? extLink(p.licenseUrl, p.license) : esc(p.license)}, via ${/\/\/commons\./.test(p.page) ? 'Wikimedia Commons' : 'Wikipedia'}`;
 
 const hue = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 997; return h; };
 function phStyle(name) {
