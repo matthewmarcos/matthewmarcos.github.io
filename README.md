@@ -26,6 +26,15 @@ Small browser games and puzzle solvers, deployed to GitHub Pages at
   **overlay** on it (a folder with a `topic.js`, such as `likha/`). `#metro-manila/likha` opens both.
   To add a place, see [tools/kapuluan](tools/kapuluan/README.md).
 
+Kapuluan has two parts. `engine/` draws the map. `ui/` is everything around it: the picker, the search,
+the panel, the timeline and the controls. The design and the reasons for it are in
+[docs/kapuluan/DESIGN.md](docs/kapuluan/DESIGN.md). To see it with no install:
+
+```sh
+node dev/kapuluan/serve.mjs            # http://127.0.0.1:37630/kapuluan/index.html
+node dev/kapuluan/serve.mjs --samples  # with invented overlays: a timeline and a long picker
+```
+
 Game logic lives in [src/games/](src/games/) as plain TypeScript modules with no React
 imports, so it's unit-testable on its own — that's where the tests are.
 
