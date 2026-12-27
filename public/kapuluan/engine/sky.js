@@ -10,15 +10,16 @@ const WEATHER = {
   clear: { cover: 0.66, cloudAlpha: 0.7, sun: 1, ambient: 1, haze: 1, grey: 0, rain: 0 },
   fair: { cover: 0.54, cloudAlpha: 1, sun: 1, ambient: 1, haze: 1, grey: 0, rain: 0 },
   cloudy: { cover: 0.36, cloudAlpha: 1.1, sun: 0.55, ambient: 1.05, haze: 0.8, grey: 0.5, rain: 0 },
-  rain: { cover: 0.26, cloudAlpha: 1.15, sun: 0.22, ambient: 0.95, haze: 0.55, grey: 0.85, rain: 1 },
+  rain: { cover: 0.26, cloudAlpha: 1.15, sun: 0.22, ambient: 0.7, haze: 0.55, grey: 0.85, rain: 1 },
 };
 /* sun colour and sky colours by the height of the sun, in degrees */
 const LIGHT = [
-  { at: -8, sun: '#22305c', power: 0.0, horizon: [0.10, 0.13, 0.24], zenith: [0.02, 0.04, 0.12], ambient: 0.32 },
-  { at: -1, sun: '#ff7a3c', power: 0.5, horizon: [0.78, 0.42, 0.30], zenith: [0.10, 0.16, 0.38], ambient: 0.5 },
-  { at: 7, sun: '#ffb066', power: 2.6, horizon: [0.92, 0.68, 0.48], zenith: [0.16, 0.32, 0.62], ambient: 0.65 },
-  { at: 24, sun: '#ffe3b8', power: 3.3, horizon: [0.70, 0.80, 0.82], zenith: [0.16, 0.40, 0.76], ambient: 0.8 },
-  { at: 50, sun: '#fff4e2', power: 3.6, horizon: [0.66, 0.81, 0.85], zenith: [0.16, 0.41, 0.78], ambient: 0.9 },
+  { at: -14, sun: '#5b74b8', power: 1.0, horizon: [0.13, 0.17, 0.29], zenith: [0.03, 0.05, 0.14], ambient: 0.75 },
+  { at: -3, sun: '#c98a8e', power: 1.7, horizon: [0.46, 0.40, 0.46], zenith: [0.12, 0.17, 0.36], ambient: 0.85 },
+  { at: 4, sun: '#ff9f5e', power: 3.6, horizon: [0.78, 0.60, 0.50], zenith: [0.20, 0.32, 0.56], ambient: 0.9 },
+  { at: 14, sun: '#ffcf94', power: 3.9, horizon: [0.78, 0.76, 0.70], zenith: [0.17, 0.38, 0.70], ambient: 0.95 },
+  { at: 30, sun: '#ffe9c8', power: 3.6, horizon: [0.68, 0.80, 0.84], zenith: [0.16, 0.41, 0.77], ambient: 0.95 },
+  { at: 55, sun: '#fff4e2', power: 3.3, horizon: [0.66, 0.81, 0.85], zenith: [0.16, 0.41, 0.78], ambient: 0.95 },
 ];
 
 /* Where the sun stands over a place at a local solar hour. Returns a unit vector: x east, y up, z south. */
@@ -50,11 +51,11 @@ Kapuluan.createSky = function ({ THREE, scene, renderer, base, bounds, center })
   const pmrem = new THREE.PMREMGenerator(renderer);
 
   /* sky: a gradient dome, also baked into the environment map for reflections */
-  const skyU = { uHorizon: { value: new THREE.Vector3(0.66, 0.81, 0.85) }, uZenith: { value: new THREE.Vector3(0.16, 0.41, 0.78) }, uGround: { value: new THREE.Vector3(0.08, 0.24, 0.32) } };
+  const skyU = { uHorizon: { value: new THREE.Vector3(0.66, 0.81, 0.85) }, uZenith: { value: new THREE.Vector3(0.16, 0.41, 0.78) }, uGround: { value: new THREE.Vector3(0.08, 0.24, 0.32) }, uFog: { value: scene.fog.color }, uMelt: { value: 0 } };
   const skyMat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
     vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `varying vec3 vD; uniform vec3 uHorizon, uZenith, uGround;
+    fragmentShader: `varying vec3 vD; uniform vec3 uHorizon, uZenith, uGround, uFog; uniform float uMelt;
       void main(){
         float h = clamp(normalize(vD).y, -1.0, 1.0);
         vec3 c = mix(uHorizon, uZenith, pow(clamp(h, 0.0, 1.0), 0.45));
@@ -62,6 +63,7 @@ Kapuluan.createSky = function ({ THREE, scene, renderer, base, bounds, center })
         gl_FragColor = vec4(c, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, linearToOutputTexel(vec4(uFog, 1.0)).rgb, uMelt * (1.0 - smoothstep(0.0, 0.16, h)));
       }`,
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(9000, 24, 12), skyMat);
@@ -178,15 +180,16 @@ Kapuluan.createSky = function ({ THREE, scene, renderer, base, bounds, center })
     const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
     const v = sunVector(base.origin.lat, state.hour == null ? 9.5 : state.hour, day);
     const elevation = Math.asin(v[1]) / DEG, L = lightAt(elevation);
-    sunDir.set(v[0], Math.max(v[1], 0.09), v[2]).normalize(); placeSun();   // keep the shadow camera above the ground
+    sunDir.set(v[0], Math.max(v[1], 0.24), v[2]).normalize(); placeSun();   // a lower sun would leave the flat land black
     U.uSunXZ.value.set(clamp(-sunDir.x / sunDir.y, -4, 4), clamp(-sunDir.z / sunDir.y, -4, 4));
-    const greyOf = (c) => { const l = (c[0] + c[1] + c[2]) / 3; return mix3(c, [l * 0.86, l * 0.9, l * 0.94], w.grey); };
+    const greyOf = (c) => { const l = (c[0] + c[1] + c[2]) / 3; return mix3(c, [l * 0.8, l * 0.84, l * 0.88].map((x) => x * (1 - 0.22 * w.rain)), w.grey); };
     const horizon = greyOf(L.horizon), zenith = greyOf(mix3(L.zenith, L.horizon, w.grey * 0.55));
     sun.color.copy(L.color); sun.intensity = L.power * w.sun;
     hemi.intensity = 0.95 * L.ambient * w.ambient; scene.environmentIntensity = 0.5 * L.ambient * w.ambient;
     skyU.uHorizon.value.fromArray(horizon); skyU.uZenith.value.fromArray(zenith); skyU.uGround.value.fromArray(mix3(horizon, [0.05, 0.12, 0.16], 0.7));
     scene.fog.color.setRGB(...horizon.map((c) => Math.min(1, c * 0.97)), THREE.SRGBColorSpace); scene.background.copy(scene.fog.color);
     haze = w.haze;
+    skyU.uMelt.value = 1;   // the haze at the edge of a regional map meets the sky with no line
     U.uCover.value = w.cover; U.uCloudAlpha.value = w.cloudAlpha;
     const lit = clamp(0.25 + L.ambient, 0.3, 1) * (1 - 0.38 * w.grey);
     U.uCloudTint.value.setRGB(lit, lit, lit).lerp(L.color, elevation < 12 ? 0.35 * clamp(L.power / 2, 0.2, 1) : 0);

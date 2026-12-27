@@ -61,10 +61,23 @@ const hintKey = 'kapuluan-hint';
 try { if (sessionStorage.getItem(hintKey) === '1') $('#hint').classList.add('gone'); } catch (e) { /* storage is off */ }
 $('#hint-x').onclick = () => { $('#hint').classList.add('gone'); try { sessionStorage.setItem(hintKey, '1'); } catch (e) { /* storage is off */ } };
 
-/* ---- credits ---- */
-$('#credit-open').onclick = () => $('#credits').showModal();
-$('#credits').onclick = (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); };
-on('ready', () => {
-  $('#photo-credits').innerHTML = Object.values(window.PH_PHOTOS).sort((a, b) => a.file.localeCompare(b.file)).map((p) => `<li>${esc(p.file)}: ${Kapuluan.photoCredit(p)}</li>`).join('');
+/* ---- credit line: the sources of the open base map ---- */
+on('change', ({ base }) => { $('#credit span').innerHTML = Kapuluan.creditLine(base); });
+
+/* ---- time of day and weather, on base maps that have a sky ---- */
+const sky = document.createElement('div');
+sky.id = 'sky'; sky.hidden = true;
+sky.innerHTML = `<label>Time <input type="range" min="5" max="19" step="0.25" aria-label="Time of day"></label><output></output>
+  <label>Weather <select>${[['clear', 'Clear'], ['fair', 'Some clouds'], ['cloudy', 'Cloudy'], ['rain', 'Rain']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
+$('#top').append(sky);
+const hourEl = sky.querySelector('input'), clockEl = sky.querySelector('output'), weatherEl = sky.querySelector('select');
+const clock = (h) => { const m = Math.round((h % 1) * 60), n = Math.floor(h); return `${((n + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${n < 12 ? 'AM' : 'PM'}`; };
+hourEl.oninput = () => { clockEl.textContent = clock(+hourEl.value); Kapuluan.setSky({ hour: +hourEl.value }); };
+weatherEl.onchange = () => Kapuluan.setSky({ weather: weatherEl.value });
+on('change', ({ base }) => {
+  sky.hidden = !Kapuluan.bases.find((b) => b.slug === base).sky;
+  if (sky.hidden) return;
+  const s = Kapuluan.setSky({});
+  hourEl.value = s.hour; weatherEl.value = s.weather; clockEl.textContent = clock(s.hour);
 });
 })();

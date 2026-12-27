@@ -18,9 +18,13 @@ Small browser games and puzzle solvers, deployed to GitHub Pages at
 
 - `/poop-patrol/index.html` — splat-em-up, inspired by Damn Birds
 - `/bro-squad/index.html` — twin-stick roguelite, inspired by Gun Bros
-- `/kapuluan/index.html` — 3D map for learning about the Philippines: food, mountains, peoples,
-  engineering. Three.js comes from jsDelivr and photos from Wikimedia, so it needs a connection.
-  `engine/data/photos.js` holds the credit for each photo; a photo without an entry does not show.
+- `/kapuluan/index.html` — 3D maps for learning about the Philippines: food, mountains, peoples,
+  engineering, history. Three.js comes from jsDelivr and photos from Wikimedia, so it needs a
+  connection. `engine/data/photos.js` holds the credit for each photo; a photo without an entry does
+  not show. `credits.html` lists every source and tool.
+  A map is a **base map** ([bases/](public/kapuluan/bases/): the Philippines, Metro Manila) with an
+  **overlay** on it (a folder with a `topic.js`, such as `likha/`). `#metro-manila/likha` opens both.
+  To add a place, see [tools/kapuluan](tools/kapuluan/README.md).
 
 Game logic lives in [src/games/](src/games/) as plain TypeScript modules with no React
 imports, so it's unit-testable on its own — that's where the tests are.
