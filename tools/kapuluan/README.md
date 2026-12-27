@@ -25,10 +25,14 @@ The work folder keeps the raw results. Delete a file there to make it again.
 ## Terrain file
 
 `data` is base64 of a zlib stream: the high bytes of all heights, the low bytes, then a second plane.
-Heights are in metres. With `"steps": "plane"`, each height is the step from `left + up - corner`.
-Without it, each height is the step from the cell before.
-The second plane is water (0 or 255) at full size for the `photo` ground, and sea depth at half size for
+Heights are in metres. Each value is a step from `left + up - corner`, and steps are folded: 0, -1, 1, -2, 2...
+are 0, 1, 2, 3, 4... The second plane is water (0 or 255) at full size for the `photo` ground, and sea depth at half size for
 the `regions` ground.
+
+## Region file
+
+`polys` has the rings of a region as `[x, z, x, z...]` in steps of 0.01 world units from the point before.
+The first point is a step from 0, 0.
 
 The scripts that made `engine/data/terrain.js` and `engine/data/regions.js` (the Philippines) are not in
 this repository.

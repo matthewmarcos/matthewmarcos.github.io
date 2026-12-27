@@ -34,7 +34,7 @@ const boxOf = (a) => new THREE.Vector4(lonX(a.west), latZ(a.north), lonX(a.east)
 const blank = new THREE.DataTexture(new Uint8Array([90, 100, 80, 255]), 1, 1); blank.needsUpdate = true;
 const [wide, close] = base.pictures;
 const own = {
-  uRelief: { value: reliefTexture(reliefPixels(T, terrain.elev, rise, (x, z) => terrain.plane[z * T.w + x])) },
+  uRelief: { value: reliefTexture(reliefPixels(T, terrain.elev, rise, terrain.plane)) },
   uWide: { value: blank }, uClose: { value: blank }, uCloseOn: { value: 0 },
   uGrid: { value: new THREE.Vector4(T.x0, T.z0, width, depth) }, uCloseBox: { value: close ? boxOf(close.area) : new THREE.Vector4(0, 0, 1, 1) },
 };

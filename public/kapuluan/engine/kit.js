@@ -18,13 +18,19 @@ function plane({ origin, unitsPerKm }) {
 /* Split each edge that is longer than maxEdge at its midpoint until none is left. P is a flat [x, z, ...] list and grows.
    Two triangles that share an edge get the same midpoint, so the mesh has no cracks. */
 function refine(P, tris, maxEdge, passes) {
+  // The midpoints of the edges at one corner are a chain: first[corner], then next[midpoint]. Much faster than a Map of edges.
+  const first = [], next = [], far = [];
   for (let pass = 0; pass < passes; pass++) {
-    const mid = new Map(); let any = false;
+    let any = false;
+    while (first.length < P.length / 2) { first.push(-1); next.push(-1); far.push(-1); }
     const split = (a, b) => {
       const dx = P[2 * a] - P[2 * b], dz = P[2 * a + 1] - P[2 * b + 1];
       if (dx * dx + dz * dz <= maxEdge * maxEdge) return -1;
-      const k = edgeKey(a, b); let m = mid.get(k);
-      if (m === undefined) { m = P.length / 2; P.push((P[2 * a] + P[2 * b]) / 2, (P[2 * a + 1] + P[2 * b + 1]) / 2); mid.set(k, m); any = true; }
+      if (a > b) { const t = a; a = b; b = t; }
+      for (let m = first[a]; m >= 0; m = next[m]) if (far[m] === b) return m;
+      const m = P.length / 2;
+      P.push((P[2 * a] + P[2 * b]) / 2, (P[2 * a + 1] + P[2 * b + 1]) / 2);
+      first.push(-1); next.push(first[a]); far.push(b); first[a] = m; any = true;
       return m;
     };
     const out = [];
@@ -47,23 +53,34 @@ function refine(P, tris, maxEdge, passes) {
   }
   return tris;
 }
-const edgeKey = (a, b) => (a < b ? a * 4194304 + b : b * 4194304 + a);
 
-/* Read a terrain file (see tools/kapuluan/README.md): heights in metres, then a second plane.
-   The ground kind says what the second plane is: sea depth for "regions", water for "photo".
-   Each height is a step from the cell before it or, with steps: "plane", from the plane through three cells before it, which packs smaller. */
+/* Read a terrain file (see tools/kapuluan/README.md): heights in metres, then a second plane at full or half size.
+   The ground kind says what the second plane is: sea depth for "regions", water for "photo". */
 async function decodeTerrain(T) {
-  const bin = Uint8Array.from(atob(T.data), (c) => c.charCodeAt(0));
+  const text = atob(T.data), bin = new Uint8Array(text.length), n = T.w * T.h;
+  for (let i = 0; i < bin.length; i++) bin[i] = text.charCodeAt(i);
   const raw = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
-  const n = T.w * T.h, elev = new Float32Array(n);
-  const step = (i) => (raw[i] << 8) + raw[n + i];
-  if (T.steps === 'plane') {
-    for (let i = 0; i < n; i++) {
-      const left = i % T.w ? elev[i - 1] : 0, up = i >= T.w ? elev[i - T.w] : 0, corner = i % T.w && i >= T.w ? elev[i - T.w - 1] : 0;
-      elev[i] = (step(i) + left + up - corner) & 65535;
-    }
-  } else for (let i = 0, v = 0; i < n; i++) { v = (v + step(i)) & 65535; elev[i] = v; }
-  return { elev, plane: raw.slice(2 * n) };
+  const second = raw.subarray(2 * n);
+  return {
+    elev: addSteps(new Uint16Array(n), T.w, (i) => (raw[i] << 8) + raw[n + i]),
+    plane: addSteps(new Uint8Array(second.length), second.length < n ? T.w / 2 : T.w, (i) => second[i]),
+  };
+}
+/* Each value is a step from left + up - corner, so the value minus the one above it is the sum of the steps in its row so far.
+   Steps are folded: 0, -1, 1, -2, 2... are 0, 1, 2, 3, 4... */
+function addSteps(out, w, step) {
+  for (let i = 0, row = 0; i < out.length; i++) {
+    if (i % w === 0) row = 0;
+    const s = step(i);
+    row += (s >>> 1) ^ -(s & 1);
+    out[i] = i < w ? row : row + out[i - w];
+  }
+  return out;
+}
+/* A region file keeps each ring as steps of 0.01 units: x, z, x, z... */
+function readRing(steps) {
+  let x = 0, z = 0;
+  return steps.map((d, k) => (k % 2 ? z += d : x += d) / 100);
 }
 /* bilinear height in metres at world (x, z) */
 function heightReader(T, elev) {
@@ -75,16 +92,15 @@ function heightReader(T, elev) {
     return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
   };
 }
-/* Relief map, one RGBA cell per height: slope normal (x, z), height (square root) and `alpha`.
+/* Relief map, one RGBA cell per height: slope normal (x, z), height (square root) and `alpha` (one byte per cell, or nothing).
    Shading per pixel from this map is finer than the mesh. `rise` is world units per km of height. */
 function reliefPixels(T, elev, rise, alpha) {
   const { w, h } = T, rgba = new Uint8Array(w * h * 4), k = rise / 1000 / (2 * T.cell);
-  for (let z = 0; z < h; z++) for (let x = 0; x < w; x++) {
-    const i = z * w + x;
+  const root = Uint8Array.from({ length: T.maxLand + 1 }, (_, e) => Math.sqrt(e / T.maxLand) * 255);
+  for (let z = 0, i = 0; z < h; z++) for (let x = 0; x < w; x++, i++) {
     const gx = (elev[x < w - 1 ? i + 1 : i] - elev[x ? i - 1 : i]) * k, gz = (elev[z < h - 1 ? i + w : i] - elev[z ? i - w : i]) * k;
-    const l = 1 / Math.hypot(gx, 1, gz);
-    rgba[4 * i] = 127.5 - gx * l * 127; rgba[4 * i + 1] = 127.5 - gz * l * 127;
-    rgba[4 * i + 2] = Math.sqrt(elev[i] / T.maxLand) * 255; rgba[4 * i + 3] = alpha ? alpha(x, z) : 255;
+    const l = 127 / Math.sqrt(gx * gx + 1 + gz * gz);
+    rgba[4 * i] = 127.5 - gx * l; rgba[4 * i + 1] = 127.5 - gz * l; rgba[4 * i + 2] = root[elev[i]]; rgba[4 * i + 3] = alpha ? alpha[i] : 255;
   }
   return rgba;
 }
@@ -132,6 +148,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, edgeKey, decodeTerrain, heightReader, reliefPixels, layoutLabels, plain, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, readRing, decodeTerrain, heightReader, reliefPixels, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();
