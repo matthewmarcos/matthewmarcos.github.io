@@ -19,9 +19,8 @@ function plane({ origin, unitsPerKm }) {
    Two triangles that share an edge get the same midpoint, so the mesh has no cracks. */
 function refine(P, tris, maxEdge, passes) {
   // The midpoints of the edges at one corner are a chain: first[corner], then next[midpoint]. Much faster than a Map of edges.
-  const first = [], next = [], far = [];
-  for (let pass = 0; pass < passes; pass++) {
-    let any = false;
+  const first = [], next = [], far = [], done = [];
+  for (let pass = 0; pass < passes && tris.length; pass++) {
     while (first.length < P.length / 2) { first.push(-1); next.push(-1); far.push(-1); }
     const split = (a, b) => {
       const dx = P[2 * a] - P[2 * b], dz = P[2 * a + 1] - P[2 * b + 1];
@@ -30,7 +29,7 @@ function refine(P, tris, maxEdge, passes) {
       for (let m = first[a]; m >= 0; m = next[m]) if (far[m] === b) return m;
       const m = P.length / 2;
       P.push((P[2 * a] + P[2 * b]) / 2, (P[2 * a + 1] + P[2 * b + 1]) / 2);
-      first.push(-1); next.push(first[a]); far.push(b); first[a] = m; any = true;
+      first.push(-1); next.push(first[a]); far.push(b); first[a] = m;
       return m;
     };
     const out = [];
@@ -38,7 +37,7 @@ function refine(P, tris, maxEdge, passes) {
       let a = tris[t], b = tris[t + 1], c = tris[t + 2];
       let mab = split(a, b), mbc = split(b, c), mca = split(c, a);
       const cnt = (mab >= 0) + (mbc >= 0) + (mca >= 0);
-      if (cnt === 0) { out.push(a, b, c); continue; }
+      if (cnt === 0) { done.push(a, b, c); continue; }
       if (cnt === 3) { out.push(a, mab, mca, mab, b, mbc, mca, mbc, c, mab, mbc, mca); continue; }
       if (cnt === 1) { // turn the triangle so that ab is the split edge
         if (mbc >= 0) { [a, b, c, mab] = [b, c, a, mbc]; } else if (mca >= 0) { [a, b, c, mab] = [c, a, b, mca]; }
@@ -49,9 +48,9 @@ function refine(P, tris, maxEdge, passes) {
       }
     }
     tris = out;
-    if (!any) break;
   }
-  return tris;
+  for (const v of tris) done.push(v);
+  return done;
 }
 
 /* the bytes of a base64 text */

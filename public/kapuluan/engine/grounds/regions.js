@@ -38,44 +38,49 @@ scene.add(ocean);
 /* ---------------- land meshes ---------------- */
 const signedArea = (p) => { let a = 0; for (let k = 0, j = p.length - 2; k < p.length; j = k, k += 2) a += p[j] * p[k + 1] - p[k] * p[j + 1]; return a / 2; };
 
-/* The top of one region, flat: its rings cut into small triangles. P is [x, z, x, z...] and grows. */
-function cutLand(rings) {
-  const P = [], I = [];
+/* One region: its top in small triangles, a wall along its rings down to the sea, and the line on the edge between them.
+   Heights are not known yet. Here y is the height above the ground, and only the foot of a wall, below 0, is at its final place. */
+function cutLand(mesh, rings) {
+  const P = [], I = [], wall = [], out = [], line = [];
   for (const ring of rings) {
     const off = P.length / 2, contour = [];
     for (let k = 0; k < ring.length; k += 2) { P.push(ring[k], ring[k + 1]); contour.push(new THREE.Vector2(ring[k], ring[k + 1])); }
     for (const f of THREE.ShapeUtils.triangulateShape(contour, [])) I.push(off + f[0], off + f[1], off + f[2]);
   }
-  return { P, idx: refine(P, I, MAX_EDGE, 9) };
-}
-/* The same top at its heights, a wall along the rings down to the sea, and the line on the edge between them. */
-function raiseLand(mesh, rings, { P, idx }, surfaceY) {
-  const pos = [], nor = [], line = [];
-  for (let k = 0; k < P.length; k += 2) { pos.push(P[k], surfaceY(P[k], P[k + 1]), P[k + 1]); nor.push(0, 0, 0); }
-  for (let t = 0; t < idx.length; t += 3) { // each corner gets the sum of the slopes around it
-    const down = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = down; // make it face up
-    const a = 3 * idx[t], b = 3 * idx[t + 1], c = 3 * idx[t + 2];
-    const ux = pos[c] - pos[b], uy = pos[c + 1] - pos[b + 1], uz = pos[c + 2] - pos[b + 2], vx = pos[a] - pos[b], vy = pos[a + 1] - pos[b + 1], vz = pos[a + 2] - pos[b + 2];
-    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-    nor[a] += nx; nor[a + 1] += ny; nor[a + 2] += nz; nor[b] += nx; nor[b + 1] += ny; nor[b + 2] += nz; nor[c] += nx; nor[c + 1] += ny; nor[c + 2] += nz;
-  }
+  const idx = refine(P, I, MAX_EDGE, 9), top = idx.length, n = P.length / 2;
+  for (let t = 0; t < top; t += 3) { const b = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = b; } // make it face up
   for (const ring of rings) {
     const side = -Math.sign(signedArea(ring)); // the walls face into the region, so from outside there is no cliff on the coast
     for (let k = 0, j = ring.length - 2; k < ring.length; j = k, k += 2) {
       const x = ring[j], z = ring[j + 1], dx = ring[k] - x, dz = ring[k + 1] - z, len = Math.hypot(dx, dz);
       const m = 2 ** Math.max(0, Math.ceil(Math.log2(len / MAX_EDGE))); // halve long edges exactly like refine does, so that all three meet
       for (let s = 0; s <= m; s++) {
-        const lx = x + dx * s / m, lz = z + dz * s / m, y = surfaceY(lx, lz), v = pos.length / 3;
-        line.push(lx, y + 0.25, lz); if (s && s < m) line.push(lx, y + 0.25, lz);
-        pos.push(lx, y, lz, lx, -0.5, lz); nor.push(side * dz, 0, -side * dx, side * dz, 0, -side * dx);
+        const lx = x + dx * s / m, lz = z + dz * s / m, v = n + wall.length / 3;
+        line.push(lx, 0.25, lz); if (s && s < m) line.push(lx, 0.25, lz);
+        wall.push(lx, 0, lz, lx, -0.5, lz); out.push(side * dz, 0, -side * dx, side * dz, 0, -side * dx);
         if (s < m && side > 0) idx.push(v, v + 2, v + 1, v + 1, v + 2, v + 3); else if (s < m) idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
       }
     }
   }
-  const land = mesh.geometry, edge = mesh.children[0].geometry;
-  land.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); land.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  land.setIndex(idx); land.normalizeNormals();
-  edge.setAttribute('position', new THREE.Float32BufferAttribute(line, 3));
+  const pos = new Float32Array(3 * n + wall.length), nor = new Float32Array(pos.length), land = mesh.geometry;
+  for (let v = 0; v < n; v++) { pos[3 * v] = P[2 * v]; pos[3 * v + 2] = P[2 * v + 1]; }
+  pos.set(wall, 3 * n); nor.set(out, 3 * n);
+  land.setAttribute('position', new THREE.BufferAttribute(pos, 3)); land.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  land.setIndex(idx);
+  mesh.children[0].geometry.setAttribute('position', new THREE.Float32BufferAttribute(line, 3));
+  return top;
+}
+/* Put the land at its heights. Each corner of the first `top` triangles gets the sum of the slopes around it as its normal. */
+function raiseLand(mesh, top, surfaceY) {
+  const land = mesh.geometry, pos = land.attributes.position.array, nor = land.attributes.normal.array, idx = land.index.array;
+  for (const p of [pos, mesh.children[0].geometry.attributes.position.array]) for (let v = 0; v < p.length; v += 3) if (p[v + 1] >= 0) p[v + 1] += surfaceY(p[v], p[v + 2]);
+  for (let t = 0; t < top; t += 3) {
+    const a = 3 * idx[t], b = 3 * idx[t + 1], c = 3 * idx[t + 2];
+    const ux = pos[c] - pos[b], uy = pos[c + 1] - pos[b + 1], uz = pos[c + 2] - pos[b + 2], vx = pos[a] - pos[b], vy = pos[a + 1] - pos[b + 1], vz = pos[a + 2] - pos[b + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    nor[a] += nx; nor[a + 1] += ny; nor[a + 2] += nz; nor[b] += nx; nor[b + 1] += ny; nor[b + 2] += nz; nor[c] += nx; nor[c + 1] += ny; nor[c + 2] += nz;
+  }
+  land.normalizeNormals();
 }
 /* land surface: colour from height, slope and the region's own tint, and the slope normal, all per pixel from the relief map */
 const LAND_GLSL = `
@@ -119,14 +124,14 @@ window[base.regions.name].forEach((r, i) => {
   regions.push(obj); byId[r.id] = obj;
 });
 renderer.compile(scene, camera); // the graphics driver makes the shaders while the work below goes on
-const tops = regions.map((r) => cutLand(r.rings));
+const tops = regions.map((r) => cutLand(r.mesh, r.rings));
 
 const { T, terrain, surfaceY, relief } = await heights;
 const depths = new THREE.DataTexture(terrain.plane, T.w / 2, T.h / 2, THREE.RedFormat);
 depths.minFilter = depths.magFilter = THREE.LinearFilter; depths.needsUpdate = true;
 sky.U.uBathy.value = depths; sky.U.uRelief.value = relief(); sky.U.uMaxLand.value = T.maxLand;
 sky.U.uGrid.value = new THREE.Vector4(T.x0, T.z0, T.w * T.cell, T.h * T.cell);
-regions.forEach((r, i) => { r.labelY = surfaceY(r.label[0], r.label[1]); raiseLand(r.mesh, r.rings, tops[i], surfaceY); });
+regions.forEach((r, i) => { r.labelY = surfaceY(r.label[0], r.label[1]); raiseLand(r.mesh, tops[i], surfaceY); });
 
 let lifted = NaN;
 return {
