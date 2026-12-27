@@ -54,12 +54,16 @@ function refine(P, tris, maxEdge, passes) {
   return tris;
 }
 
+/* the bytes of a base64 text */
+function bytesOf(base64) {
+  const text = atob(base64), bytes = new Uint8Array(text.length);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = text.charCodeAt(i);
+  return bytes;
+}
 /* Read a terrain file (see tools/kapuluan/README.md): heights in metres, then a second plane at full or half size.
    The ground kind says what the second plane is: sea depth for "regions", water for "photo". */
 async function decodeTerrain(T) {
-  const text = atob(T.data), bin = new Uint8Array(text.length), n = T.w * T.h;
-  for (let i = 0; i < bin.length; i++) bin[i] = text.charCodeAt(i);
-  const raw = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  const n = T.w * T.h, raw = new Uint8Array(await new Response(new Blob([bytesOf(T.data)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
   const second = raw.subarray(2 * n);
   return {
     elev: addSteps(new Uint16Array(n), T.w, (i) => (raw[i] << 8) + raw[n + i]),
@@ -92,19 +96,6 @@ function heightReader(T, elev) {
     return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
   };
 }
-/* Relief map, one RGBA cell per height: slope normal (x, z), height (square root) and `alpha` (one byte per cell, or nothing).
-   Shading per pixel from this map is finer than the mesh. `rise` is world units per km of height. */
-function reliefPixels(T, elev, rise, alpha) {
-  const { w, h } = T, rgba = new Uint8Array(w * h * 4), k = rise / 1000 / (2 * T.cell);
-  const root = Uint8Array.from({ length: T.maxLand + 1 }, (_, e) => Math.sqrt(e / T.maxLand) * 255);
-  for (let z = 0, i = 0; z < h; z++) for (let x = 0; x < w; x++, i++) {
-    const gx = (elev[x < w - 1 ? i + 1 : i] - elev[x ? i - 1 : i]) * k, gz = (elev[z < h - 1 ? i + w : i] - elev[z ? i - w : i]) * k;
-    const l = 127 / Math.sqrt(gx * gx + 1 + gz * gz);
-    rgba[4 * i] = 127.5 - gx * l; rgba[4 * i + 1] = 127.5 - gz * l; rgba[4 * i + 2] = root[elev[i]]; rgba[4 * i + 3] = alpha ? alpha[i] : 255;
-  }
-  return rgba;
-}
-
 /* Labels: walk `order` (most important first) and hide each label that would cover an earlier one.
    place(it) returns the top-left corner of the label in px, or null to hide it. */
 function layoutLabels(order, place, onHide, onShow) {
@@ -148,6 +139,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, readRing, decodeTerrain, heightReader, reliefPixels, layoutLabels, plain, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, readRing, bytesOf, decodeTerrain, heightReader, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();

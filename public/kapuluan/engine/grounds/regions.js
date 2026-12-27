@@ -2,20 +2,16 @@
    Used by the Philippines. The "regions" mode needs this ground, because it lifts and tints one region at a time. */
 (function () {
 'use strict';
-const { WAVES_GLSL, RELIEF_NORMAL_GLSL, refine, readRing, reliefPixels } = Kapuluan.kit;
+const { WAVES_GLSL, RELIEF_NORMAL_GLSL, refine, readRing } = Kapuluan.kit;
 const PALETTE = ['#c98e50', '#b8793f', '#d6a062', '#a96a3b', '#cba46b', '#b5834a', '#d09852', '#a8703f', '#d9aa72', '#bd8a55',
   '#c4753f', '#b0803f', '#dcb078', '#a77a4a', '#c98e5a', '#b9824f', '#d4a05f', '#be7f48'];
 const CREAM = '#f7ecd0';
 const MAX_EDGE = 2.5; // world units, terrain mesh resolution
 
-Kapuluan.grounds.regions = function ({ THREE, scene, base, sky, T, terrain, rise, surfaceY, reliefTexture }) {
+Kapuluan.grounds.regions = async function ({ THREE, scene, camera, renderer, base, sky, heights }) {
 const regions = [], byId = {};
-
-/* ---------------- textures that the land and the sea share ---------------- */
-const depths = new THREE.DataTexture(terrain.plane, T.w / 2, T.h / 2, THREE.RedFormat);
-depths.minFilter = depths.magFilter = THREE.LinearFilter; depths.needsUpdate = true;
-Object.assign(sky.U, { uBathy: { value: depths }, uRelief: { value: reliefTexture(reliefPixels(T, terrain.elev, rise)) },
-  uGrid: { value: new THREE.Vector4(T.x0, T.z0, T.w * T.cell, T.h * T.cell) } });
+/* what the land and the sea share; the values come with the heights */
+Object.assign(sky.U, { uBathy: { value: null }, uRelief: { value: null }, uGrid: { value: null }, uMaxLand: { value: 0 } });
 
 /* ---------------- ocean ---------------- */
 const oceanMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.16, metalness: 0.0 });
@@ -42,15 +38,19 @@ scene.add(ocean);
 /* ---------------- land meshes ---------------- */
 const signedArea = (p) => { let a = 0; for (let k = 0, j = p.length - 2; k < p.length; j = k, k += 2) a += p[j] * p[k + 1] - p[k] * p[j + 1]; return a / 2; };
 
-/* One region: its top, a wall along its rings down to the sea, and the line on the edge between them. */
-function buildLand(rings) {
-  const P = [], I = [], line = [];
+/* The top of one region, flat: its rings cut into small triangles. P is [x, z, x, z...] and grows. */
+function cutLand(rings) {
+  const P = [], I = [];
   for (const ring of rings) {
     const off = P.length / 2, contour = [];
     for (let k = 0; k < ring.length; k += 2) { P.push(ring[k], ring[k + 1]); contour.push(new THREE.Vector2(ring[k], ring[k + 1])); }
     for (const f of THREE.ShapeUtils.triangulateShape(contour, [])) I.push(off + f[0], off + f[1], off + f[2]);
   }
-  const idx = refine(P, I, MAX_EDGE, 9), pos = [], nor = [];
+  return { P, idx: refine(P, I, MAX_EDGE, 9) };
+}
+/* The same top at its heights, a wall along the rings down to the sea, and the line on the edge between them. */
+function raiseLand(mesh, rings, { P, idx }, surfaceY) {
+  const pos = [], nor = [], line = [];
   for (let k = 0; k < P.length; k += 2) { pos.push(P[k], surfaceY(P[k], P[k + 1]), P[k + 1]); nor.push(0, 0, 0); }
   for (let t = 0; t < idx.length; t += 3) { // each corner gets the sum of the slopes around it
     const down = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = down; // make it face up
@@ -72,18 +72,17 @@ function buildLand(rings) {
       }
     }
   }
-  const land = new THREE.BufferGeometry(), edge = new THREE.BufferGeometry();
+  const land = mesh.geometry, edge = mesh.children[0].geometry;
   land.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); land.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   land.setIndex(idx); land.normalizeNormals();
   edge.setAttribute('position', new THREE.Float32BufferAttribute(line, 3));
-  return { land, edge };
 }
 /* land surface: colour from height, slope and the region's own tint, and the slope normal, all per pixel from the relief map */
 const LAND_GLSL = `
-  uniform sampler2D uRelief; uniform vec4 uGrid; uniform vec3 uBase, uLow, uMid, uHi, uPeak, uRock;
+  uniform sampler2D uRelief; uniform vec4 uGrid; uniform float uMaxLand; uniform vec3 uBase, uLow, uMid, uHi, uPeak, uRock;
   vec4 relief() { return texture2D(uRelief, (vWp.xz - uGrid.xy) / uGrid.zw); }` + RELIEF_NORMAL_GLSL + `
   vec3 landColor(vec4 t) {
-    float e = t.b * t.b * ${T.maxLand.toFixed(1)};
+    float e = t.b * t.b * uMaxLand;
     vec3 c = mix(uLow, uMid, 0.5 * smoothstep(0.0, 120.0, e) + 0.5 * smoothstep(120.0, 900.0, e));
     c = mix(mix(c, uHi, smoothstep(900.0, 1700.0, e)), uPeak, smoothstep(1700.0, 2600.0, e));
     return mix(c, uRock, clamp((1.0 - reliefNormal(t).y - 0.2) * 1.3, 0.0, 0.6));
@@ -93,6 +92,7 @@ function landUniforms(base) {
   return { uBase: { value: base }, uLow: mix('#a0a456', 0.5), uMid: mix('#4d6a32', 0.7), uHi: mix('#7b6a4c', 0.7), uPeak: mix('#d8ccb0', 1), uRock: mix('#8a7a62', 1) };
 }
 
+await Kapuluan.loadScript(base.regions.file);
 window[base.regions.name].forEach((r, i) => {
   const rings = r.polys.map(readRing), areas = rings.map((p) => Math.abs(signedArea(p))), total = areas.reduce((s, a) => s + a, 0);
   let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
@@ -100,7 +100,6 @@ window[base.regions.name].forEach((r, i) => {
     for (let k = 0; k < p.length; k += 2) { minX = Math.min(minX, p[k]); maxX = Math.max(maxX, p[k]); minZ = Math.min(minZ, p[k + 1]); maxZ = Math.max(maxZ, p[k + 1]); }
   });
   const base0 = new THREE.Color(PALETTE[i % PALETTE.length]);
-  const { land, edge } = buildLand(rings);
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.0, emissive: 0x000000, polygonOffset: true, polygonOffsetFactor: -i * 0.6, polygonOffsetUnits: -i * 2 });
   sky.patch(mat, `
     vec4 rt = relief();
@@ -110,16 +109,24 @@ window[base.regions.name].forEach((r, i) => {
     diffuseColor.rgb *= mix(1.0, 0.82 + 0.36 * dn, exp(-dd * 0.0022));
     diffuseColor.rgb *= 1.0 - 0.34 * cloudShadow(vWp.xz);`, LAND_GLSL, `
     if (vTop > 0.5) normal = normalize((viewMatrix * vec4(reliefNormal(rt), 0.0)).xyz);`, landUniforms(base0));
-  const mesh = new THREE.Mesh(land, mat);
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   mesh.castShadow = true; mesh.receiveShadow = true;
   const lmat = new THREE.LineBasicMaterial({ color: CREAM, transparent: true });
-  mesh.add(new THREE.LineSegments(edge, lmat));
+  mesh.add(new THREE.LineSegments(new THREE.BufferGeometry(), lmat));
   scene.add(mesh);
-  const ly = surfaceY(r.label[0], r.label[1]);
-  const obj = { ...r, rings, i, mesh, mat, lmat, base: base0, hover: 0, sel: 0, area: total, label: r.label, labelY: ly,
+  const obj = { ...r, rings, i, mesh, mat, lmat, base: base0, hover: 0, sel: 0, area: total,
     frame: { cx: (minX + maxX) / 2, cz: (minZ + maxZ) / 2, w: maxX - minX, h: maxZ - minZ } };
   regions.push(obj); byId[r.id] = obj;
 });
+renderer.compile(scene, camera); // the graphics driver makes the shaders while the work below goes on
+const tops = regions.map((r) => cutLand(r.rings));
+
+const { T, terrain, surfaceY, relief } = await heights;
+const depths = new THREE.DataTexture(terrain.plane, T.w / 2, T.h / 2, THREE.RedFormat);
+depths.minFilter = depths.magFilter = THREE.LinearFilter; depths.needsUpdate = true;
+sky.U.uBathy.value = depths; sky.U.uRelief.value = relief(); sky.U.uMaxLand.value = T.maxLand;
+sky.U.uGrid.value = new THREE.Vector4(T.x0, T.z0, T.w * T.cell, T.h * T.cell);
+regions.forEach((r, i) => { r.labelY = surfaceY(r.label[0], r.label[1]); raiseLand(r.mesh, r.rings, tops[i], surfaceY); });
 
 let lifted = NaN;
 return {
