@@ -26,7 +26,7 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parents[2] / "public" / "kapuluan"
 DEM = "https://copernicus-dem-30m.s3.amazonaws.com/"
 S2 = "https://sentinel-cogs.s3.us-west-2.amazonaws.com/"
-KM_LAT = 111.195  # km per degree of latitude, the same value as engine.js
+KM_LAT = 111.195  # km per degree of latitude, the same value as kit.js
 GDAL = dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY=5, GDAL_HTTP_RETRY_DELAY=2,
             VSI_CACHE=True, GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES")
 

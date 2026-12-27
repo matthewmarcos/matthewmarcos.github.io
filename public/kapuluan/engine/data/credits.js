@@ -1,5 +1,5 @@
 /* Every source and tool behind Kapuluan, in one list. The credit line on the map and credits.html both read it.
-   `line` is the short form for the map. `bases` limits an entry to some base maps. `notice` is the text that the licence asks for, word for word.
+   `line` is the short form for the map. `bases` limits an entry to some base maps. `notice` is the text that the source asks for.
    Photos are not here: engine/data/photos.js holds the credit of each one. */
 (function () {
 'use strict';
@@ -23,7 +23,7 @@ Kapuluan.CREDITS = [
       notice: 'Contains modified Copernicus Sentinel data 2024-2026',
       changes: 'Pictures from 12 dates are combined to remove clouds. Colours are adjusted. The files come from the Sentinel-2 COG archive of Element 84 on AWS.' },
     { name: 'Heights, rivers, lakes and coast: Copernicus DEM GLO-30', by: 'DLR e.V. and Airbus Defence and Space GmbH, for the European Union and ESA', bases: ['metro-manila'],
-      line: { text: '\u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018, Copernicus, EU and ESA' },
+      line: { text: 'Copernicus DEM \u00a9 DLR, Airbus' },
       url: 'https://registry.opendata.aws/copernicus-dem/', license: 'Copernicus DEM licence for GLO-30', licenseUrl: 'https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf',
       notice: 'produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.',
       changes: 'Resampled from 30 m to 83 m. Tall buildings on flat ground are removed. Heights are drawn 2.5 times higher than they are.' },

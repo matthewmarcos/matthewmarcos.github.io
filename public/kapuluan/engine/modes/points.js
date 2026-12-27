@@ -181,7 +181,7 @@ items.forEach((it) => {
 });
 function measureLabels() { items.forEach((it) => { it.lw = it.el.offsetWidth; it.lh = it.el.offsetHeight; }); }
 
-const markerPx = (it) => 2 * camera.position.distanceTo(it.pos) * Math.tan(camera.fov * DEG / 2) / innerHeight; // km per pixel at the marker
+const markerPx = (it) => 2 * camera.position.distanceTo(it.pos) * Math.tan(camera.fov * DEG / 2) / innerHeight; // world units per pixel at the marker
 /* screen-space picking: markers within 24 px, lines within 11 px, areas when the pointer is inside or within 8 px of the edge */
 const _vp = new THREE.Matrix4(), _sx = [], _sy = [], _ok = [];
 function segDist(px, py, ax, ay, bx, by) {

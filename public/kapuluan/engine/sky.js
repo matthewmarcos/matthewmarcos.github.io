@@ -196,16 +196,20 @@ Kapuluan.createSky = function ({ THREE, scene, renderer, base, bounds, center })
     if (w.rain && !rain) makeRain();
     if (rain) { rain.visible = w.rain > 0; rain.material.uniforms.uRain.value = w.rain; }
     bakeEnvironment();
+    sun.shadow.needsUpdate = true;
     return { ...state };
   }
   if (base.sky) set({ hour: base.sky.hour, weather: base.sky.weather });
 
   return {
     U, patch, set, state, options: { hours: [5, 19], weather: Object.keys(WEATHER) },
+    /* Draw the shadows again only when the sun moves. Not for a ground that lifts its land. */
+    still() { sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true; },
     reflect(mat, intensity) { reflectors.push(mat); mat.envMap = env.texture; mat.envMapIntensity = intensity; },
     update(time, dist, camera) {
       U.uTime.value = time;
       U.uCloud.value = clamp((dist - C.from) / (C.to - C.from), C.least || 0, 1);
+      clouds.visible = U.uCloud.value > 0;
       scene.fog.near = dist * 0.9 * haze;
       scene.fog.far = (dist * 3.2 + 600) * haze;
       dome.position.copy(camera.position);
