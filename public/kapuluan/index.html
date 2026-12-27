@@ -47,6 +47,7 @@
 
 <div id="k-controls" role="group" aria-label="Map controls">
   <button type="button" id="k-north" class="k-btn" aria-label="Turn north up" title="Turn north up" data-icon="compass"></button>
+  <div id="k-sky" hidden></div>
   <div class="k-stack">
     <button type="button" id="k-in" class="k-btn" aria-label="Zoom in" title="Zoom in (R)" data-icon="plus"></button>
     <button type="button" id="k-out" class="k-btn" aria-label="Zoom out" title="Zoom out (F)" data-icon="minus"></button>
@@ -56,24 +57,7 @@
     <button type="button" id="k-help-open" class="k-btn" aria-label="Help" title="Help (?)" data-icon="help"></button>
   </div>
 </div>
-
-<div id="credit">Map: NAMRIA / PSA, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, NOAA, USGS. <button id="credit-open">All credits</button></div>
-
-<dialog id="credits" aria-labelledby="credits-title">
-  <form method="dialog"><button aria-label="Close credits">&times;</button></form>
-  <h2 id="credits-title">Credits</h2>
-  <p>Kapuluan is a map for learning. Places and outlines are approximate. The Sources list on each page shows where its text comes from.</p>
-  <h3>Map data</h3>
-  <ul>
-    <li>Region boundaries: NAMRIA and PSA, through OCHA COD-AB, <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener">CC BY 3.0 IGO</a>. Simplified for this map. From <a href="https://github.com/faeldon/philippines-json-maps" target="_blank" rel="noopener">philippines-json-maps</a>, copyright (c) James Faeldon, <a href="https://github.com/faeldon/philippines-json-maps/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.</li>
-    <li>Shapes of roads, bridges, dams and other works: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</li>
-    <li>Terrain and sea depth: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Mapzen, on AWS). Resampled, with heights exaggerated. Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric Administration. Global GMTED2010 and SRTM terrain data: courtesy of the U.S. Geological Survey. See the <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">full list of terrain sources</a>.</li>
-    <li>3D drawing: <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a>, MIT License.</li>
-  </ul>
-  <h3>Photos</h3>
-  <p>From Wikimedia Commons and Wikipedia. The map crops them to fit.</p>
-  <ul id="photo-credits"></ul>
-</dialog>
+<div id="credit"><span></span> <a href="credits.html" target="_blank" rel="noopener">All credits</a></div>
 
 <aside id="sidebar" role="region" aria-labelledby="k-panel-title">
   <div id="sb-bar">
@@ -109,12 +93,16 @@
 <script src="engine/panel.js"></script>
 <script src="engine/sky.js"></script>
 <script src="engine/grounds/regions.js"></script>
+<script src="engine/grounds/photo.js"></script>
 <script src="engine/modes/regions.js"></script>
 <script src="engine/modes/points.js"></script>
 <script src="engine/modes/pins.js"></script>
 <script src="engine/engine.js"></script>
+<script src="engine/data/credits.js"></script>
 <script src="bases/philippines/base.js"></script>
+<script src="bases/metro-manila/base.js"></script>
 <script src="lasa/topic.js"></script>
+<script src="kasaysayan/topic.js"></script>
 <script src="bundok/topic.js"></script>
 <script src="katutubo/topic.js"></script>
 <script src="likha/topic.js"></script>
@@ -122,6 +110,7 @@
 <script src="ui/timeline-clock.js"></script>
 <script src="ui/timeline.js"></script>
 <script src="ui/sheet.js"></script>
+<script src="ui/sky.js"></script>
 <script src="ui/picker.js"></script>
 <script src="ui/shell.js"></script>
 <script>Kapuluan.start().catch(() => {}); // the shell shows the message</script>

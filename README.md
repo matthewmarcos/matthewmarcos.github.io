@@ -36,6 +36,13 @@ node dev/kapuluan/serve.mjs --samples  # with invented overlays: a timeline and 
 Game logic lives in [src/games/](src/games/) as plain TypeScript modules with no React
 imports, so it's unit-testable on its own — that's where the tests are.
 
+### Kapuluan maps
+
+A map is a **base map** ([bases/](public/kapuluan/bases/): the Philippines, Metro Manila) with an
+**overlay** on it (a folder with a `topic.js`, such as `likha/`). `#metro-manila/likha` opens both.
+To add a place, see [tools/kapuluan](tools/kapuluan/README.md). `credits.html` lists every source and
+tool.
+
 ## Development
 
 ```sh

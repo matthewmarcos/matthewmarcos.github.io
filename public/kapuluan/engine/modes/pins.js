@@ -3,17 +3,18 @@
    Hooks in cfg.pins change wording only (list title, note, tooltip, search text). */
 (function () {
 'use strict';
-const { esc, clamp, layoutLabels, searchItems, onDate } = Kapuluan.kit;
+const { esc, clamp, layoutLabels, plain, searchItems, onDate } = Kapuluan.kit;
 Kapuluan.modes.pins = function (K, cfg) {
 const { THREE, scene, camera, byId, damp, cur, flyTo, frame, lonX, latZ, surfaceY, unitsPerPx, MIN_D, ui } = K;
 const TOPIC = cfg.topic, ITEMS = cfg.items;
 const PC = cfg.pins || {};
 const labelsEl = K.labelsEl;
-let date = null;
+let date = null, only = null;   // the date and the category that the map shows, or null for all
 /* ---- markers ---- */
 
 const CATS = Object.fromEntries(TOPIC.categories.map((c) => [c.id, c]));
 const markers = [], byItem = {};
+const shown = (d) => (!only || d.category === only) && onDate(d, date);
 const SELECT_GOLD = new THREE.Color('#ffc545'), DIM = new THREE.Color('#8a7a62'), INK = new THREE.Color('#3a2615'), WHITE = new THREE.Color('#ffffff');
 const markerOrder = ITEMS.map((_, i) => i).sort((a, b) => (ITEMS[a].rank ?? 999) - (ITEMS[b].rank ?? 999));
 ITEMS.forEach((item, i) => {
@@ -52,7 +53,7 @@ function updateMarkers(dt) {
   const cluster = cur.dist > 2 * MIN_D;
   // screen positions
   for (const m of markers) {
-    proj(m.x, m.y, m.z, _o); m.sx = _o.x; m.sy = _o.y; m.on = onDate(m.item, date) && _o.z < 1 && _o.x > -20 && _o.x < innerWidth + 20 && _o.y > -20 && _o.y < innerHeight + 20;
+    proj(m.x, m.y, m.z, _o); m.sx = _o.x; m.sy = _o.y; m.on = shown(m.item) && _o.z < 1 && _o.x > -20 && _o.x < innerWidth + 20 && _o.y > -20 && _o.y < innerHeight + 20;
     proj(m.x, m.y + 1.5 * S, m.z, _o); m.hx = _o.x; m.hy = _o.y;
     m.vis = false; m.n = 1; m.members = [m];
   }
@@ -114,17 +115,17 @@ function clickMarker(m) {
 }
 
 /* ---- selection ---- */
-let lastCat = 'all';
+let lastCat = 'all', inList = false;
 function selectItem(id) {
   const m = byItem[id]; if (!m) return;
   const d = m.item, where = regionName(d);
-  selected = m;
+  selected = m; inList = false;
   frame(m.x, m.z, clamp(d.view || 110, 40, 700) * K.closeUp);
   ui.open();
   ui.showItem(d, { sections: TOPIC.sections, meta: `${tagHTML(d.tag)}${catHTML(d.category)}${where ? `<span>${esc(where)}</span>` : ''}` });
   K.selected(d);
 }
-function deselect() { selected = null; ui.close(); K.selected(null); }
+function deselect() { selected = null; inList = false; ui.close(); K.selected(null); }
 function hover(h) {
   if (h === hoverM) return;
   hoverM = h;
@@ -138,7 +139,7 @@ const catHTML = (id) => { const c = CATS[id]; return c ? `<span><i class="catdot
 const regionName = (d) => (byId ? (byId[d.region] || {}).name || '' : d.province || '');
 function showList(cat) {
   lastCat = cat = cat || lastCat;
-  selected = null;
+  selected = null; inList = true;
   ui.open();
   const items = ITEMS.filter((d) => cat === 'all' || d.category === cat).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   const count = (id) => ITEMS.filter((d) => id === 'all' || d.category === id).length;
@@ -154,7 +155,7 @@ K.toolsEl.innerHTML = `<button class="browse" type="button">${esc(PC.browse || '
 K.toolsEl.firstChild.onclick = () => showList();
 
 /* ---- search ---- */
-const index = ITEMS.map((d) => ({ d, hay: [d.name, d.local, d.origin, d.hook, regionName(d), (CATS[d.category] || {}).label, ...(d.language || []).map((f) => f.v)].join(' ').toLowerCase() }));
+const index = ITEMS.map((d) => ({ d, hay: plain([d.name, d.local, d.origin, d.hook, regionName(d), (CATS[d.category] || {}).label, ...(d.language || []).map((f) => f.v)].join(' ')) }));
 const search = (q) => searchItems(index, q, (e) => e.d.name).map(({ d }) => ({
   name: d.name,
   sub: `${esc((CATS[d.category] || {}).label || '')}${regionName(d) ? ' &middot; ' + esc(regionName(d)) : ''}`,
@@ -171,9 +172,14 @@ function updateLabels() {
 }
 
 return {
-  pick: pickMarker, hover, click, deselect, back: () => showList(), showList, setFilter: (id) => showList(id === lastCat ? 'all' : id),
-  setTime(iso) { date = iso; if (selected && !onDate(selected.item, iso)) deselect(); },
-  legend: () => ({ kind: 'category', items: TOPIC.categories.map((c) => ({ id: c.id, label: c.label, color: c.color, on: lastCat === 'all' || lastCat === c.id })) }),
+  pick: pickMarker, hover, click, deselect, back: () => showList(), showList, select: selectItem,
+  setFilter(id) {
+    only = only === id ? null : id; lastCat = only || 'all';
+    if (selected && !shown(selected.item)) deselect();
+    if (inList) showList();
+  },
+  setTime(iso) { date = iso; if (selected && !shown(selected.item)) deselect(); },
+  legend: () => ({ kind: 'category', items: TOPIC.categories.map((c) => ({ id: c.id, label: c.label, short: c.short, color: c.color, on: !only || only === c.id })) }),
   search, searchNone: PC.searchNone, update: updateMarkers, updateLabels, measureLabels,
   api: { selectItem, deselect, showList, markers, get selected() { return selected && selected.item.id; }, get hover() { return hoverM && hoverM.item.id; } },
 };

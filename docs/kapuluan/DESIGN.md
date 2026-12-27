@@ -18,10 +18,11 @@ Platform: web, phone first. One look, one mode.
 - 2026-12-27: One button opens one picker for the base map and the overlay. An overlay can be empty on one base map, so you must see the two together.
 - 2026-12-27: One overlay shows at a time. Each overlay gives its own meaning to colour.
 - 2026-12-27: The timeline waits 2.5 seconds at each event. It does not move the camera.
+- 2026-12-27: Time of day and weather are in one box beside the Sky button. The box does not block the map, so you see each change. It shows only on a base map that has a sky.
 - 2026-12-27: No sound and no score on events of war. Each text has its source.
 - 2026-12-27: The grey text and the gold text are darker than before. The old contrast was 4.1 to 1 and 3.1 to 1. The minimum is 4.5 to 1.
 
 ## Known gaps
 
 - There is no dark mode for the paper surfaces.
-- `engine/engine.css` still has its own colour values. The quiz uses that file, so it stays as it is for now. Its rules for `#quiz-link` have no use now: the map uses `#k-quiz` from `ui/shell.css`.
+- `engine/engine.css` still has its own colour values, and rules that the page does not use now: `#top`, `#brand`, `#quiz-link`, `#topics`, `#results`, `#hint`, `#note`, `#sky`, `.browse`, `.filters`. Remove them after the merge.

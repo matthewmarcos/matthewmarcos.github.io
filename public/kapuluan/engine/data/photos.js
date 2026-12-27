@@ -1,6 +1,15 @@
 // Photo credits, one entry per Wikipedia article title used as "wiki" in the topic data files.
-// Read from Wikimedia Commons on 2026-12-25. A photo shows only if it has an entry here, so no photo shows without its credit.
+// Read from Wikimedia Commons on 2026-12-25 and 2026-12-27. A photo shows only if it has an entry here, so no photo shows without its credit.
 window.PH_PHOTOS = {
+ "Aguinaldo Shrine": {
+  "file": "AguinaldoShrinejf0944 13.JPG",
+  "by": "Ramon FVelasquez",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AguinaldoShrinejf0944_13.JPG",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/AguinaldoShrinejf0944_13.JPG/330px-AguinaldoShrinejf0944_13.JPG",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/AguinaldoShrinejf0944_13.JPG/960px-AguinaldoShrinejf0944_13.JPG"
+ },
  "Ambuklao Dam": {
   "file": "Ambuklao Dam captured by Mitchell Yumul.jpeg",
   "by": "Watersanitationandsupply",
@@ -18,6 +27,15 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:AngatDam.jpg",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/AngatDam.jpg/330px-AngatDam.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/AngatDam.jpg/960px-AngatDam.jpg"
+ },
+ "Angono–Binangonan Petroglyphs": {
+  "file": "Angono Petroglyphs.jpg",
+  "by": "Raffy-ish",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Angono_Petroglyphs.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Angono_Petroglyphs.jpg/330px-Angono_Petroglyphs.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Angono_Petroglyphs.jpg/960px-Angono_Petroglyphs.jpg"
  },
  "Artocarpus odoratissimus": {
   "file": "Arto odor F 070202 ipe.jpg",
@@ -63,6 +81,15 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:The_Balut.jpg",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/The_Balut.jpg/330px-The_Balut.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/The_Balut.jpg/960px-The_Balut.jpg"
+ },
+ "Bamboo Organ": {
+  "file": "Las Piñas Bamboo Organ CealwynTagle DCera.jpg",
+  "by": "Cealwyn Tagle",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Las_Pi%C3%B1as_Bamboo_Organ_CealwynTagle_DCera.jpg",
+  "small": "https://upload.wikimedia.org/wikipedia/commons/d/db/Las_Pi%C3%B1as_Bamboo_Organ_CealwynTagle_DCera.jpg",
+  "big": "https://upload.wikimedia.org/wikipedia/commons/d/db/Las_Pi%C3%B1as_Bamboo_Organ_CealwynTagle_DCera.jpg"
  },
  "Banaue Rice Terraces": {
   "file": "Banaue-terrace.JPG",
@@ -118,6 +145,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Batchoy_of_Iloilo.jpg/330px-Batchoy_of_Iloilo.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Batchoy_of_Iloilo.jpg/960px-Batchoy_of_Iloilo.jpg"
  },
+ "Betis Church": {
+  "file": "St. James The Apostle Church.jpg",
+  "by": "Rhonaramos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:St._James_The_Apostle_Church.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/St._James_The_Apostle_Church.jpg/330px-St._James_The_Apostle_Church.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/St._James_The_Apostle_Church.jpg/960px-St._James_The_Apostle_Church.jpg"
+ },
  "Bicol express": {
   "file": "Bicol Express.jpg",
   "by": "Raymund Macaalay / angsarap.net",
@@ -162,6 +198,24 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:Blaan_women_music.jpg",
   "small": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Blaan_women_music.jpg",
   "big": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Blaan_women_music.jpg"
+ },
+ "Bonifacio Monument": {
+  "file": "BonifacioMonumentjf9933 13.JPG",
+  "by": "Ramon FVelasquez",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BonifacioMonumentjf9933_13.JPG",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/BonifacioMonumentjf9933_13.JPG/330px-BonifacioMonumentjf9933_13.JPG",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/BonifacioMonumentjf9933_13.JPG/960px-BonifacioMonumentjf9933_13.JPG"
+ },
+ "Bonifacio Trial House": {
+  "file": "Bonifacio Trial House, Maragondon, Cavite, Dec 2026 (1).jpg",
+  "by": "Ralff Nestor Nacor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bonifacio_Trial_House,_Maragondon,_Cavite,_Dec_2026_(1).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bonifacio_Trial_House%2C_Maragondon%2C_Cavite%2C_Dec_2026_%281%29.jpg/330px-Bonifacio_Trial_House%2C_Maragondon%2C_Cavite%2C_Dec_2026_%281%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bonifacio_Trial_House%2C_Maragondon%2C_Cavite%2C_Dec_2026_%281%29.jpg/960px-Bonifacio_Trial_House%2C_Maragondon%2C_Cavite%2C_Dec_2026_%281%29.jpg"
  },
  "Bud Dajo": {
   "file": "Mount Daho (Jolo) 1945.jpg",
@@ -235,6 +289,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Cape_Bojeador_Lighthouse_Landscaped_Gardens.jpg/330px-Cape_Bojeador_Lighthouse_Landscaped_Gardens.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Cape_Bojeador_Lighthouse_Landscaped_Gardens.jpg/960px-Cape_Bojeador_Lighthouse_Landscaped_Gardens.jpg"
  },
+ "Casa de Segunda": {
+  "file": "Casa Segunda (JP Rizal Street, Lipa, Batangas; 02-08-2024).jpg",
+  "by": "Patrickroque01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Casa_Segunda_(JP_Rizal_Street,_Lipa,_Batangas;_02-08-2024).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Casa_Segunda_%28JP_Rizal_Street%2C_Lipa%2C_Batangas%3B_02-08-2024%29.jpg/330px-Casa_Segunda_%28JP_Rizal_Street%2C_Lipa%2C_Batangas%3B_02-08-2024%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Casa_Segunda_%28JP_Rizal_Street%2C_Lipa%2C_Batangas%3B_02-08-2024%29.jpg/960px-Casa_Segunda_%28JP_Rizal_Street%2C_Lipa%2C_Batangas%3B_02-08-2024%29.jpg"
+ },
  "Cebu–Cordova Link Expressway": {
   "file": "CCLEX Bridge drone 2 (Cebu City; 01-19-2026).jpg",
   "by": "Patrickroque01",
@@ -307,6 +370,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Durian_in_black.jpg/330px-Durian_in_black.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Durian_in_black.jpg/960px-Durian_in_black.jpg"
  },
+ "Fort Drum (Philippines)": {
+  "file": "Fort Drum DN-SN-83-09891.JPEG",
+  "by": "Paul Soutar",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_Drum_DN-SN-83-09891.JPEG",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Fort_Drum_DN-SN-83-09891.JPEG/330px-Fort_Drum_DN-SN-83-09891.JPEG",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Fort_Drum_DN-SN-83-09891.JPEG/960px-Fort_Drum_DN-SN-83-09891.JPEG"
+ },
  "Fort Pilar": {
   "file": "Fort Pilar, Zamboanga City, Mar 2026 (1).jpg",
   "by": "Ralff Nestor Nacor",
@@ -316,6 +388,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Fort_Pilar%2C_Zamboanga_City%2C_Mar_2026_%281%29.jpg/330px-Fort_Pilar%2C_Zamboanga_City%2C_Mar_2026_%281%29.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Fort_Pilar%2C_Zamboanga_City%2C_Mar_2026_%281%29.jpg/960px-Fort_Pilar%2C_Zamboanga_City%2C_Mar_2026_%281%29.jpg"
  },
+ "Fort San Felipe (Cavite)": {
+  "file": "Fort San Felipe (Cavite Puerto).jpg",
+  "by": "Historia Caviteño",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_San_Felipe_(Cavite_Puerto).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Fort_San_Felipe_%28Cavite_Puerto%29.jpg/330px-Fort_San_Felipe_%28Cavite_Puerto%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Fort_San_Felipe_%28Cavite_Puerto%29.jpg/960px-Fort_San_Felipe_%28Cavite_Puerto%29.jpg"
+ },
  "Fort San Pedro": {
   "file": "Fort San Pedro, Cebu-City (49063919082).jpg",
   "by": "xiquinhosilva",
@@ -324,6 +405,15 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:Fort_San_Pedro,_Cebu-City_(49063919082).jpg",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Fort_San_Pedro%2C_Cebu-City_%2849063919082%29.jpg/330px-Fort_San_Pedro%2C_Cebu-City_%2849063919082%29.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Fort_San_Pedro%2C_Cebu-City_%2849063919082%29.jpg/960px-Fort_San_Pedro%2C_Cebu-City_%2849063919082%29.jpg"
+ },
+ "Fort Santiago": {
+  "file": "Fort Santiago, Intramuros.JPG",
+  "by": "Elmer B. Domingo",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_Santiago,_Intramuros.JPG",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Fort_Santiago%2C_Intramuros.JPG/330px-Fort_Santiago%2C_Intramuros.JPG",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Fort_Santiago%2C_Intramuros.JPG/960px-Fort_Santiago%2C_Intramuros.JPG"
  },
  "Guiuan Church": {
   "file": "The Immaculate Conception Church of Guiuan in April 2022.jpg",
@@ -523,6 +613,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Lucban_Longganisa.jpg/330px-Lucban_Longganisa.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Lucban_Longganisa.jpg/960px-Lucban_Longganisa.jpg"
  },
+ "Mabini Shrine (Batangas)": {
+  "file": "The Flag at Apolinario Mabini Shrine.jpg",
+  "by": "Kevin Michael Aguinaldo",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Flag_at_Apolinario_Mabini_Shrine.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Flag_at_Apolinario_Mabini_Shrine.jpg/330px-The_Flag_at_Apolinario_Mabini_Shrine.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Flag_at_Apolinario_Mabini_Shrine.jpg/960px-The_Flag_at_Apolinario_Mabini_Shrine.jpg"
+ },
  "Magat Dam": {
   "file": "Magat dam and sign.JPG",
   "by": "Handtell",
@@ -531,6 +630,24 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:Magat_dam_and_sign.JPG",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Magat_dam_and_sign.JPG/330px-Magat_dam_and_sign.JPG",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Magat_dam_and_sign.JPG/960px-Magat_dam_and_sign.JPG"
+ },
+ "Malacañang Palace": {
+  "file": "Malacanang Palace facade 1910.jpg",
+  "by": "Unknown author (Philippine Government website)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Malacanang_Palace_facade_1910.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Malacanang_Palace_facade_1910.jpg/330px-Malacanang_Palace_facade_1910.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Malacanang_Palace_facade_1910.jpg/960px-Malacanang_Palace_facade_1910.jpg"
+ },
+ "Manila American Cemetery": {
+  "file": "Manila American Cemetery and Memorial.jpg",
+  "by": "American Battle Monuments Commission",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Manila_American_Cemetery_and_Memorial.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Manila_American_Cemetery_and_Memorial.jpg/330px-Manila_American_Cemetery_and_Memorial.jpg",
+  "big": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Manila_American_Cemetery_and_Memorial.jpg"
  },
  "Maranao people": {
   "file": "Maranao performing Singkil.jpg",
@@ -811,6 +928,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Mount_Talinis_-_Negros_Oriental_2.jpg/330px-Mount_Talinis_-_Negros_Oriental_2.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Mount_Talinis_-_Negros_Oriental_2.jpg/960px-Mount_Talinis_-_Negros_Oriental_2.jpg"
  },
+ "Nagcarlan Underground Cemetery": {
+  "file": "Nagcarlan Underground Cemetery (Nagcarlan-Rizal Road, Nagcarlan, Laguna; 05-15-2023).jpg",
+  "by": "Patrickroque01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagcarlan_Underground_Cemetery_(Nagcarlan-Rizal_Road,_Nagcarlan,_Laguna;_05-15-2023).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Nagcarlan_Underground_Cemetery_%28Nagcarlan-Rizal_Road%2C_Nagcarlan%2C_Laguna%3B_05-15-2023%29.jpg/330px-Nagcarlan_Underground_Cemetery_%28Nagcarlan-Rizal_Road%2C_Nagcarlan%2C_Laguna%3B_05-15-2023%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Nagcarlan_Underground_Cemetery_%28Nagcarlan-Rizal_Road%2C_Nagcarlan%2C_Laguna%3B_05-15-2023%29.jpg/960px-Nagcarlan_Underground_Cemetery_%28Nagcarlan-Rizal_Road%2C_Nagcarlan%2C_Laguna%3B_05-15-2023%29.jpg"
+ },
  "Ngohiong": {
   "file": "Ngohiong.jpg",
   "by": "Herbertkikoy",
@@ -819,6 +945,24 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:Ngohiong.jpg",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ngohiong.jpg/330px-Ngohiong.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ngohiong.jpg/960px-Ngohiong.jpg"
+ },
+ "Paco Park": {
+  "file": "Parque Paco, Manila, Filipinas, 2023-08-26, DD 68-70 HDR.jpg",
+  "by": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parque_Paco,_Manila,_Filipinas,_2023-08-26,_DD_68-70_HDR.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Parque_Paco%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_68-70_HDR.jpg/330px-Parque_Paco%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_68-70_HDR.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Parque_Paco%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_68-70_HDR.jpg/960px-Parque_Paco%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_68-70_HDR.jpg"
+ },
+ "Pagsanjan Arch": {
+  "file": "Pagsanjan Stone Arch, Laguna, Aug 2025 (2).jpg",
+  "by": "Ralff Nestor Nacor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pagsanjan_Stone_Arch,_Laguna,_Aug_2025_(2).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pagsanjan_Stone_Arch%2C_Laguna%2C_Aug_2025_%282%29.jpg/330px-Pagsanjan_Stone_Arch%2C_Laguna%2C_Aug_2025_%282%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pagsanjan_Stone_Arch%2C_Laguna%2C_Aug_2025_%282%29.jpg/960px-Pagsanjan_Stone_Arch%2C_Laguna%2C_Aug_2025_%282%29.jpg"
  },
  "Palapa (condiment)": {
   "file": "Palapa (Philippines).jpg",
@@ -910,6 +1054,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Piaya.jpg/330px-Piaya.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Piaya.jpg/960px-Piaya.jpg"
  },
+ "Pila Church": {
+  "file": "Pila Church, Laguna, Jul 2026 (3).jpg",
+  "by": "Ralff Nestor Nacor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pila_Church,_Laguna,_Jul_2026_(3).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pila_Church%2C_Laguna%2C_Jul_2026_%283%29.jpg/330px-Pila_Church%2C_Laguna%2C_Jul_2026_%283%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pila_Church%2C_Laguna%2C_Jul_2026_%283%29.jpg/960px-Pila_Church%2C_Laguna%2C_Jul_2026_%283%29.jpg"
+ },
  "Pinikpikan": {
   "file": "Pinikpikan-01.jpg",
   "by": "Shubert Ciencia",
@@ -973,6 +1126,24 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/07114jfHighway_Churches_Bagac_Pilar_Bridges_Bataan_Landmarksfvf_02.JPG/330px-07114jfHighway_Churches_Bagac_Pilar_Bridges_Bataan_Landmarksfvf_02.JPG",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/07114jfHighway_Churches_Bagac_Pilar_Bridges_Bataan_Landmarksfvf_02.JPG/960px-07114jfHighway_Churches_Bagac_Pilar_Bridges_Bataan_Landmarksfvf_02.JPG"
  },
+ "Rizal Park": {
+  "file": "Rizal Monument (Manila, 2024).jpg",
+  "by": "Ernest Malsin",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rizal_Monument_(Manila,_2024).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Rizal_Monument_%28Manila%2C_2024%29.jpg/330px-Rizal_Monument_%28Manila%2C_2024%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Rizal_Monument_%28Manila%2C_2024%29.jpg/960px-Rizal_Monument_%28Manila%2C_2024%29.jpg"
+ },
+ "Rizal Shrine (Calamba)": {
+  "file": "Rizal Shrine Calamba 2023.jpg",
+  "by": "Tagaaplaya",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rizal_Shrine_Calamba_2023.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Rizal_Shrine_Calamba_2023.jpg/330px-Rizal_Shrine_Calamba_2023.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Rizal_Shrine_Calamba_2023.jpg/960px-Rizal_Shrine_Calamba_2023.jpg"
+ },
  "Samar Island Natural Park": {
   "file": "Panhulugan Cliff at Sohoton Natural Bridge National Park.JPG",
   "by": "Lawrence Ruiz",
@@ -999,6 +1170,15 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:San_Juanico_Bridge_main_span_close-up_(Tacloban,_Leyte;_09-08-2022).jpg",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/San_Juanico_Bridge_main_span_close-up_%28Tacloban%2C_Leyte%3B_09-08-2022%29.jpg/330px-San_Juanico_Bridge_main_span_close-up_%28Tacloban%2C_Leyte%3B_09-08-2022%29.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/San_Juanico_Bridge_main_span_close-up_%28Tacloban%2C_Leyte%3B_09-08-2022%29.jpg/960px-San_Juanico_Bridge_main_span_close-up_%28Tacloban%2C_Leyte%3B_09-08-2022%29.jpg"
+ },
+ "San Sebastian Church (Manila)": {
+  "file": "Basílica de San Sebastián, Manila, Filipinas, 2023-08-27, DD 06.jpg",
+  "by": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_San_Sebasti%C3%A1n,_Manila,_Filipinas,_2023-08-27,_DD_06.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bas%C3%ADlica_de_San_Sebasti%C3%A1n%2C_Manila%2C_Filipinas%2C_2023-08-27%2C_DD_06.jpg/330px-Bas%C3%ADlica_de_San_Sebasti%C3%A1n%2C_Manila%2C_Filipinas%2C_2023-08-27%2C_DD_06.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bas%C3%ADlica_de_San_Sebasti%C3%A1n%2C_Manila%2C_Filipinas%2C_2023-08-27%2C_DD_06.jpg/960px-Bas%C3%ADlica_de_San_Sebasti%C3%A1n%2C_Manila%2C_Filipinas%2C_2023-08-27%2C_DD_06.jpg"
  },
  "Santa Maria Church (Ilocos Sur)": {
   "file": "Santa Maria Church Ilocos facade and tower (Santa Maria-Burgos Road, Santa Maria, Ilocos Sur; 11-14-2022).jpg",
@@ -1180,6 +1360,15 @@ window.PH_PHOTOS = {
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Brain_Blast_Cebu_City_2022_003.jpg/330px-Brain_Blast_Cebu_City_2022_003.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Brain_Blast_Cebu_City_2022_003.jpg/960px-Brain_Blast_Cebu_City_2022_003.jpg"
  },
+ "University of Santo Tomas Main Building": {
+  "file": "University of Santo Tomas Main Building drone (España Boulevard, Sampaloc, Manila; 08-20-2026).jpg",
+  "by": "Patrickroque01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:University_of_Santo_Tomas_Main_Building_drone_(Espa%C3%B1a_Boulevard,_Sampaloc,_Manila;_08-20-2026).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/University_of_Santo_Tomas_Main_Building_drone_%28Espa%C3%B1a_Boulevard%2C_Sampaloc%2C_Manila%3B_08-20-2026%29.jpg/330px-University_of_Santo_Tomas_Main_Building_drone_%28Espa%C3%B1a_Boulevard%2C_Sampaloc%2C_Manila%3B_08-20-2026%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/University_of_Santo_Tomas_Main_Building_drone_%28Espa%C3%B1a_Boulevard%2C_Sampaloc%2C_Manila%3B_08-20-2026%29.jpg/960px-University_of_Santo_Tomas_Main_Building_drone_%28Espa%C3%B1a_Boulevard%2C_Sampaloc%2C_Manila%3B_08-20-2026%29.jpg"
+ },
  "Uraro": {
   "file": "06402jfAbucay Bataan Samal New East Market Bridge Welcomefvf 26.JPG",
   "by": "Judgefloro",
@@ -1197,5 +1386,14 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:Vigan_longganisa.JPG",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Vigan_longganisa.JPG/330px-Vigan_longganisa.JPG",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Vigan_longganisa.JPG/960px-Vigan_longganisa.JPG"
+ },
+ "Zapote Bridge": {
+  "file": "Zapote Bridge (Bacoor, Cavite; 09-19-2021).jpg",
+  "by": "patrickroque01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zapote_Bridge_(Bacoor,_Cavite;_09-19-2021).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg/330px-Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg/960px-Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg"
  }
 };

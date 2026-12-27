@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapuluan: credits</title>
+<style>
+  :root { --cream: #fbf4e6; --paper: #fffaf0; --ink: #3a2615; --muted: #7d6143; --line: #e6d6b6; --link: #7a4d12; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1 { font: 700 38px/1.1 Georgia, "Times New Roman", serif; margin: 10px 0 8px; }
+  h2 { font: 700 23px/1.2 Georgia, "Times New Roman", serif; margin: 40px 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 2px; }
+  p { margin: 0 0 10px; max-width: 65ch; }
+  a { color: var(--link); }
+  a:focus-visible, input:focus-visible { outline: 3px solid #e0a030; outline-offset: 2px; border-radius: 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; }
+  .list { display: grid; gap: 10px; }
+  .entry { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-wrap: anywhere; }
+  .entry p { margin: 4px 0 0; font-size: 14.5px; }
+  .by, .count { color: var(--muted); }
+  .notice { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px !important; }
+  input { width: min(360px, 100%); font: inherit; padding: 9px 12px; border: 1px solid #c9b48a; border-radius: 10px; background: var(--paper); color: inherit; }
+  #photos { list-style: none; margin: 12px 0 0; padding: 0; }
+  #photos li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; overflow-wrap: anywhere; }
+  #photos b { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">&larr; Back to the map</a>
+  <h1>Credits</h1>
+  <p>Kapuluan is a map for learning. It stands on open data, open software and photos that people share. This page names all of them, with their licences.</p>
+  <p>Places and outlines are approximate. Do not use this map for navigation or for legal boundaries.</p>
+  <nav id="jump" aria-label="Sections"></nav>
+  <div id="groups"></div>
+  <h2 id="g-photos">Photos</h2>
+  <p>The photos are from Wikimedia Commons and Wikipedia. The map crops them to fit. Each photo keeps its own licence.</p>
+  <label>Find a photo or a person<br><input id="find" type="search" autocomplete="off"></label>
+  <p class="count" id="count" role="status"></p>
+  <ul id="photos"></ul>
+</main>
+<script src="engine/kit.js"></script>
+<script src="engine/data/credits.js"></script>
+<script src="engine/data/photos.js"></script>
+<script>
+(function () {
+  var K = Kapuluan, esc = K.kit.esc, $ = function (s) { return document.querySelector(s); };
+  var link = function (url, text) { return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text); };
+  $('#groups').innerHTML = K.CREDITS.map(function (g, i) {
+    return '<h2 id="g' + i + '">' + esc(g.title) + '</h2><div class="list">' + g.items.map(function (c) {
+      return '<section class="entry"><h3>' + link(c.url, c.name) + '</h3><p class="by">' + esc(c.by) + '</p>' +
+        (c.license ? '<p>Licence: ' + link(c.licenseUrl, c.license) + '</p>' : '') + (c.changes ? '<p>' + esc(c.changes) + '</p>' : '') +
+        (c.notice ? '<p class="notice">' + esc(c.notice) + '</p>' : '') + '</section>';
+    }).join('') + '</div>';
+  }).join('');
+  $('#jump').innerHTML = K.CREDITS.map(function (g, i) { return '<a href="#g' + i + '">' + esc(g.title) + '</a>'; }).join('') + '<a href="#g-photos">Photos</a>';
+  var photos = Object.keys(PH_PHOTOS).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return { title: k, p: PH_PHOTOS[k] }; });
+  function show() {
+    var q = $('#find').value.trim().toLowerCase();
+    var hit = photos.filter(function (x) { return (x.title + ' ' + x.p.by + ' ' + x.p.file + ' ' + x.p.license).toLowerCase().includes(q); });
+    $('#count').textContent = hit.length + ' of ' + photos.length + ' photos';
+    $('#photos').innerHTML = hit.map(function (x) {
+      return '<li><b>' + esc(x.title) + '</b>: ' + link(x.p.page, x.p.file) + ', by ' + esc(x.p.by) + '. ' + link(x.p.licenseUrl, x.p.license) + '.</li>';
+    }).join('');
+  }
+  $('#find').addEventListener('input', show);
+  show();
+})();
+</script>
+</body>
+</html>

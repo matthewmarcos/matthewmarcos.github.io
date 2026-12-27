@@ -49,13 +49,20 @@ function refine(P, tris, maxEdge, passes) {
 }
 const edgeKey = (a, b) => (a < b ? a * 4194304 + b : b * 4194304 + a);
 
-/* Read a terrain file (see tools/kapuluan/README.md): heights in metres, then a second plane at half size.
-   The ground kind says what the second plane is: sea depth for "regions", water for "photo". */
+/* Read a terrain file (see tools/kapuluan/README.md): heights in metres, then a second plane.
+   The ground kind says what the second plane is: sea depth for "regions", water for "photo".
+   Each height is a step from the cell before it or, with steps: "plane", from the plane through three cells before it, which packs smaller. */
 async function decodeTerrain(T) {
   const bin = Uint8Array.from(atob(T.data), (c) => c.charCodeAt(0));
   const raw = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
   const n = T.w * T.h, elev = new Float32Array(n);
-  for (let i = 0, v = 0; i < n; i++) { v = (v + (raw[i] << 8) + raw[n + i]) & 65535; elev[i] = v; }
+  const step = (i) => (raw[i] << 8) + raw[n + i];
+  if (T.steps === 'plane') {
+    for (let i = 0; i < n; i++) {
+      const left = i % T.w ? elev[i - 1] : 0, up = i >= T.w ? elev[i - T.w] : 0, corner = i % T.w && i >= T.w ? elev[i - T.w - 1] : 0;
+      elev[i] = (step(i) + left + up - corner) & 65535;
+    }
+  } else for (let i = 0, v = 0; i < n; i++) { v = (v + step(i)) & 65535; elev[i] = v; }
   return { elev, plane: raw.slice(2 * n) };
 }
 /* bilinear height in metres at world (x, z) */
@@ -96,9 +103,11 @@ function layoutLabels(order, place, onHide, onShow) {
   }
 }
 
-/* Search in items that carry a lower-case `hay` string: names that start with the query come first. */
-function searchItems(items, q, nameOf, tie) {
-  const late = (it) => (nameOf(it).toLowerCase().startsWith(q) ? 0 : 1);
+/* lower case and no accents, so that "dasmarinas" finds "Dasmari\u00f1as" */
+const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/* Search in items that carry a `hay` string made with plain(): names that start with the query come first. */
+function searchItems(items, query, nameOf, tie) {
+  const q = plain(query), late = (it) => (plain(nameOf(it)).startsWith(q) ? 0 : 1);
   return items.filter((it) => it.hay.includes(q)).sort((a, b) => late(a) - late(b) || (tie ? tie(a, b) : 0)).slice(0, 8);
 }
 
@@ -123,6 +132,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, edgeKey, decodeTerrain, heightReader, reliefPixels, layoutLabels, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, edgeKey, decodeTerrain, heightReader, reliefPixels, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();

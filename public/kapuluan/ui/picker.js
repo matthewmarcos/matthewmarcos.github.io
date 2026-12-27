@@ -3,12 +3,11 @@
    the engine opens the address, Back goes to the map before, and a choice can open in a new tab. */
 (function () {
 'use strict';
-const ui = Kapuluan.ui, { esc } = Kapuluan.kit;
+const ui = Kapuluan.ui, { esc, plain } = Kapuluan.kit;
 const GROUPS = [['nature', 'Nature'], ['people', 'People and food'], ['built', 'Built places'], ['history', 'History']];
 const SEARCH_FROM = 9;    // overlays: from this number on, the picker has a search box and the last ones that you used
 const RECENT_KEY = 'kapuluan-recent';
 
-const plain = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 /* The English name comes first. "Lasa" is the title and "Food" is the tab. */
 ui.overlayName = (o) => o.tab || o.title;
 ui.overlayAlias = (o) => (o.tab && o.tab !== o.title ? o.title : '');

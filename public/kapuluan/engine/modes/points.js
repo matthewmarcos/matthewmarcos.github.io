@@ -3,7 +3,7 @@
    Items come from cfg.items (the file's TOPIC_DATA), the topic from cfg.topic (TOPIC). Hooks in cfg.points change wording only. */
 (function () {
 'use strict';
-const { esc, clamp, refine, layoutLabels, searchItems, onDate } = Kapuluan.kit;
+const { esc, clamp, refine, layoutLabels, plain, searchItems, onDate } = Kapuluan.kit;
 Kapuluan.modes.points = function (K, cfg) {
 const { THREE, scene, camera, byId, damp, DEG, cur, frame, lonX, latZ, unitsPerKm, surfaceY, ui } = K;
 const PC = cfg.points || {};
@@ -181,7 +181,7 @@ items.forEach((it) => {
 });
 function measureLabels() { items.forEach((it) => { it.lw = it.el.offsetWidth; it.lh = it.el.offsetHeight; }); }
 
-const markerPx = (it) => 2 * camera.position.distanceTo(it.pos) * Math.tan(camera.fov * DEG / 2) / innerHeight; // km per pixel at the marker
+const markerPx = (it) => 2 * camera.position.distanceTo(it.pos) * Math.tan(camera.fov * DEG / 2) / innerHeight; // world units per pixel at the marker
 /* screen-space picking: markers within 24 px, lines within 11 px, areas when the pointer is inside or within 8 px of the edge */
 const _vp = new THREE.Matrix4(), _sx = [], _sy = [], _ok = [];
 function segDist(px, py, ax, ay, bx, by) {
@@ -239,7 +239,7 @@ function pick(x, y) {
 }
 
 /* ---- selection ---- */
-let inList = false;
+let inList = false, listed = new Set();
 function selectItem(id) {
   const it = itemById[id]; if (!it) return;
   selected = it.i; inList = false;
@@ -282,16 +282,16 @@ const catChip = (c) => `<span class="cat"><i style="background:${esc(c.color)}">
 function showList() {
   inList = true;
   ui.open();
-  const list = byRank.filter(catOn);
+  const list = byRank.filter(catOn); listed = new Set(list.map((it) => it.i));
   ui.show(`
     <div class="eyebrow">${esc(TOPIC.title)}</div>
-    <h1 class="rname">${catFilter ? esc(catById[catFilter].label) + 's' : 'All ' + esc(TOPIC.itemNounPlural)}</h1>
+    <h1 class="rname">${catFilter ? esc(catById[catFilter].plural || catById[catFilter].label) : 'All ' + esc(TOPIC.itemNounPlural)}</h1>
     <p class="intro">${list.length} ${esc(list.length === 1 ? TOPIC.itemNoun : TOPIC.itemNounPlural)}, most important first. Click a card or ${listHint} on the map.</p>
     ${ui.cardsHTML(list, (d) => catChip(d.cat))}`, { onCard: selectItem });
 }
 
 /* ---- search ---- */
-items.forEach((it) => (it.hay = [it.name, it.local, it.regionName, it.province, it.hook, it.cat.label].join(' ').toLowerCase()));
+items.forEach((it) => (it.hay = plain([it.name, it.local, it.regionName, it.province, it.hook, it.cat.label].join(' '))));
 const search = (q) => searchItems(items, q, (it) => it.name, (a, b) => a.rank - b.rank).map((e) => ({
   name: e.name, sub: searchSub(e),
   choose: () => { if (catFilter && !catOn(e)) setFilter(catFilter); selectItem(e.id); },
@@ -362,8 +362,14 @@ function updateLabels() {
 
 return {
   pick, hover, click, deselect, back: showList, showList, setFilter, continuousPick: true,
-  setTime(iso) { date = iso; if (selected >= 0 && !catOn(items[selected])) deselect(); if (inList) showList(); },
-  legend: () => ({ kind: 'category', items: TOPIC.categories.map((c) => ({ id: c.id, label: c.label, color: c.color, on: !catFilter || catFilter === c.id })) }),
+  select: selectItem,
+  /* While a timeline plays, draw the list again only when the visible items change, so that the scroll and the focus stay. */
+  setTime(iso) {
+    const was = byRank.filter(catOn).length; date = iso;
+    if (selected >= 0 && !catOn(items[selected])) deselect();
+    const now = byRank.filter(catOn); if (inList && (now.length !== was || now.some((it) => !listed.has(it.i)))) showList();
+  },
+  legend: () => ({ kind: 'category', items: TOPIC.categories.map((c) => ({ id: c.id, label: c.label, short: c.short, color: c.color, on: !catFilter || catFilter === c.id })) }),
   search, searchNone: PC.searchNone, update, updateLabels, measureLabels,
   resize: (w, h) => shapeRes.value.set(w, h),
   api: { selectItem, deselect, items, setFilter, openList: showList, glowSel, get selected() { return selected; }, get hover() { return hoverId; } },

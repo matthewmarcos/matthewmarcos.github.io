@@ -8,9 +8,10 @@ canvas#view { -webkit-touch-callout: none; -webkit-user-select: none; user-selec
 canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-offset: -3px; }
 #k-top button, #k-controls button, #k-hint button, #sb-bar button, .k-dialog button { font-family: inherit; touch-action: manipulation; }
 #k-top :focus-visible, #k-controls :focus-visible, #k-hint :focus-visible, #credit :focus-visible, #boot :focus-visible { outline: 2px solid var(--color-focus-wood); outline-offset: 2px; }
-#sidebar :focus-visible, .k-dialog :focus-visible, #credits :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+#sidebar :focus-visible, .k-dialog :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 #sidebar h1:focus { outline: none; }
 
+#boot .k-action { margin: 0; padding: 0 var(--space-5); border-radius: var(--radius-md); }
 #boot p { margin: 0 0 var(--space-4); }
 .k-action { min-height: var(--size-target); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--type-weight-semibold); font-size: var(--type-size-base); cursor: pointer; }
 
@@ -92,13 +93,43 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
 #k-north.on { opacity: 1; }
 .k-btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
 
+/* time of day and weather: a button, and a box beside it that leaves the map in view */
+#k-sky { position: relative; }
+#k-sky[hidden], #k-sky-box[hidden] { display: none; }
+.k-sky-open { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; width: calc(var(--size-target) + 2px); min-height: 3.25rem; padding: 0; border: var(--border-width) solid var(--color-wood-line); border-radius: var(--radius-md);
+  background: var(--color-wood); color: var(--color-on-wood); font-size: var(--type-size-xs); font-weight: var(--type-weight-semibold); line-height: 1.2; box-shadow: var(--shadow-md); cursor: pointer; }
+.k-sky-open span { display: flex; }
+.k-sky-open:active, .k-sky-open[aria-expanded="true"] { background: var(--color-wood-raised); }
+@media (hover: hover) { .k-sky-open:hover { background: var(--color-wood-raised); } }
+#k-sky-box { position: absolute; top: 0; right: calc(100% + var(--space-2)); box-sizing: border-box; width: min(300px, calc(100vw - 2 * var(--k-edge) - var(--size-target) - 2px - var(--space-2))); padding: var(--space-1) var(--space-3) var(--space-3);
+  border: var(--border-width) solid var(--color-wood-line); border-radius: var(--radius-md); background: var(--color-wood); color: var(--color-on-wood); font: var(--type-size-base) / 1.35 var(--type-font-sans); box-shadow: var(--shadow-md); }
+.k-sky-head { display: flex; align-items: center; gap: var(--space-2); margin-right: calc(-1 * var(--space-2)); }
+.k-sky-head label { flex: 1; font-weight: var(--type-weight-semibold); }
+.k-sky-head output { font-variant-numeric: tabular-nums; }
+#k-sky-hour { --at: 0.3; display: block; width: 100%; height: var(--size-target); margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: none; }
+#k-sky-hour::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--color-accent) calc(var(--at) * 100%), var(--color-wood-line-strong) 0); }
+#k-sky-hour::-moz-range-track { height: 6px; border-radius: 3px; background: var(--color-wood-line-strong); }
+#k-sky-hour::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--color-accent); }
+#k-sky-hour::-webkit-slider-thumb { width: 1.375rem; height: 1.375rem; margin-top: calc(3px - 0.6875rem); border: 0; border-radius: 50%; background: var(--color-on-wood); box-shadow: var(--shadow-sm); -webkit-appearance: none; appearance: none; }
+#k-sky-hour::-moz-range-thumb { width: 1.375rem; height: 1.375rem; border: 0; border-radius: 50%; background: var(--color-on-wood); box-shadow: var(--shadow-sm); }
+#k-sky fieldset { display: flex; gap: var(--space-1); min-width: 0; margin: var(--space-1) 0 0; padding: 0; border: 0; }
+#k-sky fieldset label { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border: var(--border-width) solid var(--color-wood-line); border-radius: var(--radius-sm); font-size: var(--type-size-sm); cursor: pointer; }
+#k-sky fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#k-sky fieldset label:has(:checked) { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+#k-sky fieldset label:has(:focus-visible) { outline: 2px solid var(--color-focus-wood); outline-offset: 2px; }
+/* a phone on its side: the controls go in one row */
+@media (max-height: 460px) {
+  #k-controls { flex-direction: row; align-items: flex-end; }
+  #k-sky-box { top: auto; bottom: 0; }
+}
+
 #k-hint { display: flex; align-items: center; align-self: flex-start; max-width: 100%; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
   border-radius: var(--radius-md); background: var(--color-wood); color: var(--color-on-wood); font-size: var(--type-size-sm); line-height: 1.4; box-shadow: var(--shadow-md); }
 #k-hint[hidden], #k-hint .touch { display: none; }
 @media (hover: none) and (pointer: coarse) { #k-hint .touch { display: inline; } #k-hint .mouse { display: none; } }
 
-#credit { right: calc(var(--k-edge) + var(--k-safe-r)); bottom: calc(6px + var(--k-safe-b)); max-width: calc(100vw - 2 * var(--k-edge)); padding: 0 var(--space-2); border-radius: 6px; background: var(--color-wood); color: var(--color-on-wood); font-size: var(--type-size-xs); line-height: 1.6; text-shadow: none; }
-#credit button { min-height: 24px; }
+#credit { right: calc(var(--k-edge) + var(--k-safe-r)); bottom: calc(6px + var(--k-safe-b)); max-width: calc(100vw - 2 * var(--k-edge)); padding: 0 var(--space-2); border-radius: 6px; background: var(--color-wood); color: var(--color-on-wood); font-size: var(--type-size-xs); line-height: 1.4; text-shadow: none; }
+#credit a { padding-block: 5px; }
 
 /* ---------------- timeline ---------------- */
 #k-dock { position: fixed; z-index: 9; left: var(--k-edge); right: calc(2 * var(--k-edge) + var(--size-target)); bottom: calc(40px + var(--k-safe-b)); max-width: 640px; margin-inline: auto; transition: right var(--motion-slow) var(--motion-ease-out); }
@@ -141,6 +172,7 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
   #k-bar .k-tile { width: 2.25rem; height: 2.25rem; border-radius: 7px; }
   .k-switch-text b { font-size: var(--type-size-md); }
   .k-switch-text small { font-size: var(--type-size-xs); }
+  .k-alias { display: none; }        /* the name of the base map needs the space */
   #k-search-open { display: flex; width: calc(var(--size-target-lg) + 2px); height: auto; min-height: var(--size-target-lg); border: var(--border-width) solid var(--color-wood-line); background: var(--color-wood); box-shadow: var(--shadow-md); }
   #k-search { display: none; }
   body.k-searching #k-switch, body.k-searching #k-quiz, body.k-searching #k-search-open { display: none; }
@@ -165,7 +197,8 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
 
   #k-controls { bottom: calc(var(--k-edge) + var(--k-dock)); transform: translateY(calc(-1 * var(--k-sheet))); transition: opacity var(--motion-fast); }
   body:has(#sidebar[data-at="full"]) #k-controls { opacity: 0; visibility: hidden; }
-  /* on a short screen the raised sheet leaves space for zoom only */
+  /* the raised sheet leaves less space for controls */
+  body:has(#sidebar[data-at="half"]) #k-sky { display: none; }
   @media (max-height: 760px) { body:has(#sidebar[data-at="half"]) #k-controls .k-stack:last-child { display: none; } }
   #credit, body.sb-open #credit { right: auto; left: calc(var(--k-edge) + var(--k-safe-l)); bottom: calc(6px + var(--k-dock)); max-width: calc(100vw - 3 * var(--k-edge) - var(--size-target)); transform: translateY(calc(-1 * var(--k-sheet))); transition: none; }
 
@@ -234,13 +267,12 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
   .k-dialog[open] { transform: none; }
   @starting-style { .k-dialog[open] { opacity: 1; transform: translateY(100%); } }
 }
-#credits form button { width: var(--size-target); height: var(--size-target); }
 
 @media (prefers-reduced-motion: reduce) {
   #k-controls, #k-dock, #k-north, #sidebar, .card, .k-dialog, #credit, #k-panel-title, #boot { transition: none !important; }
   .card:hover { transform: none; }
 }
 @media (forced-colors: active) {
-  #k-switch, #k-quiz, .k-chip, .k-stack, #k-north, .k-row, .k-dialog, #k-search { border: 1px solid ButtonText; }
-  .k-chip[aria-pressed="true"], .k-row[aria-current], .k-base[aria-current], #k-results li[aria-selected="true"] { outline: 2px solid Highlight; }
+  #k-switch, #k-quiz, .k-sky-open, #k-sky-box, .k-chip, .k-stack, #k-north, .k-row, .k-dialog, #k-search { border: 1px solid ButtonText; }
+  .k-chip[aria-pressed="true"], .k-row[aria-current], .k-base[aria-current], #k-sky label:has(:checked), #k-results li[aria-selected="true"] { outline: 2px solid Highlight; }
 }
