@@ -20,6 +20,7 @@ const LINES = {
   compass: '<path d="M12 3l4 9H8z" fill="currentColor"/><path d="M8 12h8l-4 9z"/>',
   whole: '<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/>',
   help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.7a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.7M12 16.5h.01"/>',
+  quiz: '<rect x="4" y="7.5" width="12.5" height="12.5" rx="2"/><path d="M8 4h10.5A1.5 1.5 0 0 1 20 5.5V16M7.3 13.8l2.3 2.3 3.9-4.6"/>',
   clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
   /* timeline */
   play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',

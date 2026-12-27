@@ -10,6 +10,7 @@ Platform: web, phone first. One look, one mode.
 - **Accent:** gold (`--color-accent`), for the current choice and for Play. Gold text on paper uses `--color-accent-ink`, because gold itself is too light to read.
 - **Type:** Georgia for names, titles and dates. The system font for all other text.
 - **Shape:** round corners (8, 12, 18 px). Soft shadows.
+- **Quiz:** a page of its own. Its button is in the top bar, next to the switcher, because it is not an overlay. It opens in the same tab.
 - **Icons:** one family in `ui/icons.js`, 24 px, 1.75 px line. An overlay names its icon in its definition.
 
 ## Decisions
@@ -23,4 +24,4 @@ Platform: web, phone first. One look, one mode.
 ## Known gaps
 
 - There is no dark mode for the paper surfaces.
-- `engine/engine.css` still has its own colour values. The quiz uses that file, so it stays as it is for now.
+- `engine/engine.css` still has its own colour values. The quiz uses that file, so it stays as it is for now. Its rules for `#quiz-link` have no use now: the map uses `#k-quiz` from `ui/shell.css`.
