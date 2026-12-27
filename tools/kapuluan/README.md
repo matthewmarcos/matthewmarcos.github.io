@@ -22,6 +22,25 @@ The work folder keeps the raw results. Delete a file there to make it again.
 6. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
 7. Run `npm test`.
 
+`sharpen` on a picture (0 to 1) makes edges sharper. `camera.follow` keeps the camera above the mountains. Use it on a
+map where a person can come nearer than about 10 km.
+
+## Add a trail
+
+```sh
+python3 -m pip install pyarrow networkx
+python3 tools/kapuluan/build_trails.py
+```
+
+1. Add an entry to `trails.json`: the text with its sources, and in `via` the points that the line passes, in order.
+   Give a point a `name` if it is a stop. `kind` is `start`, `end`, `summit`, `camp`, `peak` or `river`.
+2. Run the tool. It finds the way between the points on the paths of OpenStreetMap, and measures length and climb.
+   It stops if a point is more than 60 m from a mapped path. It never draws a line where the map has no path.
+3. Compare the length and the climb with a source, and look at the line on the map.
+4. Set `look` (`heading` and `pitch` in degrees) if a different side of the mountain is better.
+
+Do not edit `landas/data/landas.js`. It comes from this tool and is under the Open Database License.
+
 ## Terrain file
 
 `data` is base64 of a zlib stream: the high bytes of all heights, the low bytes, then a second plane.

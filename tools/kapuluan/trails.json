@@ -1,0 +1,288 @@
+{
+  "topic": {
+    "title": "Landas",
+    "itemNoun": "trail",
+    "itemNounPlural": "trails",
+    "tags": [],
+    "categories": [
+      {
+        "id": "major",
+        "label": "Major climbs, difficulty 6 of 9 or more",
+        "short": "Major climbs",
+        "color": "#ff7a45"
+      },
+      {
+        "id": "day",
+        "label": "Day hikes, difficulty 3 to 4 of 9",
+        "short": "Day hikes",
+        "color": "#7be0ff"
+      }
+    ],
+    "sections": [
+      { "key": "about", "title": "About", "type": "text" },
+      { "key": "facts", "title": "Key facts", "type": "facts" },
+      { "key": "route", "title": "The way", "type": "steps" },
+      { "key": "know", "title": "Before you go", "type": "list" },
+      { "key": "map", "title": "About this line", "type": "text" }
+    ]
+  },
+  "trails": [
+    {
+      "id": "irid",
+      "name": "Mount Irid",
+      "province": "Tanay, Rizal",
+      "region": "calabarzon",
+      "category": "major",
+      "rank": 1,
+      "shape": "out and back",
+      "top": "Mount Irid",
+      "look": { "heading": 0, "pitch": 58 },
+      "via": [
+        { "at": [121.3262, 14.7128], "name": "Santa Inez", "kind": "start" },
+        { "at": [121.3201, 14.7591], "name": "Sitio Kinabuan" },
+        { "at": [121.3172, 14.775], "name": "Sitio Sadlak", "kind": "camp" },
+        { "at": [121.3182, 14.7815], "name": "Irid campsite", "kind": "camp" },
+        { "at": [121.3241, 14.7892], "name": "Mount Irid", "kind": "summit" }
+      ],
+      "hook": "The long one: a river valley, then a steep forest climb to one of the highest points in Rizal.",
+      "about": "The trail starts in Barangay Santa Inez and goes north up a river valley. It passes the small settlements of Kinabuan and Sadlak. After Sadlak the valley ends, and the trail climbs through forest and past rock towers to the top. Most groups take two days. Fast groups do it in one long day.",
+      "facts": [
+        { "label": "Height", "value": "1,467 m (Pinoy Mountaineer)" },
+        { "label": "Difficulty", "value": "6 of 9, major climb" },
+        { "label": "Time", "value": "5 to 8 hours to the top" },
+        { "label": "Start and end", "value": "Barangay Santa Inez (Sta. Ines), Tanay" }
+      ],
+      "route": [
+        "Santa Inez to Sitio Kinabuan: an easy walk along the river, with many crossings. Kinabuan Falls is a short side trip.",
+        "Sitio Kinabuan to Sitio Sadlak: the valley becomes narrow. Sadlak has water and is a common place to camp.",
+        "Sitio Sadlak to the top: more than 800 m of climb through forest, then slippery rock near the end.",
+        "Go back the same way."
+      ],
+      "know": [
+        "You need a permit in writing, a guide and registration at the barangay hall. Ask about one week before.",
+        "There are 11 or more river crossings. After heavy rain you cannot cross them.",
+        "Expect leeches and plants that burn the skin (lipa).",
+        "The army closed this mountain in December 2015. We found no closure for 2026, but ask.",
+        "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
+      ],
+      "map": "The path from Santa Inez to Sadlak has good detail. The last 2 km are drawn with few points, so the real path has more turns. The line ends near the top that Pinoy Mountaineer gives. In the height data, the highest ground is about 400 m farther east, at about 1,470 m. One hiker measured about 31 km there and back by GPS, so expect to walk more than the length of this line. Do not use this map for navigation.",
+      "sources": [
+        {
+          "title": "Mt. Irid in Tanay, Rizal, Pinoy Mountaineer (2015, changed 2016)",
+          "url": "https://www.pinoymountaineer.com/2015/06/mt-irid-in-tanay-rizal-1467.html"
+        },
+        {
+          "title": "Mt. Irid closed because of military operations, Pinoy Mountaineer (December 2015)",
+          "url": "https://www.pinoymountaineer.com/2015/12/mountain-news-mt-irid-and-mt-tukduang-banoi-closed-due-to-military-operations.html"
+        },
+        {
+          "title": "A hiker's GPS record of Mt. Irid, Pinoy Solo Hiker (2018)",
+          "url": "https://pinoysolohiker.blogspot.com/2018/11/mt-irid.html"
+        },
+        {
+          "title": "Tanay opens all tourism activities, Manila Bulletin (6 December 2026)",
+          "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
+        },
+        {
+          "title": "Trail line: OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    },
+    {
+      "id": "mapalad",
+      "name": "Mount Mapalad",
+      "province": "Tanay, Rizal",
+      "region": "calabarzon",
+      "category": "day",
+      "rank": 2,
+      "shape": "loop",
+      "top": "Mount Mapalad",
+      "look": { "heading": 0, "pitch": 54 },
+      "via": [
+        { "at": [121.34648, 14.6318], "name": "San Andres", "kind": "start" },
+        { "at": [121.34104, 14.64509] },
+        { "at": [121.3359, 14.6484], "name": "Mount Mapalad", "kind": "summit" },
+        { "at": [121.3341, 14.6517], "name": "North saddle" },
+        { "at": [121.332, 14.6438], "name": "Creek junction" },
+        { "at": [121.34648, 14.6318], "name": "San Andres", "kind": "end" }
+      ],
+      "hook": "A full circle around one mountain: up the ridge, over the top, and back along the creek.",
+      "about": "This loop goes around the whole of Mount Mapalad. One side is a long ridge above the village of San Andres. The other side is a green valley with a creek. The top is open ground with a wide view. In the cool months people come for the clouds that fill the valleys at sunrise.",
+      "facts": [
+        { "label": "Height", "value": "765 m (Hike to Mountains)" },
+        { "label": "Difficulty", "value": "3 of 9" },
+        { "label": "Time", "value": "2 to 3 hours to the top, about 6 hours in all" },
+        { "label": "Start and end", "value": "Barangay San Andres, Tanay" }
+      ],
+      "route": [
+        "San Andres to the top: the path climbs the ridge from the village, steep at first and more open later.",
+        "The top to the north saddle: a short, steep way down on the other side. Paths to other mountains start here.",
+        "The north saddle to the creek: down through the valley to the place where two paths meet.",
+        "Along the creek to San Andres: the path, then a small road, follows the water back to the village."
+      ],
+      "know": [
+        "You need a local guide. Register at the barangay hall in San Andres.",
+        "The guide chooses the direction of the loop and the paths that are open on that day.",
+        "The rocks are loose and slippery on the steep parts, and there are stream crossings.",
+        "There is little shade near the top. Bring water.",
+        "Mount Batolusong, on the west side of this valley, can be closed: guide sites did not agree in December 2026. Ask before you add it.",
+        "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
+      ],
+      "map": "The line joins the mapped ridge path and the mapped creek path. Guides describe the same idea, up one side and down the other, but the exact paths can be different. A guide site gives 10 km for its route. The satellite pictures from 2024 to 2026 show a dirt road across the north side of the mountain. OpenStreetMap does not have this road, and it can change the path there. Do not use this map for navigation.",
+      "sources": [
+        {
+          "title": "Mt. Mapalad guide, Hike to Mountains (2022)",
+          "url": "https://hiketomountains.com/?p=3185"
+        },
+        {
+          "title": "Weekend off: Mt. Mapalad, The Torogi Chronicles (2019)",
+          "url": "https://thetorogichronicles.com/2019/08/12/weekend-off-mt-mapalad/"
+        },
+        {
+          "title": "Sea of clouds in Tanay, Lakbay Pinas (December 2026), for Mount Batolusong",
+          "url": "https://lakbaypinas.com/10-must-visit-sea-of-clouds-in-tanay-rizal-2025/"
+        },
+        {
+          "title": "Tanay opens all tourism activities, Manila Bulletin (6 December 2026)",
+          "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
+        },
+        {
+          "title": "Trail line: OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    },
+    {
+      "id": "daraitan",
+      "name": "Mount Daraitan and Tinipak",
+      "province": "Tanay, Rizal",
+      "region": "calabarzon",
+      "category": "day",
+      "rank": 3,
+      "shape": "loop",
+      "top": "Mount Daraitan",
+      "look": { "heading": 75, "pitch": 60 },
+      "via": [
+        { "at": [121.4292, 14.6039], "name": "Daraitan", "kind": "start" },
+        { "at": [121.4388, 14.6135], "name": "Mount Daraitan", "kind": "summit" },
+        { "at": [121.4427, 14.605], "name": "River path" },
+        { "at": [121.4443, 14.6005], "name": "Tinipak River", "kind": "river" },
+        { "at": [121.4292, 14.6039], "name": "Daraitan", "kind": "end" }
+      ],
+      "hook": "Over a limestone mountain, down to white rocks and clear water, and home along the river.",
+      "about": "The trail climbs from Barangay Daraitan to a limestone top. Then it drops to the Tinipak River, where the water runs between very large white rocks. The way home follows the river below the cliffs. The Dumagat-Remontado people hold Tinipak sacred. Families gather there in Holy Week to pray for healing.",
+      "facts": [
+        { "label": "Height", "value": "739 m (Pinoy Mountaineer)" },
+        { "label": "Difficulty", "value": "4 of 9" },
+        { "label": "Time", "value": "2 to 4 hours to the top, 8 to 10 hours in all with stops" },
+        { "label": "Start and end", "value": "Barangay Daraitan, Tanay" }
+      ],
+      "route": [
+        "Daraitan to the top: a steep forest climb of about 500 m, then sharp limestone near the end.",
+        "The top to the river path: a steep way down on the other side of the mountain.",
+        "The river path to Tinipak: a short walk upstream to the white rocks.",
+        "Back to Daraitan: about 2.6 km along the river, below the cliffs."
+      ],
+      "know": [
+        "You need a registered guide, at most 5 hikers for each guide. Register at the barangay hall. A guide site gives a limit of 300 hikers a day.",
+        "The rocks are sharp and slippery. There is no water on the upper mountain.",
+        "The river can rise fast. On 30 November 2026 a flood stopped more than 400 visitors in Daraitan.",
+        "Tinipak Cave is closed so that it can recover (one guide site, 2026). The river is open.",
+        "Be quiet and respectful at Tinipak. It is a sacred place.",
+        "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
+      ],
+      "map": "The line goes to the top that Pinoy Mountaineer gives. In the height data, the highest ground of the ridge is about 250 m farther north. A guide site gives 8 to 9 km for the full loop. Do not use this map for navigation.",
+      "sources": [
+        {
+          "title": "Mt. Daraitan, Pinoy Mountaineer (2014, changed 2017)",
+          "url": "https://www.pinoymountaineer.com/?p=82"
+        },
+        {
+          "title": "Mt. Daraitan and Tinipak River guide, Lakbay Pinas (September 2026)",
+          "url": "https://lakbaypinas.com/mt-daraitan-tanay-rizal-tinipak-river-travel-guide/"
+        },
+        {
+          "title": "It gives life: Philippine tribe fights to save a sacred river, Mongabay (2023)",
+          "url": "https://news.mongabay.com/2023/05/it-gives-life-philippine-tribe-fights-to-save-a-sacred-river-from-a-dam/"
+        },
+        {
+          "title": "Over 400 tourists stranded in Tanay, PhilNews (2 December 2026)",
+          "url": "https://philnews.ph/2026/12/02/over-400-tourists-stranded-in-tanay-as-daraitan-river-swells-after-heavy-rains"
+        },
+        {
+          "title": "Tanay opens all tourism activities, Manila Bulletin (6 December 2026)",
+          "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
+        },
+        {
+          "title": "Trail line: OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    },
+    {
+      "id": "maynoba",
+      "name": "Mount Maynoba and Mount Cayabu",
+      "local": "Also written Maynuba",
+      "province": "Tanay, Rizal",
+      "region": "calabarzon",
+      "category": "day",
+      "rank": 4,
+      "shape": "loop",
+      "top": "Mount Maynoba",
+      "look": { "heading": 0, "pitch": 54 },
+      "via": [
+        { "at": [121.3418832, 14.6637235], "name": "Cayabu", "kind": "start" },
+        { "at": [121.3323, 14.6678], "name": "Mount Cayabu", "kind": "peak" },
+        { "at": [121.32728, 14.6684], "name": "Main ridge" },
+        { "at": [121.3261, 14.6626], "name": "North top", "kind": "peak" },
+        { "at": [121.3232, 14.658], "name": "Mount Maynoba", "kind": "summit" },
+        { "at": [121.3418832, 14.6637235], "name": "Cayabu", "kind": "end" }
+      ],
+      "hook": "Two tops on one ridge, then a valley with eight small waterfalls.",
+      "about": "The trail climbs Mount Cayabu first. Then it follows the ridge to Mount Maynoba, with open grass and wide views. The way down goes through a valley with eight small waterfalls. Local guides say that the name Maynoba comes from a plant, the tuba.",
+      "facts": [
+        { "label": "Height", "value": "728 m (Pinoy Mountaineer)" },
+        { "label": "Difficulty", "value": "3 of 9 to the top, 4 of 9 for the loop" },
+        { "label": "Time", "value": "4 to 7 hours for the loop" },
+        { "label": "Start and end", "value": "Barangay Cayabu, Tanay" }
+      ],
+      "route": [
+        "Cayabu to the top of Mount Cayabu: steep and through trees. Some parts have ropes.",
+        "Mount Cayabu to the main ridge, then south along it, through tall grass.",
+        "Over the north top to the highest point of the loop.",
+        "Down the valley to Cayabu: past the waterfalls. The last one is Maynoba Falls."
+      ],
+      "know": [
+        "You need a local guide, at most 5 hikers for each guide. Register and pay in Barangay Cayabu.",
+        "Bring gloves: there are about four climbs with ropes.",
+        "The clay is slippery when wet. The pools below the falls can be deeper than a person.",
+        "There is almost no shade on the ridge and almost no phone signal.",
+        "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
+      ],
+      "map": "OpenStreetMap does not have the eight waterfalls, so this map does not mark them. OpenStreetMap puts the name of the peak on the north top, at about 650 m. The highest point of the loop is 600 m farther south. In the height data it is about 720 m, which fits the 728 m that hikers give, so this map puts the name there. A guide site gives 8 km for the loop. Do not use this map for navigation.",
+      "sources": [
+        {
+          "title": "Mt. Maynoba in Tanay, Rizal, Pinoy Mountaineer (2016)",
+          "url": "https://www.pinoymountaineer.com/?p=8488"
+        },
+        {
+          "title": "Mt. Maynuba and Mt. Cayabu guide, Lakbay Pinas (November 2026)",
+          "url": "https://lakbaypinas.com/?p=14702"
+        },
+        {
+          "title": "Mt. Maynoba and Cayabu guide, Hike to Mountains (2022)",
+          "url": "https://hiketomountains.com/?p=3847"
+        },
+        {
+          "title": "Tanay opens all tourism activities, Manila Bulletin (6 December 2026)",
+          "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
+        },
+        {
+          "title": "Trail line: OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    }
+  ]
+}

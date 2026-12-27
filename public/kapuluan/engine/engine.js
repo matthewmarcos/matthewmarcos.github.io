@@ -66,13 +66,22 @@ function clampGoal(g) {
   g.dist = clamp(g.dist, MIN_D, MAX_D);
   g.pitch = clamp(g.pitch, MIN_P, MAX_P);
 }
+/* On a base map with camera.follow, the camera looks at the ground and not at sea level, and it stays above the mountains.
+   Without it, a close view of a high mountain would put the camera inside the rock. */
+let lift = 0;
+function groundLevel() {
+  if (!world.base.camera.follow) return 0;
+  const r = cur.dist * 0.12, y = world.surfaceY;   // a mean of five points, so that a drag over small hills stays calm
+  return (2 * y(cur.tx, cur.tz) + y(cur.tx - r, cur.tz) + y(cur.tx + r, cur.tz) + y(cur.tx, cur.tz - r) + y(cur.tx, cur.tz + r)) / 6;
+}
 const fwd = (h) => [Math.sin(h), -Math.cos(h)];     // ground direction the camera faces
 const rgt = (h) => [Math.cos(h), Math.sin(h)];
 
 function applyCamera() {
   const sinP = Math.sin(cur.pitch), cosP = Math.cos(cur.pitch), [fx, fz] = fwd(cur.heading);
-  camera.position.set(cur.tx - fx * cur.dist * sinP, cur.dist * cosP, cur.tz - fz * cur.dist * sinP);
-  camera.lookAt(cur.tx, 0, cur.tz);
+  camera.position.set(cur.tx - fx * cur.dist * sinP, lift + cur.dist * cosP, cur.tz - fz * cur.dist * sinP);
+  if (world.base.camera.follow) camera.position.y = Math.max(camera.position.y, world.surfaceY(camera.position.x, camera.position.z) + 12);
+  camera.lookAt(cur.tx, lift, cur.tz);
 }
 const unitsPerPx = (dist = cur.dist) => (2 * dist * Math.tan(camera.fov * DEG / 2)) / innerHeight;
 
@@ -90,9 +99,10 @@ let given = null;
 const padding = (phoneTop = 0) => given || (innerWidth >= 760 ? { top: 0, right: 420, bottom: 0, left: 0 } : { top: innerHeight * phoneTop, right: 0, bottom: innerHeight * 0.62, left: 0 });
 Kapuluan.setPadding = (p) => { given = p && { top: 0, right: 0, bottom: 0, left: 0, ...p }; };
 /* Fly to a ground point so that it lands in the middle of the part of the screen that stays free.
-   phoneTop is the part of a phone screen that a tall header covers. It counts only until the page calls setPadding. */
-function frame(x, z, dist, phoneTop) {
-  const p = padding(phoneTop), heading = goal.heading, pitch = 50 * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
+   phoneTop is the part of a phone screen that a tall header covers. It counts only until the page calls setPadding.
+   look can name a heading and a pitch in degrees, for a thing that has a best side. */
+function frame(x, z, dist, phoneTop, look = {}) {
+  const p = padding(phoneTop), heading = look.heading == null ? goal.heading : nearestTurn() + look.heading * DEG, pitch = (look.pitch || 50) * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
   const [rx, rz] = rgt(heading), [fx, fz] = fwd(heading);
   const side = (p.right - p.left) / 2 * upp, down = (p.bottom - p.top) / 2 * upp / Math.cos(pitch);
   flyTo({ tx: x + rx * side - fx * down, tz: z + rz * side - fz * down, dist: d, pitch, heading });
@@ -186,7 +196,7 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
     showLayer(active, false);
     document.body.classList.remove('m-' + active.cfg.mode);
   }
-  if (world !== W) { world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); applyCamera(); }
+  if (world !== W) { world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); lift = groundLevel(); applyCamera(); }
   active = next; mode = Kapuluan.mode = active.mode;
   showLayer(active, true);
   document.body.classList.add('m-' + cfg.mode);
@@ -320,8 +330,10 @@ function update(dt) {
     cur.heading += (goal.heading - cur.heading) * a; cur.pitch += (goal.pitch - cur.pitch) * a;
     cur.dist = Math.exp(Math.log(cur.dist) + (Math.log(goal.dist) - Math.log(cur.dist)) * damp(8, dt));
   }
+  const level = groundLevel();
+  lift = fly || !calm() ? lift + (level - lift) * damp(4, dt) : level;
   applyCamera();
-  const still = !fly && Math.hypot(goal.tx - cur.tx, goal.tz - cur.tz) < cur.dist * 1e-3 && Math.abs(goal.heading - cur.heading) < 1e-3
+  const still = !fly && Math.abs(level - lift) < cur.dist * 1e-3 && Math.hypot(goal.tx - cur.tx, goal.tz - cur.tz) < cur.dist * 1e-3 && Math.abs(goal.heading - cur.heading) < 1e-3
     && Math.abs(goal.pitch - cur.pitch) < 1e-3 && Math.abs(goal.dist / cur.dist - 1) < 1e-3;
   if (still && moving) emit('camera');
   moving = !still;

@@ -1,5 +1,5 @@
 /* Mode "points": one marker per item, or a real line or area shape draped on the ground (routes, bridges, islands, straits).
-   Used by Bundok (cones plus range outlines) and Likha (cones plus lines and polygons).
+   Used by Bundok (cones plus range outlines) and Likha (cones plus lines and polygons). Mode "trails" builds on it for Landas.
    Items come from cfg.items (the file's TOPIC_DATA), the topic from cfg.topic (TOPIC). Hooks in cfg.points change wording only. */
 (function () {
 'use strict';
@@ -51,9 +51,10 @@ const glowSel = makeGlow(), glowHov = makeGlow();
 /* ---------------- shapes: lines and areas that take their real form, draped on the terrain ---------------- */
 const SHAPE_COL = { casing: new THREE.Color(0x2a1809), gold: new THREE.Color(0xffc545), hot: new THREE.Color('#fff2c4') };
 const shapeRes = { value: new THREE.Vector2(1, 1) };
-function ribbonMaterial(px) {
+/* With `solid`, a mountain hides the line behind it. The line is moved a little toward the camera, so that it does not sink into its own slope. */
+function ribbonMaterial(px, solid) {
   return new THREE.ShaderMaterial({
-    transparent: true, depthTest: false, depthWrite: false, fog: false, side: THREE.DoubleSide,
+    transparent: true, depthTest: !!solid, depthWrite: false, fog: false, side: THREE.DoubleSide,
     uniforms: { uRes: shapeRes, uHalf: { value: px / 2 }, uColor: { value: new THREE.Color() }, uAlpha: { value: 1 } },
     vertexShader: `attribute vec2 nrm; attribute vec2 sm; uniform vec2 uRes; uniform float uHalf;
       void main(){
@@ -62,7 +63,9 @@ function ribbonMaterial(px) {
         vec4 c1 = vp * vec4(position + vec3(nrm.x, 0.0, nrm.y) * 0.4, 1.0);
         vec2 s = (c1.xy / c1.w - c0.xy / c0.w) * uRes * 0.5;
         vec2 dir = length(s) < 1e-4 ? vec2(0.0, 1.0) : normalize(s);
-        gl_Position = c0;
+        gl_Position = c0;${solid ? `
+        vec4 near = vp * vec4(position + normalize(cameraPosition - position) * 1.6, 1.0);
+        gl_Position.z = near.z / near.w * c0.w;` : ''}
         gl_Position.xy += dir * sm.x * sm.y * uHalf / (uRes * 0.5) * c0.w;
       }`,
     fragmentShader: `uniform vec3 uColor; uniform float uAlpha;
@@ -143,10 +146,11 @@ items.forEach((it) => {
   for (const p of km) for (const c of p) { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); z0 = Math.min(z0, c[1]); z1 = Math.max(z1, c[1]); }
   it.sbox = { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, w: x1 - x0, h: z1 - z0 };
   const rg = ribbonGeometry(dense, closed);
-  it.casingMat = ribbonMaterial(closed ? 6 : 8); it.coreMat = ribbonMaterial(closed ? 3 : 4.5);
+  it.casingMat = ribbonMaterial(closed ? 6 : 8, PC.solid); it.coreMat = ribbonMaterial(closed ? 3 : 4.5, PC.solid);
   const casing = new THREE.Mesh(rg, it.casingMat), core = new THREE.Mesh(rg, it.coreMat);
   casing.renderOrder = 15; core.renderOrder = 16;
   it.shapeObjs = [casing, core];
+  if (PC.solid) { it.ghostMat = ribbonMaterial(3); const g = new THREE.Mesh(rg, it.ghostMat); g.renderOrder = 14; it.shapeObjs.unshift(g); } // the hidden part, faint
   if (closed) { it.fillMat = fillMaterial(); const f = new THREE.Mesh(fillGeometry(dense), it.fillMat); f.renderOrder = 14; it.shapeObjs.unshift(f); }
   it.shapeObjs.forEach((o) => { o.frustumCulled = false; scene.add(o); });
   it.pickPaths = dense.map((p) => { const a = new Float32Array(p.length * 3); p.forEach((c, k) => { a[3 * k] = c[0]; a[3 * k + 1] = surfaceY(c[0], c[1]) + 0.5; a[3 * k + 2] = c[1]; }); return a; });
@@ -243,7 +247,7 @@ let inList = false, listed = new Set();
 function selectItem(id) {
   const it = itemById[id]; if (!it) return;
   selected = it.i; inList = false;
-  frame(it.sbox ? it.sbox.cx : it.x, it.sbox ? it.sbox.cz : it.z, (it.frame || frameDist(it)) * K.closeUp, 0.22); // the filter chips make the header tall
+  frame(it.sbox ? it.sbox.cx : it.x, it.sbox ? it.sbox.cz : it.z, (it.frame || frameDist(it)) * K.closeUp, 0.22, it.look); // the filter chips make the header tall
   ui.open();
   const stat = statText(it);
   ui.showItem(it, { sections: TOPIC.sections, meta: `${catChip(it.cat)}${stat ? `<span>${esc(stat)}</span>` : ''}${it.regionName ? `<span>${esc(it.regionName)}</span>` : ''}` });
@@ -320,6 +324,7 @@ function updateShape(it, vis, dimK) {
   km.uniforms.uColor.value.copy(SHAPE_COL.casing);
   km.uniforms.uHalf.value = (closed ? 6 : 8) / 2 * (1 + 0.35 * h + 0.3 * k);
   km.uniforms.uAlpha.value = 0.6 * vis * (1 - 0.4 * dimK * (1 - k));
+  if (it.ghostMat) { it.ghostMat.uniforms.uColor.value.copy(_c); it.ghostMat.uniforms.uAlpha.value = (0.35 + 0.2 * k) * vis * (1 - 0.5 * dimK * (1 - k)); }
   if (it.fillMat) { it.fillMat.uniforms.uColor.value.copy(_c); it.fillMat.uniforms.uAlpha.value = (0.16 + 0.2 * h + 0.2 * k) * vis; }
   for (const o of it.shapeObjs) o.visible = vis > 0.01;
 }
@@ -349,7 +354,7 @@ function update(dt) {
 function updateLabels() {
   const W = innerWidth, H = innerHeight;
   const frac = 0.14 + 0.86 * clamp(Math.log(2000 / cur.dist) / Math.log(2000 / 220), 0, 1);
-  const limit = Math.ceil(frac * items.length);
+  const limit = Math.max(8, Math.ceil(frac * items.length));   // a short list needs no thinning
   const order = items.slice().sort((a, b) => (b.i === selected) - (a.i === selected) || (b.i === hoverId) - (a.i === hoverId) || a.order - b.order);
   layoutLabels(order, (it) => {
     if (!catOn(it) || !(it.order < limit || it.i === selected || it.i === hoverId)) return null;

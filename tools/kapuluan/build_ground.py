@@ -107,34 +107,55 @@ def list_scenes(tiles, months, limit):
     return [(d, {t: p for t, (_, p) in by[d].items()}) for _, d in full[:limit]]
 
 
+def match(new, old, both):
+    """Scale one band so that it fits the band that is already there. Each tile has its own haze correction, which makes a line where two meet."""
+    a, b = np.percentile(new[both], (20, 80)), np.percentile(old[both], (20, 80))
+    gain = np.clip((b[1] - b[0]) / max(a[1] - a[0], 1), 0.75, 1.35)
+    return np.maximum((new - a.mean()) * gain + b.mean(), 1)
+
+
 def build_picture(grid, scenes):
-    """Per pixel: drop cloud, shadow and haze by the scene class, then take a low-middle value of what is left."""
+    """Per pixel: drop cloud, shadow and haze by the scene class, sort the dates by blue, because haze is blue, and take a mean of the clear ones."""
+    fine = (grid.area["north"] - grid.area["south"]) * KM_LAT / grid.h < 0.012  # near the 10 m of the source, cubic keeps the edges sharp
+    how = Resampling.cubic if fine else Resampling.average
     def load(date, paths):
-        rgb = np.zeros((3, grid.h, grid.w), np.uint16)
+        rgb, weight = np.zeros((3, grid.h, grid.w), np.float32), np.zeros((grid.h, grid.w), np.float32)
         for p in paths.values():
             scl = grid.read(f"{S2}{p}SCL.tif", how=Resampling.nearest, nodata=0)
             good = np.isin(scl, (2, 4, 5, 6, 7, 11))
-            bad = ndimage.binary_dilation(np.isin(scl, (3, 8, 9, 10)), iterations=4)
-            use = good & ~bad & (rgb[0] == 0)
+            use = good & ~ndimage.binary_dilation(np.isin(scl, (3, 8, 9, 10)), iterations=4)
             if not use.any():
                 continue
+            # tiles overlap by 10 km: go slowly from one to the other there
+            edge = ndimage.distance_transform_edt(np.pad(scl[::8, ::8] > 0, ((1, 1), (1, 1)), mode="edge"))[1:-1, 1:-1]
+            w = np.clip(ndimage.zoom(edge, (grid.h / edge.shape[0], grid.w / edge.shape[1]), order=1), 0.02, 60).astype(np.float32) * use
+            both = use & (weight > 0)
             for i, b in enumerate(("B04", "B03", "B02")):
-                v = grid.read(f"{S2}{p}{b}.tif", how=Resampling.average, nodata=0)
-                rgb[i][use] = np.maximum(v[use], 1)
-        print("  ", date, f"{(rgb[0] > 0).mean():.0%} clear", flush=True)
-        return rgb
+                v = grid.read(f"{S2}{p}{b}.tif", how=how, nodata=0).astype(np.float32)
+                v = np.maximum(v, 1)
+                if both.sum() > 5000:
+                    v = match(v, rgb[i], both)
+                rgb[i] = np.where(use, (rgb[i] * weight + v * w) / np.maximum(weight + w, 1e-6), rgb[i])
+            weight += w
+        print("  ", date, f"{(weight > 0).mean():.0%} clear", flush=True)
+        return np.where(weight > 0, np.clip(rgb, 1, 65000), 65535).astype(np.uint16)
     with ThreadPoolExecutor(4) as ex:
         stack = np.stack(list(ex.map(lambda s: load(*s), scenes)))
-    stack[stack == 0] = 65535
     n = (stack[:, 0] < 65535).sum(0)
-    stack.sort(axis=0)
-    pick = np.clip(((n - 1) * 0.4).round().astype(int), 0, None)
-    out = np.take_along_axis(stack, np.broadcast_to(pick, (1, 3) + n.shape), 0)[0].astype(np.float32)
-    out[:, n == 0] = np.nan
+    out = np.full((3, grid.h, grid.w), np.nan, np.float32)
+    for top in range(0, grid.h, 256):  # in strips, to save memory
+        part, m = stack[:, :, top:top + 256], n[top:top + 256]
+        order = np.argsort(part[:, 2], axis=0, kind="stable")
+        rank = np.arange(len(scenes))[:, None, None]
+        low, high = np.floor(m * 0.12), np.maximum(np.ceil(m * 0.45), 1)  # the very darkest can be a shadow that the scene class missed
+        take = (rank >= low) & (rank < np.maximum(high, low + 1)) & (rank < m)
+        for i in range(3):
+            v = np.take_along_axis(part[:, i], order, 0)
+            out[i, top:top + 256] = np.where(m > 0, (v * take).sum(0) / np.maximum(take.sum(0), 1), np.nan)
     return out, n
 
 
-def finish_picture(rgb):
+def finish_picture(rgb, sharpen=0):
     """Reflectance to a picture: take off the blue haze, fill the last cloud holes, set the brightness curve."""
     hole = ndimage.binary_dilation(np.isnan(rgb[0]), iterations=2)
     out = np.empty(rgb.shape, np.float32)
@@ -148,6 +169,9 @@ def finish_picture(rgb):
             mean = ndimage.uniform_filter(v, 2 * radius + 1) / np.maximum(total, 1e-6)
             v[need & (total > 0.05)] = mean[need & (total > 0.05)]
         out[i] = np.clip((v - haze) / (white - haze), 0, 1)
+    if sharpen:  # the lens of the satellite and the resampling make fine edges soft
+        for i in range(3):
+            out[i] = np.clip(out[i] + sharpen * (out[i] - ndimage.gaussian_filter(out[i], 1.1)), 0, 1)
     grey = out.mean(0)
     out = np.clip(grey + (out - grey) * 1.18, 0, 1) ** (1 / 1.72)
     return Image.fromarray((out * 255).round().astype(np.uint8).transpose(1, 2, 0))
@@ -203,7 +227,7 @@ if __name__ == "__main__":
             print("dates:", ", ".join(sorted(date for date, _ in scenes)))
             np.save(saved, build_picture(Grid(pic.get("area", base["area"]), pic["w"], pic["h"]), scenes)[0])
         out = io.BytesIO()
-        finish_picture(np.load(saved)).save(out, "webp", quality=pic["quality"], method=6)
+        finish_picture(np.load(saved), pic.get("sharpen", 0)).save(out, "webp", quality=pic["quality"], method=6)
         years = f"{min(todo['years'])}-{max(todo['years'])}"
         write_js(base, pic, f"Contains modified Copernicus Sentinel data {years}. Sentinel-2 L2A, several dates, clouds removed.",
                  json.dumps("data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()))
