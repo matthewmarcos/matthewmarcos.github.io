@@ -360,7 +360,7 @@ function updateLabels() {
     if (!catOn(it) || !(it.order < limit || it.i === selected || it.i === hoverId)) return null;
     _v.set(it.x, it.y + markerPx(it) * 15 * (it.shape ? 0.6 : 1.9), it.z).project(camera);
     const x = (_v.x * 0.5 + 0.5) * W, y = (-_v.y * 0.5 + 0.5) * H - 14;
-    return _v.z < 1 && K.onScreen(x, y) ? { x: x - it.lw / 2, y: y - it.lh / 2 } : null;
+    return _v.z < 1 && K.onScreen(x, y) ? { x: clamp(x - it.lw / 2, 4, Math.max(4, W - it.lw - 4)), y: y - it.lh / 2 } : null;
   }, (it) => (it.el.style.opacity = 0), (it) => (it.el.style.opacity = 1));
   for (const it of items) it.el.classList.toggle('sel', it.i === selected);
 }

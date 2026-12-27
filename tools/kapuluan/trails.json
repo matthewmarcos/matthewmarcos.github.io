@@ -46,6 +46,7 @@
       ],
       "hook": "The long one: a river valley, then a steep forest climb to one of the highest points in Rizal.",
       "about": "The trail starts in Barangay Santa Inez and goes north up a river valley. It passes the small settlements of Kinabuan and Sadlak. After Sadlak the valley ends, and the trail climbs through forest and past rock towers to the top. Most groups take two days. Fast groups do it in one long day.",
+      "reported": { "km": 31, "text": "about 31 km there and back" },
       "facts": [
         { "label": "Height", "value": "1,467 m (Pinoy Mountaineer)" },
         { "label": "Difficulty", "value": "6 of 9, major climb" },
@@ -60,9 +61,10 @@
       ],
       "know": [
         "You need a permit in writing, a guide and registration at the barangay hall. Ask about one week before.",
-        "There are about 11 river crossings. After heavy rain you cannot cross them.",
+        "Plan for about 31 km of walking, not for the shorter length of the line on this map.",
+        "There are about 11 river crossings. After heavy rain you cannot cross them. If the water rises, wait. Do not cross.",
         "Expect leeches and plants that burn the skin (lipa).",
-        "The army closed this mountain in December 2015. We found no closure for 2026, but ask.",
+        "The army closed this mountain in December 2015. We found no closure for 2026, but ask the Tanay Tourism Office.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
       "map": "The path from Santa Inez to Sadlak has good detail. The last 2 km are drawn with few points, so the real path has more turns. The line ends near the place that Pinoy Mountaineer gives as the top, at about 1,410 m in the height data. OpenStreetMap and the height data put the highest ground about 400 m farther east, at about 1,470 m, but no path is mapped to it. One hiker recorded about 31 km there and back, so expect to walk more than the length of this line. Do not use this map for navigation.",
@@ -113,6 +115,7 @@
       ],
       "hook": "A full circle around one mountain: up the ridge, over the top, and back along the creek.",
       "about": "This loop goes around the whole of Mount Mapalad. One side is a long ridge above the village of San Andres. The other side is a green valley with a creek. The top is open ground with a wide view. In the cool months people come for the clouds that fill the valleys at sunrise.",
+      "reported": { "km": 10, "text": "10 km" },
       "facts": [
         { "label": "Height", "value": "765 m (Hike to Mountains)" },
         { "label": "Difficulty", "value": "3 of 9" },
@@ -130,7 +133,7 @@
         "Ask the guide which paths are open and in which direction you will go.",
         "The rocks are loose and slippery on the steep parts, and there are stream crossings.",
         "The sun can be very strong. Bring water.",
-        "Mount Batolusong, on the west side of this valley, can be closed. A guide site said so in December 2026. Ask before you add it.",
+        "A guide site said in December 2026 that Mount Batolusong, on the west side of this valley, is closed. Ask before you add it.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
       "map": "The line joins the mapped ridge path and the mapped creek path. Guides describe the same idea, up one side and down the other, but the exact paths can be different. A guide site gives 10 km for its route and 765 m for the top. The height data gives 714 m, and OpenStreetMap gives 710 m. The satellite pictures from 2024 to 2026 show a dirt road that crosses the north side and follows a part of the upper ridge. OpenStreetMap does not have this road, and it can change the path there. Do not use this map for navigation.",
@@ -180,6 +183,7 @@
       ],
       "hook": "Over a limestone mountain, down to white rocks and clear water, and home along the river.",
       "about": "The trail climbs from Barangay Daraitan to a limestone top. Then it drops to the Tinipak River, where the water runs between very large white rocks. The way home follows the river below the cliffs. The Dumagat-Remontado people hold Tinipak sacred. Families gather there in Holy Week to pray for healing.",
+      "reported": { "km": 9, "text": "8 to 9 km" },
       "facts": [
         { "label": "Height", "value": "739 m (Pinoy Mountaineer)" },
         { "label": "Difficulty", "value": "4 of 9" },
@@ -253,6 +257,7 @@
       ],
       "hook": "Two tops on one ridge, then a valley with eight small waterfalls.",
       "about": "The trail climbs through forest to a long ridge. It follows the ridge over Mount Cayabu to Mount Maynoba, with open grass and wide views. The way down goes through a valley with eight small waterfalls. Local guides say that the name Maynoba comes from a plant, the tuba.",
+      "reported": { "km": 8, "text": "8 km" },
       "facts": [
         { "label": "Height", "value": "728 m (Pinoy Mountaineer)" },
         { "label": "Difficulty", "value": "3 of 9 to the top, 4 of 9 for the loop" },
@@ -269,7 +274,7 @@
         "You need a local guide, at most 5 hikers for each guide. Register and pay in Barangay Cayabu.",
         "Bring gloves: there are about four climbs with ropes.",
         "The clay is slippery when wet. The pools below the falls can be deeper than a person.",
-        "There is almost no shade on the ridge and almost no phone signal.",
+        "There is almost no shade on the ridge and almost no phone signal. Bring water.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
       "map": "OpenStreetMap does not have the eight waterfalls, so this map does not mark them. Sources do not agree on the names of the tops. Hikers give 728 m for Mount Maynoba and about 660 m for Mount Cayabu. In the height data, that fits the highest point of the loop (about 720 m) and the top before it (about 660 m), so this map puts the names there. OpenStreetMap puts them on the two lower tops, at about 660 m and 490 m. The ridge goes higher to the south-west, but the loop does not. A guide site gives 8 km for the loop. Do not use this map for navigation.",

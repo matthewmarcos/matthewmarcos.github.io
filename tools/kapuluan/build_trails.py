@@ -27,7 +27,7 @@ from build_ground import DEM, GDAL, KM_LAT, ROOT, dem_tiles
 
 RELEASE = "2026-12-16.0"
 STEP = 0.05      # km between two heights in the profile
-NOISE = 10       # metres: a rise or a fall that is smaller than this is noise in the heights
+NOISE = 20       # metres: a rise or a fall that is smaller than this is noise in the heights
 SNAP = 0.06      # km: a point in trails.json must be this near to a mapped path
 FOOT = ("path", "track", "footway", "steps")
 
@@ -145,12 +145,13 @@ def build(G, trail):
         print(f"    {s['km']:6.2f} km {s['m']:5d} m  {s['name']}")
     climb, total = round((up + (down if out_and_back else 0)) / 10) * 10, length * (2 if out_and_back else 1)
     measured = [
-        dict(label="Length", value=f"{total:.1f} km " + (f"there and back, {length:.1f} km one way" if out_and_back else "for the loop")),
+        dict(label="Length of this line", value=f"{total:.1f} km " + (f"there and back, {length:.1f} km one way" if out_and_back else "for the loop")),
+        dict(label="Hikers report", value=trail["reported"]["text"]),
         dict(label="Climb", value=f"about {climb:,} m"),
         dict(label="Lowest and highest point", value=f"{z.min():.0f} m and {z.max():,.0f} m"),
     ]
-    item = {k: v for k, v in trail.items() if k not in ("via", "top", "shape", "facts", "side")}
-    item.update(lon=top["lon"], lat=top["lat"], stat=f"{total:.1f} km, {climb:,} m climb", facts=measured + trail["facts"],
+    item = {k: v for k, v in trail.items() if k not in ("via", "top", "shape", "facts", "reported")}
+    item.update(lon=top["lon"], lat=top["lat"], stat=f"{total:.0f} to {trail['reported']['km']} km, {climb:,} m climb", facts=measured + trail["facts"],
                 stops=stops, profile=[int(round(float(v))) for v in z], length=round(float(length), 3), outAndBack=out_and_back,
                 shape=dict(type="line", parts=[[[round(c, 6) for c in p] for p in line]]))
     return item

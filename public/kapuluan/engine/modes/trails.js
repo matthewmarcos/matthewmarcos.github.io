@@ -29,11 +29,12 @@ function pageHTML(it) {
     <input type="range" min="0" max="${STEPS}" value="0" aria-label="Position on the trail">
     <div class="t-read"><b></b><span></span></div></div>`;
 }
-const stopsHTML = (it) => `<div class="block"><h3>Stops</h3><ol class="t-stops">${it.stops.map((s) => `<li><button type="button" data-km="${s.km}"><b>${esc(s.name)}</b><span>${kmText(s.km)}</span><span>${mText(s.m)}</span></button></li>`).join('')}</ol></div>`;
+const stopsHTML = (it) => `<div class="block"><h3>Stops</h3><ol class="t-stops">${it.stops.map((s) => `<li><button type="button" data-km="${s.km}"><b>${esc(s.name)}</b><span>${kmText(s.km)}</span><span>${s.kind === 'river' ? '' : mText(s.m)}</span></button></li>`).join('')}</ol></div>`;
 const ui = { ...K.ui,
   cardsHTML: (items, chip) => `<div class="grid">${items.map((d) => `<button class="card" data-id="${esc(d.id)}">
       <svg class="t-card" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${area(profilePath(d, highest * 1.04).line)}</svg>
       <div class="ct"><div class="nm">${esc(d.name)}</div><div class="hk">${esc(d.stat)}</div>${chip(d)}</div></button>`).join('')}</div>`,
+  show(...page) { openTrail(null); K.ui.show(...page); },   // the list
   showItem(it, page) {
     K.ui.showItem(it, page);
     openTrail(it);
@@ -94,6 +95,14 @@ function moveTo(km) {
   head.querySelector('input').setAttribute('aria-valuetext', `${kmText(km)}, ${mText(m)} high${near ? ', ' + near.name : ''}`);
 }
 
+/* the name of a stop is on the right of its pin, below it at the edge of the screen, or on the left when a more important name is on the right */
+function nameAt(s) {
+  const { x, y } = s.at, mid = y - s.lh / 2;
+  if (!K.onScreen(x + 13 + s.lw, y)) return { x: x + 10 - s.lw, y: y + 10 };
+  const taken = !s.first && open.stops.some((o) => o.first && o.at && Math.abs(o.at.y - y) < 16 && o.at.x > x - 20 && o.at.x < x + 9 + s.lw);
+  return { x: taken ? x - 9 - s.lw : x + 9, y: mid };
+}
+
 const mode = Kapuluan.modes.points({ ...K, ui,
   get time() { return K.time; },
   selected(item) { if (!item) openTrail(null); K.selected(item); },
@@ -101,13 +110,12 @@ const mode = Kapuluan.modes.points({ ...K, ui,
 K.labelsEl.append(layer); layer.append(dot);
 
 return { ...mode,
-  back() { openTrail(null); mode.back(); },
   updateLabels() {
     mode.updateLabels();
     place(dot, open && at && toScreen(...at));
     if (!open) return;
     for (const s of open.stops) { s.at = toScreen(s.x, s.z); place(s.pin, s.at); }
-    layoutLabels(open.stops.slice().sort((a, b) => b.first - a.first), (s) => s.at && { x: s.at.x + 9, y: s.at.y - s.lh / 2 }, (s) => (s.el.style.opacity = 0), (s) => (s.el.style.opacity = 1));
+    layoutLabels(open.stops.slice().sort((a, b) => b.first - a.first), (s) => s.at && nameAt(s), (s) => (s.el.style.opacity = 0), (s) => (s.el.style.opacity = 1));
   },
 };
 };
