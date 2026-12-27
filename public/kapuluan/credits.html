@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The browser loads only what this list names: files of this site and Wikimedia photos. src/kapuluan/security.test.ts checks it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapuluan: credits</title>
+<link rel="stylesheet" href="credits.css">
+</head>
+<body>
+<main>
+  <a href="index.html">&larr; Back to the map</a>
+  <h1>Credits</h1>
+  <p>Kapuluan is a map for learning. It stands on open data, open software and photos that people share. This page names all of them, with their licences.</p>
+  <p>Places and outlines are approximate. Do not use this map for navigation or for legal boundaries.</p>
+  <nav id="jump" aria-label="Sections"></nav>
+  <div id="groups"></div>
+  <h2 id="g-photos">Photos</h2>
+  <p>The photos are from Wikimedia Commons and Wikipedia. The map crops them to fit. Each photo keeps its own licence.</p>
+  <label>Find a photo or a person<br><input id="find" type="search" autocomplete="off"></label>
+  <p class="count" id="count" role="status"></p>
+  <ul id="photos"></ul>
+</main>
+<script src="engine/kit.js"></script>
+<script src="engine/data/credits.js"></script>
+<script src="engine/data/photos.js"></script>
+<script src="credits.js"></script>
+</body>
+</html>

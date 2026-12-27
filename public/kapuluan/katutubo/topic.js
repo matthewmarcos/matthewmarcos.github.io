@@ -1,6 +1,7 @@
 /* Katutubo: indigenous peoples. One pin per people at its heartland (data/katutubo.js). */
-Kapuluan.topic({
-  slug: 'katutubo',
+Kapuluan.overlay({
+  slug: 'katutubo', bases: ['philippines'], group: 'people', icon: 'people',
+  data: 'katutubo/data/katutubo.js',
   title: 'Katutubo', tab: 'Peoples', subtitle: 'indigenous peoples of the Philippines',
   searchHint: 'Search peoples (try: Ifugao, Manobo)',
   mode: 'pins',

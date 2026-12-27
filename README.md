@@ -19,11 +19,30 @@ Small browser games and puzzle solvers, deployed to GitHub Pages at
 - `/poop-patrol/index.html` — splat-em-up, inspired by Damn Birds
 - `/bro-squad/index.html` — twin-stick roguelite, inspired by Gun Bros
 - `/kapuluan/index.html` — 3D map for learning about the Philippines: food, mountains, peoples,
-  engineering. Three.js comes from jsDelivr and photos from Wikimedia, so it needs a connection.
+  engineering. Three.js is in `engine/vendor/` (made by
+  `tools/kapuluan/build_three.mjs`). Only the photos come from another site, Wikimedia.
   `engine/data/photos.js` holds the credit for each photo; a photo without an entry does not show.
+  A quiz on the same data is at `/kapuluan/quiz/index.html`; after editing its questions or a topic's
+  data, run `node public/kapuluan/quiz/check.cjs`.
+
+Kapuluan has two parts. `engine/` draws the map. `ui/` is everything around it: the picker, the search,
+the panel, the timeline and the controls. The design and the reasons for it are in
+[docs/kapuluan/DESIGN.md](docs/kapuluan/DESIGN.md). To see it with no install:
+
+```sh
+node dev/kapuluan/serve.mjs            # http://127.0.0.1:37630/kapuluan/index.html
+node dev/kapuluan/serve.mjs --samples  # with invented overlays: a timeline and a long picker
+```
 
 Game logic lives in [src/games/](src/games/) as plain TypeScript modules with no React
 imports, so it's unit-testable on its own — that's where the tests are.
+
+### Kapuluan maps
+
+A map is a **base map** ([bases/](public/kapuluan/bases/): the Philippines, Metro Manila) with an
+**overlay** on it (a folder with a `topic.js`, such as `likha/`). `#metro-manila/likha` opens both.
+To add a place, see [tools/kapuluan](tools/kapuluan/README.md). `credits.html` lists every source and
+tool.
 
 ## Development
 

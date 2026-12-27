@@ -1,0 +1,72 @@
+/* Kapuluan interface tokens: the one place for colours, sizes and motion. See docs/kapuluan/DESIGN.md.
+   Two surfaces: "paper" is for reading (panel, picker, dialogs), "wood" is for controls that float on the map.
+   src/games/kapuluan/tokens.test.ts checks the contrast of each pair. */
+:root {
+  /* paper */
+  --color-bg: #fbf4e6;
+  --color-surface: #fffaf0;
+  --color-surface-raised: #f6ebd5;
+  --color-ink: #3a2615;
+  --color-ink-muted: #765a3d;
+  --color-line: #e6d6b6;
+  --color-line-strong: #9a7f58;
+  --color-accent: #e0a030;
+  --color-on-accent: #3a2200;
+  --color-accent-soft: #f3e2bd;
+  --color-accent-ink: #7a4d12;
+  --color-bad: #a3341c;
+  /* wood */
+  --color-wood: #38230f;
+  --color-wood-raised: #4d331a;
+  --color-on-wood: #fff4dc;
+  --color-on-wood-muted: #dcc69a;
+  --color-wood-line: #6b4d2c;
+  --color-wood-line-strong: #b0905c;
+  --color-focus: #7a4d12;
+  --color-focus-wood: #ffd37a;
+  --color-veil: rgb(20 12 5 / 0.55);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --shadow-sm: 0 2px 10px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 4px 18px rgb(0 0 0 / 0.28);
+  --shadow-lg: 0 8px 40px rgb(0 0 0 / 0.4);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --type-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --type-font-serif: Georgia, 'Times New Roman', serif;
+  --type-size-xs: 0.75rem;
+  --type-size-sm: 0.8125rem;
+  --type-size-base: 0.9375rem;
+  --type-size-input: 1rem;
+  --type-size-md: 1.0625rem;
+  --type-size-lg: 1.25rem;
+  --type-size-xl: 1.75rem;
+  --type-weight-medium: 500;
+  --type-weight-semibold: 600;
+  --type-weight-bold: 700;
+
+  --motion-press: 100ms;
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 360ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --size-target: 2.75rem;
+  --size-target-lg: 3rem;
+
+  /* engine.css uses these two names. The old values are too light for text (4.1:1 and 3.1:1). */
+  --muted: var(--color-ink-muted);
+  --gold-d: var(--color-accent-ink);
+}

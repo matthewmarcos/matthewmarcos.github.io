@@ -1,0 +1,69 @@
+/* Kapuluan interface components. Values come from tokens.css. New classes start with "k-", so they do not
+   touch the classes in engine/engine.css, which the quiz also uses. */
+.k-icon { flex: none; display: block; width: 1.5rem; height: 1.5rem; }
+.k-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a square icon button on wood */
+.k-btn { flex: none; display: flex; align-items: center; justify-content: center; width: var(--size-target); height: var(--size-target); padding: 0;
+  border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-on-wood); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform var(--motion-press), background-color var(--motion-press); }
+.k-btn[hidden] { display: none; }
+.k-btn:active { transform: scale(0.94); background: var(--color-wood-raised); }
+@media (hover: hover) { .k-btn:hover { background: var(--color-wood-raised); } }
+
+/* ---------------- timeline ---------------- */
+.k-timeline { --thumb: 1.375rem; --at: 0; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg); border: var(--border-width) solid var(--color-wood-line); background: var(--color-wood); color: var(--color-on-wood);
+  box-shadow: var(--shadow-md); font: var(--type-size-base) / 1.35 var(--type-font-sans); }
+.k-timeline button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.k-timeline :focus-visible { outline: var(--border-width-strong) solid var(--color-focus-wood); outline-offset: 2px; }
+
+.k-tl-head { display: flex; align-items: center; gap: var(--space-2); min-height: var(--size-target); }
+/* date above the name, so a phone gives the name the full width. One line each: nothing moves while the clock plays. */
+.k-tl-event { flex: 1; min-width: 0; min-height: var(--size-target); padding: 2px var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; text-align: start; }
+.k-tl-date { display: block; font: var(--type-weight-bold) var(--type-size-md) / 1.25 var(--type-font-serif); font-variant-numeric: tabular-nums lining-nums; }
+.k-tl-name { display: flex; align-items: center; gap: var(--space-1); min-height: 1.35em; font-size: var(--type-size-base); }
+.k-tl-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-tl-name small { flex: none; font-size: var(--type-size-xs); color: var(--color-on-wood-muted); }
+.k-tl-name .k-icon { width: 1rem; height: 1rem; color: var(--color-accent); }
+.k-timeline .k-tl-event:disabled { color: inherit; cursor: default; }
+.k-tl-event:disabled .k-tl-name { color: var(--color-on-wood-muted); }
+.k-tl-speed { flex: none; min-width: var(--size-target); height: var(--size-target); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-md);
+  background: none; font-weight: var(--type-weight-semibold); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .k-tl-event:enabled:hover, .k-tl-speed:hover { background: var(--color-wood-raised); } }
+
+.k-tl-row { display: flex; align-items: center; gap: var(--space-1); }
+.k-timeline .k-tl-play { width: var(--size-target-lg); height: var(--size-target-lg); border-radius: var(--radius-full); background: var(--color-accent); color: var(--color-on-accent); }
+@media (hover: hover) { .k-timeline .k-tl-play:hover { background: var(--color-focus-wood); } }
+
+/* The native slider gives the keyboard and the screen reader. The fill, the marks and the handle are drawn below it.
+   All of them use the same line: from half a handle to the width less half a handle. */
+.k-tl-track { position: relative; flex: 1; min-width: 0; height: var(--size-target); margin-inline-start: var(--space-2); }
+.k-tl-track::before, .k-tl-track::after { content: ''; position: absolute; top: calc(50% - 3px); left: calc(var(--thumb) / 2); height: 6px; border-radius: var(--radius-full); pointer-events: none; }
+.k-tl-track::before { right: calc(var(--thumb) / 2); background: var(--color-wood-line-strong); }
+.k-tl-track::after { width: calc((100% - var(--thumb)) * var(--at)); background: var(--color-accent); }
+.k-tl-marks { position: absolute; z-index: 1; inset: 0 calc(var(--thumb) / 2); pointer-events: none; }
+.k-tl-marks i { position: absolute; top: calc(50% - 8px); left: calc(100% * var(--at)); width: 3px; height: 16px; margin-left: -1.5px; border-radius: var(--radius-full); background: var(--color-on-wood); }
+.k-tl-track input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: pan-y; }
+.k-tl-track input::-webkit-slider-runnable-track { height: var(--size-target); background: none; }
+.k-tl-track input::-moz-range-track { height: var(--size-target); background: none; }
+.k-tl-track input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((var(--size-target) - var(--thumb)) / 2);
+  border: 3px solid var(--color-wood); border-radius: 50%; background: var(--color-accent); transition: transform var(--motion-press); }
+.k-tl-track input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 3px solid var(--color-wood); border-radius: 50%; background: var(--color-accent); transition: transform var(--motion-press); }
+.k-tl-track input:active::-webkit-slider-thumb { transform: scale(1.15); }
+.k-tl-track input:active::-moz-range-thumb { transform: scale(1.15); }
+.k-timeline .k-tl-track input:focus-visible { outline: none; }
+.k-tl-track input:focus-visible::-webkit-slider-thumb { outline: var(--border-width-strong) solid var(--color-focus-wood); outline-offset: 1px; }
+.k-tl-track input:focus-visible::-moz-range-thumb { outline: var(--border-width-strong) solid var(--color-focus-wood); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-btn, .k-tl-track input::-webkit-slider-thumb { transition: none; }
+  .k-tl-track input::-moz-range-thumb { transition: none; }
+  .k-btn:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .k-btn, .k-timeline .k-tl-play { border: 1px solid ButtonText; }
+  .k-tl-track::before { background: GrayText; }
+  .k-tl-track::after { background: Highlight; }
+  .k-tl-marks i { background: CanvasText; }
+}
