@@ -98,7 +98,7 @@ function moveTo(km) {
 /* the name of a stop is on the right of its pin, below it at the edge of the screen, or on the left when a more important name is on the right */
 function nameAt(s) {
   const { x, y } = s.at, mid = y - s.lh / 2;
-  if (!K.onScreen(x + 13 + s.lw, y)) return { x: x + 10 - s.lw, y: y + 10 };
+  if (!K.onScreen(x + 13 + s.lw, y)) { let left = x; while (left > 4 && !K.onScreen(left + s.lw + 4, y)) left -= 6; return { x: left, y: y + 10 }; }
   const taken = !s.first && open.stops.some((o) => o.first && o.at && Math.abs(o.at.y - y) < 16 && o.at.x > x - 20 && o.at.x < x + 9 + s.lw);
   return { x: taken ? x - 9 - s.lw : x + 9, y: mid };
 }
