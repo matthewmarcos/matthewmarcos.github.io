@@ -96,9 +96,11 @@ function layoutLabels(order, place, onHide, onShow) {
   }
 }
 
-/* Search in items that carry a lower-case `hay` string: names that start with the query come first. */
-function searchItems(items, q, nameOf, tie) {
-  const late = (it) => (nameOf(it).toLowerCase().startsWith(q) ? 0 : 1);
+/* lower case and no accents, so that "dasmarinas" finds "Dasmari\u00f1as" */
+const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/* Search in items that carry a `hay` string made with plain(): names that start with the query come first. */
+function searchItems(items, query, nameOf, tie) {
+  const q = plain(query), late = (it) => (plain(nameOf(it)).startsWith(q) ? 0 : 1);
   return items.filter((it) => it.hay.includes(q)).sort((a, b) => late(a) - late(b) || (tie ? tie(a, b) : 0)).slice(0, 8);
 }
 
@@ -123,6 +125,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, edgeKey, decodeTerrain, heightReader, reliefPixels, layoutLabels, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, edgeKey, decodeTerrain, heightReader, reliefPixels, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();

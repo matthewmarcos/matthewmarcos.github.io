@@ -9,10 +9,10 @@ window.TOPIC = {
   mode: "points", itemNoun: "feature", itemNounPlural: "features",
   tags: [],
   categories: [
-    { id: "active",   label: "Active volcano",       color: "#e8452c" },
-    { id: "dormant",  label: "Dormant or inactive volcano", short: "Dormant volcano", color: "#f2a33a" },
-    { id: "mountain", label: "Mountain",             color: "#f7efd8" },
-    { id: "landform", label: "Other landform",       color: "#4fb3a6" }
+    { id: "active",   label: "Active volcano", plural: "Active volcanoes",       color: "#e8452c" },
+    { id: "dormant",  label: "Dormant or inactive volcano", plural: "Dormant or inactive volcanoes", short: "Dormant volcano", color: "#f2a33a" },
+    { id: "mountain", label: "Mountain", plural: "Mountains",             color: "#f7efd8" },
+    { id: "landform", label: "Other landform", plural: "Other landforms",       color: "#4fb3a6" }
   ],
   sections: [
     { key: "about",   title: "About",                   type: "text" },

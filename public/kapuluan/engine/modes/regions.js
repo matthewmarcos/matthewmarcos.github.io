@@ -3,7 +3,7 @@
    { provinces, intro, dishes: [...], sources }. Wording and fields come from cfg.regions. */
 (function () {
 'use strict';
-const { esc, clamp, layoutLabels, searchItems } = Kapuluan.kit;
+const { esc, clamp, layoutLabels, plain, searchItems } = Kapuluan.kit;
 Kapuluan.modes.regions = function (K, cfg) {
 const { THREE, regions, byId, meshes, proxies, camera, damp, MAX_D, cur, frame, distToFit, ui } = K;
 const RC = cfg.regions;
@@ -52,24 +52,24 @@ function selectRegion(id, opts = {}) {
   ui.open();
   if (opts.item) showItem(r, opts.item); else if (!again) showRegion(r);
 }
-function deselect() { selected = -1; page = null; ui.close(); K.selected(null); }
+function deselect() { selected = -1; page = null; fromList = false; ui.close(); K.selected(null); }
 function hover(h) {
   if (h == null) h = -1;   // the engine passes null for "nothing"
   if (h === hoverId) return;
   hoverId = h;
   K.showTip(h >= 0 ? esc(regions[h].name) : '');
 }
-function click(x, y) { const hit = pick(x, y); if (hit >= 0) selectRegion(regions[hit].id); else deselect(); }
+function click(x, y) { const hit = pick(x, y); fromList = false; if (hit >= 0) selectRegion(regions[hit].id); else deselect(); }
 
 /* ---- pages: all regions, one region, one item ---- */
-let page = null;
+let page = null, fromList = false;   // fromList: Back on a region page returns to the list
 function showList() {
   selected = -1; page = 'list';
   ui.open();
   ui.show(`
     <div class="eyebrow">${esc(cfg.title)}</div>
     <h1 class="rname">All regions</h1>
-    ${ui.cardsHTML(regions.map((r) => ({ id: r.id, name: r.name, hook: `${itemsOf(r).length} ${RC.listTitle.toLowerCase()}`, wiki: (itemsOf(r)[0] || {}).wiki })), () => '')}`, { onCard: (id) => selectRegion(id) });
+    ${ui.cardsHTML(regions.map((r) => ({ id: r.id, name: r.name, hook: `${itemsOf(r).length} ${RC.listTitle.toLowerCase()}`, wiki: (itemsOf(r)[0] || {}).wiki })), () => '')}`, { onCard: (id) => { fromList = true; selectRegion(id); } });
 }
 function showRegion(r) {
   page = 'region';
@@ -81,7 +81,7 @@ function showRegion(r) {
     <p class="intro">${esc(f.intro)}</p>
     <h2 class="sec">${esc(RC.listTitle)}</h2>
     ${ui.cardsHTML(itemsOf(r), (d) => tagHTML(d.tag))}
-    ${ui.sourcesHTML(f.sources, RC.noSources)}`, { onCard: (id) => showItem(r, id) });
+    ${ui.sourcesHTML(f.sources, RC.noSources)}`, { canGoBack: fromList, onCard: (id) => showItem(r, id) });
   K.selected(r);
 }
 function showItem(r, id) {
@@ -94,9 +94,9 @@ function showItem(r, id) {
 
 /* ---- search ---- */
 const index = [];
-regions.forEach((r) => itemsOf(r).forEach((d) => index.push({ r, d, hay: [d.name, d.local, d.origin, d.hook, (d.ingredients || []).join(' ')].join(' ').toLowerCase() })));
+regions.forEach((r) => itemsOf(r).forEach((d) => index.push({ r, d, hay: plain([d.name, d.local, d.origin, d.hook, (d.ingredients || []).join(' ')].join(' ')) })));
 const search = (q) => searchItems(index, q, (e) => e.d.name)
-  .map((e) => ({ name: e.d.name, sub: `${esc(e.r.name)}${e.d.origin ? ' &middot; ' + esc(e.d.origin) : ''}`, choose: () => selectRegion(e.r.id, { item: e.d.id }) }));
+  .map((e) => ({ name: e.d.name, sub: `${esc(e.r.name)}${e.d.origin ? ' &middot; ' + esc(e.d.origin) : ''}`, choose: () => { fromList = false; selectRegion(e.r.id, { item: e.d.id }); } }));
 
 /* ---- per frame ---- */
 const hotE = new THREE.Color(), _v = new THREE.Vector3();
@@ -126,8 +126,8 @@ function updateLabels() {
 }
 
 return {
-  pick, hover, click, deselect, showList, setFilter() {}, setTime() {}, legend: () => null,
-  back: () => { if (selected >= 0) showRegion(regions[selected]); },
+  pick, hover, click, deselect, showList, select: selectRegion, setFilter() {}, setTime() {}, legend: () => null,
+  back() { if (page === 'region') showList(); else if (selected >= 0) showRegion(regions[selected]); },
   search, searchNone: RC.searchNone, update, updateLabels, measureLabels,
   api: { selectRegion, deselect, showList, showDish: showItem, get selected() { return selected; }, get hover() { return hoverId; } },
 };
