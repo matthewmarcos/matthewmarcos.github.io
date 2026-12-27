@@ -22,6 +22,15 @@ Small browser games and puzzle solvers, deployed to GitHub Pages at
   engineering. Three.js comes from jsDelivr and photos from Wikimedia, so it needs a connection.
   `engine/data/photos.js` holds the credit for each photo; a photo without an entry does not show.
 
+Kapuluan has two parts. `engine/` draws the map. `ui/` is everything around it: the picker, the search,
+the panel, the timeline and the controls. The design and the reasons for it are in
+[docs/kapuluan/DESIGN.md](docs/kapuluan/DESIGN.md). To see it with no install:
+
+```sh
+node dev/kapuluan/serve.mjs            # http://127.0.0.1:37630/kapuluan/index.html
+node dev/kapuluan/serve.mjs --samples  # with invented overlays: a timeline and a long picker
+```
+
 Game logic lives in [src/games/](src/games/) as plain TypeScript modules with no React
 imports, so it's unit-testable on its own — that's where the tests are.
 

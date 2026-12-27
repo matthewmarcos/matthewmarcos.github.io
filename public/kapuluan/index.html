@@ -2,34 +2,60 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kapuluan: 3D exploration maps of the Philippines</title>
 <link rel="stylesheet" href="engine/engine.css">
+<link rel="stylesheet" href="ui/tokens.css">
+<link rel="stylesheet" href="ui/ui.css">
+<link rel="stylesheet" href="ui/shell.css">
 </head>
 <body>
-<canvas id="view" tabindex="0"></canvas>
-<div id="labels"></div>
-<div id="tip"></div>
-<div id="boot">Loading the map...</div>
+<canvas id="view" tabindex="0" role="application" aria-label="Map" aria-describedby="k-map-help"></canvas>
+<p id="k-map-help" class="k-sr">Arrow keys move the map. R and F zoom. The List button shows all places as a list. Press the question mark key for all controls.</p>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"></div>
+<div id="boot" role="status"><div><p id="boot-text">Loading the map</p><button type="button" id="boot-again" class="k-action" hidden>Try again</button></div></div>
 
-<div id="top">
-  <nav id="topics" aria-label="Map topic"></nav>
-  <div id="brand"><b>Kapuluan</b><span></span></div>
-  <input id="search" type="search" aria-label="Search this map" autocomplete="off" spellcheck="false">
-  <div id="results"></div>
-  <div id="tools"></div>
-</div>
-
-<div id="hint">
-  <div class="mouse">
-  <b>W A S D</b> or arrows: pan &nbsp; <b>Q E</b>: rotate<br>
-  <b>R F</b> or wheel: zoom &nbsp; <b>Z X</b>: tilt<br>
-  <b>Drag</b>: pan &nbsp; <b>Right-drag</b>: rotate and tilt<br>
-  <b>Click</b> the map &nbsp; <b>Space</b>: reset &nbsp; <b>Esc</b>: close
+<header id="k-top">
+  <div id="k-bar">
+    <button type="button" id="k-switch" aria-haspopup="dialog" aria-expanded="false" title="Change the base map or the overlay">
+      <span id="k-switch-icon" class="k-tile"></span>
+      <span class="k-switch-text"><b>Kapuluan</b><small>&nbsp;</small></span>
+      <span class="k-chevron" data-icon="chevron-down"></span>
+    </button>
+    <button type="button" id="k-search-open" class="k-btn" aria-label="Search" data-icon="search"></button>
+    <div id="k-search" role="search">
+      <button type="button" id="k-search-cancel" class="k-btn" aria-label="Close search" data-icon="back"></button>
+      <span class="k-search-icon" data-icon="search"></span>
+      <input id="search" type="search" role="combobox" aria-label="Search this map" aria-autocomplete="list" aria-expanded="false" aria-controls="k-results"
+        autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+      <button type="button" id="k-search-clear" aria-label="Clear the search text" data-icon="close"></button>
+      <ul id="k-results" role="listbox" aria-label="Results" hidden></ul>
+    </div>
   </div>
-  <div class="touch"><b>Drag</b>: pan<br><b>Two fingers</b>: zoom and rotate<br><b>Tap</b> the map to open a place</div>
-  <button id="hint-x" aria-label="Dismiss controls hint">&times;</button>
+  <div id="k-legend"></div>
+  <div id="k-hint" hidden>
+    <span class="touch">Drag to move. Use two fingers to zoom and turn. Tap a place to open it.</span>
+    <span class="mouse">Drag to move. Scroll to zoom. Click a place to open it.</span>
+    <button type="button" id="k-hint-x" class="k-btn" aria-label="Close this hint" data-icon="close"></button>
+  </div>
+  <div id="k-note" role="status"><span id="k-note-text"></span><button type="button" id="k-note-again" hidden>Try again</button></div>
+</header>
+<div id="k-found" class="k-sr" role="status"></div>
+<div id="tools" hidden></div>
+
+<div id="k-controls" role="group" aria-label="Map controls">
+  <button type="button" id="k-north" class="k-btn" aria-label="Turn north up" title="Turn north up" data-icon="compass"></button>
+  <div class="k-stack">
+    <button type="button" id="k-in" class="k-btn" aria-label="Zoom in" title="Zoom in (R)" data-icon="plus"></button>
+    <button type="button" id="k-out" class="k-btn" aria-label="Zoom out" title="Zoom out (F)" data-icon="minus"></button>
+  </div>
+  <div class="k-stack">
+    <button type="button" id="k-whole" class="k-btn" aria-label="Show the whole map" title="Show the whole map (Space)" data-icon="whole"></button>
+    <button type="button" id="k-help-open" class="k-btn" aria-label="Help" title="Help (?)" data-icon="help"></button>
+  </div>
 </div>
+
 <div id="credit">Map: NAMRIA / PSA, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, NOAA, USGS. <button id="credit-open">All credits</button></div>
 
 <dialog id="credits" aria-labelledby="credits-title">
@@ -48,13 +74,32 @@
   <ul id="photo-credits"></ul>
 </dialog>
 
-<aside id="sidebar" aria-live="polite">
+<aside id="sidebar" role="region" aria-labelledby="k-panel-title">
   <div id="sb-bar">
-    <button id="sb-back" hidden>&larr; Back</button>
-    <button id="sb-close" aria-label="Close panel">&times;</button>
+    <button type="button" id="k-grip" aria-label="Panel height"></button>
+    <button type="button" id="sb-back" hidden data-icon="back">Back</button>
+    <span id="k-panel-title">List</span>
+    <span class="k-up" data-icon="chevron-up"></span>
+    <button type="button" id="sb-close" aria-label="Close the panel" data-icon="close"></button>
   </div>
   <div id="sb-body"></div>
 </aside>
+
+<div id="k-dock"></div>
+
+<dialog id="k-picker" class="k-dialog" aria-labelledby="k-picker-title" aria-describedby="k-base-title"></dialog>
+
+<dialog id="k-help" class="k-dialog" aria-labelledby="k-help-title">
+  <div class="k-dialog-head"><h2 id="k-help-title">Map controls</h2><button type="button" class="k-close" aria-label="Close" data-icon="close"></button></div>
+  <div class="k-dialog-body">
+    <h3>Touch</h3>
+    <dl class="k-keys"><dt>Drag</dt><dd>Move the map</dd><dt>Two fingers</dt><dd>Zoom and turn</dd><dt>Tap</dt><dd>Open a place</dd></dl>
+    <h3>Mouse</h3>
+    <dl class="k-keys"><dt>Drag</dt><dd>Move the map</dd><dt>Right-drag</dt><dd>Turn and tilt</dd><dt>Wheel</dt><dd>Zoom</dd><dt>Click</dt><dd>Open a place</dd></dl>
+    <h3>Keyboard</h3>
+    <dl class="k-keys"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dt><dd>Move the map</dd><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Turn</dd><dt><kbd>R</kbd><kbd>F</kbd></dt><dd>Zoom</dd><dt><kbd>Z</kbd><kbd>X</kbd></dt><dd>Tilt</dd><dt><kbd>Space</kbd></dt><dd>Show the whole map</dd><dt><kbd>Esc</kbd></dt><dd>Close the panel</dd></dl>
+  </div>
+</dialog>
 
 <!-- Plain classic scripts, no bundler: this page works when double-clicked (file://) and over http.
      Data files are not listed here: the engine loads the ones that the open map needs. -->
@@ -72,7 +117,12 @@
 <script src="bundok/topic.js"></script>
 <script src="katutubo/topic.js"></script>
 <script src="likha/topic.js"></script>
+<script src="ui/icons.js"></script>
+<script src="ui/timeline-clock.js"></script>
+<script src="ui/timeline.js"></script>
+<script src="ui/sheet.js"></script>
+<script src="ui/picker.js"></script>
 <script src="ui/shell.js"></script>
-<script>Kapuluan.start();</script>
+<script>Kapuluan.start().catch(() => {}); // the shell shows the message</script>
 </body>
 </html>
