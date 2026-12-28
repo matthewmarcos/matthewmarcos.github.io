@@ -1,7 +1,8 @@
 /* Measures how fast Kapuluan opens, in Chrome with a simulated slow connection. It needs Node, Chrome and openssl, and no packages.
      node dev/kapuluan/speed.mjs --out /tmp/speed before=/path/to/main/dist after=/path/to/branch/dist
      node dev/kapuluan/speed.mjs --stills dist        makes the still pictures of the first view, in public/kapuluan/bases
-   Options: --runs 5, --chrome /path/to/chrome, --only slow4g
+   Options: --runs 5, --chrome /path/to/chrome, --only slow4g, --flags "--no-sandbox --use-angle=gl-egl"
+   (--flags goes to Chrome: Ubuntu blocks the sandbox of a Chrome that is not installed as a package.)
    It serves each folder as GitHub Pages does: HTTP/2 and gzip. The connection settings are those of the Chrome developer tools. */
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -19,6 +20,7 @@ const stills = option('stills');
 const out = resolve(option('out', join(tmpdir(), 'kapuluan-speed')));
 const runs = Number(option('runs', 5));
 const only = option('only');
+const flags = option('flags', '').split(' ').filter(Boolean);
 const chrome = option(
   'chrome',
   [
@@ -130,6 +132,7 @@ function launch(view) {
       '--enable-gpu',
       '--ignore-gpu-blocklist',
       `--window-size=${view.width},${view.height}`,
+      ...flags,
       'about:blank',
     ],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },
@@ -177,12 +180,15 @@ async function open(site, speed, address) {
   const net = [];
   const console_ = [];
   const names = new Map();
+  const loading = new Set();
   let zero = 0;
   b.listeners.add((m) => {
     if (m.method === 'Network.requestWillBeSent') {
       names.set(m.params.requestId, m.params.request.url);
+      loading.add(m.params.requestId);
       if (!zero) zero = m.params.timestamp;
     }
+    if (/^Network.loading(Finished|Failed)$/.test(m.method)) loading.delete(m.params.requestId);
     if (m.method === 'Network.loadingFinished')
       net.push({
         url: names.get(m.params.requestId),
@@ -190,7 +196,7 @@ async function open(site, speed, address) {
         size: m.params.encodedDataLength,
       });
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error')
-      console_.push(m.params.entry.text);
+      console_.push(`${m.params.entry.text} ${m.params.entry.url || ''}`.trim());
     if (m.method === 'Runtime.consoleAPICalled' && /error|warn/.test(m.params.type))
       console_.push(
         m.params.args
@@ -237,7 +243,7 @@ async function open(site, speed, address) {
     await b.send('Browser.close').catch(() => {});
     b.child.kill();
   };
-  return { cdp, run, until, net, picture, close, console: console_ };
+  return { cdp, run, until, net, loading, picture, close, console: console_ };
 }
 const middle = (list) => {
   const s = list.filter((v) => v != null).sort((a, b) => a - b);
@@ -252,8 +258,14 @@ async function openings(site, key, address, times, shot) {
   const speed = SPEEDS[key];
   const all = [];
   for (let i = 0; i < times; i++) {
-    const p = await open(site, speed, address);
-    const ok = await p.until('__t.ready');
+    let p = await open(site, speed, address);
+    let ok = await p.until('__t.ready', 60000);
+    if (p.console.some((t) => /ERR_CERT_VERIFIER_CHANGED/.test(t))) {
+      console.error('Chrome dropped requests while it started: opened again');
+      await p.close();
+      p = await open(site, speed, address);
+      ok = await p.until('__t.ready');
+    }
     const early = await p.run(TIMES);
     if (shot && !i) await p.picture(join(out, `${shot}-${site.name}-first.webp`));
     const before = p.net.filter((r) => r.at <= early.ready);
@@ -327,7 +339,9 @@ async function changes(site, key) {
   for (let quiet = 0, n = from; quiet < 15 && Date.now() - t0 < 90000; await sleep(200)) {
     quiet = p.net.length === n && p.net.length > from ? quiet + 1 : 0;
     n = p.net.length;
-    if (Date.now() - t0 > 12000 && p.net.length === from) break;
+    if (p.loading.size)
+      quiet = 0; // a large file can take longer than the 12 s below
+    else if (Date.now() - t0 > 12000 && p.net.length === from) break;
   }
   result['zoom to the city'] = { ms: Date.now() - t0 - 3000, kb: kb(p.net.slice(from)) };
   await sleep(2000);
