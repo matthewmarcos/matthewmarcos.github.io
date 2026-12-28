@@ -23,6 +23,7 @@ Platform: web, phone first. One look, one mode.
 - 2026-12-28: A mountain hides the trail behind it, and the hidden part stays as a faint line. So you see how the trail goes around the mountain.
 - 2026-12-28: Each trail says what is not certain about its line, and that the map is not for navigation.
 - 2026-12-29: The hikes are a ranked list first, and markers second. On a wide screen the list opens with the overlay. On a phone it stays in the drawer.
+- 2026-12-29: The list is short (25 hikes), so it has search and three filters: difficulty, days and status. The search finds provinces and regions, so there is no filter for a place. The number of hikes comes from the data.
 - 2026-12-29: The hikes list has its own search box, so the search button on the map opens that box. There is one search, not two.
 - 2026-12-29: The colour of a hike marker is its difficulty: light, orange, dark red, and blue-grey for no rating. The colour key on the map is the same filter as the one in the list.
 - 2026-12-29: A closed hike has a grey marker, the word "closed" in its label, and a red box at the top of its page. A colour alone never says it.

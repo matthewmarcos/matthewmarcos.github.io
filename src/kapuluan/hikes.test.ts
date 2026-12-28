@@ -84,7 +84,12 @@ const HIKES = [
     region: 'Bicol Region',
     regionAlso: 'Region 5',
   }),
-  hike(4, 'Dalisay Peak', { aka: ['Mount Karikit'], rating: null, category: 'none', days: null }),
+  hike(4, 'Dalisay Peak', {
+    aka: ['Mount Karikit', 'Pride of Benguet'],
+    rating: null,
+    category: 'none',
+    days: null,
+  }),
 ];
 const finder = F(HIKES);
 const ranks = (part: Partial<Want>) => finder.find({ ...F.none(), ...part }).map((h) => h.rank);

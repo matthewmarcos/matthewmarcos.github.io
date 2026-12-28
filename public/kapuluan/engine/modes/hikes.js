@@ -12,7 +12,8 @@ const GUIDE = 'guide';                       // the page about the list itself. 
 const num = (v) => Number(v).toLocaleString('en-US');
 const many = (n, one, more) => `${num(n)} ${n === 1 ? one : more}`;
 const daysText = ([a, b]) => (a === b ? many(a, 'day', 'days') : `${a} to ${b} days`);
-const dateText = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('en', { year: 'numeric', ...(m && { month: 'short' }), ...(d && { day: 'numeric' }) }).format(new Date(y, (m || 1) - 1, d || 1)); };
+/* a date as text. Some pages have no date: then the research says so in words. */
+const dateText = (iso) => { if (!/^\d{4}(-\d\d){0,2}$/.test(iso)) return iso; const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('en', { year: 'numeric', ...(m && { month: 'short' }), ...(d && { day: 'numeric' }) }).format(new Date(y, (m || 1) - 1, d || 1)); };
 const STATUS_ICON = { open: 'check', limited: 'warning', unclear: 'help', closed: 'blocked' }, STATUS_WORD = Object.fromEntries(F.STATUS);
 /* the values that are on, as short text: "1 to 3, 7" */
 function rangeText(list) {

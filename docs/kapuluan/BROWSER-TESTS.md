@@ -87,9 +87,9 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 
 ## The hikes (first server)
 
-51. Open `#akyat`. At 1280 x 800 the list is open on the right, with 100 hikes in the order 1 to 100. On a phone the drawer is at the bottom and says "List: Hikes". There are no errors in the console.
+51. Open `#akyat`. At 1280 x 800 the list is open on the right, with all hikes in the order of their rank. On a phone the drawer is at the bottom and says "List: Hikes". There are no errors in the console.
 52. Type a name, a province and a region in the search box. The list and the markers change with each letter. The numbers of the ranks stay the same. Type a name with one wrong letter: the hike is there.
-53. On a phone, press the search button on the map. The drawer goes up, the keyboard opens, and the search box is in view. With an empty box, "Start with" shows below it and covers the filters.
+53. On a phone, press the search button on the map. The drawer goes up, the keyboard opens, and the search box is in view. The title moves up and the filters go away while you type, so that results show above the keyboard. No press goes to the wrong row.
 54. Press each filter. The dialog opens at that filter. On a phone it comes from the bottom. Press "7" and "8" in the difficulty bars, then "Show". The list, the count and the colour key on the map agree.
 55. Make a mix that no hike fits, for example difficulty 9 and 1 day. The page says which filter to remove, and one press removes it.
 56. Move the filters row sideways with a finger, with the drawer at half height and at full height. The drawer does not move.

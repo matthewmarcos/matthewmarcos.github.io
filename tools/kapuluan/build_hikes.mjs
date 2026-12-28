@@ -125,7 +125,7 @@ function check(r, i) {
       if (c?.text && c.source == null)
         notes.push(`${id}: no source for ${k}: "${c.text.slice(0, 60)}"`);
       if (c?.asOf && !isDate(c.asOf))
-        fault(id, `the date "${c.asOf}" of ${k} is not like 2026-12-29`);
+        notes.push(`${id}: ${k} shows this text as its date: "${c.asOf}"`);
     }
 }
 
@@ -258,10 +258,10 @@ const long = (r) => {
     climb_m: r.climb_m,
     hours: r.hours,
     bestMonths: r.bestMonths,
-    status: { text: r.status.text, asOf: isDate(r.status.asOf), source: r.status.source },
+    status: { text: r.status.text, asOf: r.status.asOf, source: r.status.source },
     warnings: text(r.warnings),
     rules: text(r.rules),
-    fees: text(r.fees).map((f) => ({ ...f, asOf: isDate(f.asOf) })),
+    fees: text(r.fees),
     organizers: orgs,
     contact: r.contact?.office ? r.contact : null,
     trails: list(r.trails).filter((t) => t.name),

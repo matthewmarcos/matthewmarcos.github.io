@@ -55,9 +55,9 @@ const flat = (...parts) => plain(parts.flat().filter(Boolean).join(' ')).replace
 
 function hikeFinder(items) {
   const index = items.map((h) => ({
-    h, name: flat(h.name, h.aka), place: flat(h.towns, h.provinces, h.region, h.regionAlso, h.island), more: flat(h.hook),
+    h, name: flat(h.name), place: flat(h.aka, h.towns, h.provinces, h.region, h.regionAlso, h.island), more: flat(h.hook),
   }));
-  /* 0 for a hit in the name, 1 in the place, 2 in the short text. All words must hit. */
+  /* 0 for a hit in the name, 1 in the other names or the place, 2 in the short text. All words must hit. */
   const score = (e, ws) => Math.max(...ws.map((w) => (inText(e.name, w) < 9 ? 0 : inText(e.place, w) < 9 ? 1 : w.length > 2 && inText(e.more, w) === 0 ? 2 : 9)));
   const close = (e, ws) => ws.every((w) => inText(e.name, w) < 9 || inText(e.place, w) < 9
     || w.length > 3 && (e.name + ' ' + e.place).split(' ').some((x) => typos(w, x, 1) <= 1 || x.length > w.length && typos(w, x.slice(0, w.length), 1) <= 1));
