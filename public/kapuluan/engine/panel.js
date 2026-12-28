@@ -80,6 +80,9 @@ Kapuluan.createPanel = function () {
   }
   return {
     body, show, showItem, cardsHTML, photoHTML, sourcesHTML,
+    /* the photo of an item in a frame that photoHTML made */
+    fillPhoto(el, d) { fillPhoto(el, PHOTOS[d.wiki].big, d.name); },
+    photoOf: (d) => PHOTOS[d.wiki],
     open() { document.body.classList.add('sb-open'); $('#sidebar').classList.add('open'); },
     close() { $('#sidebar').classList.remove('open'); document.body.classList.remove('sb-open'); },
   };
