@@ -27,7 +27,8 @@ Laguna de Bay with the live picture first: in a sample, the lake was darker and 
 7. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
 8. Run `npm test`.
 
-`sharpen` on a picture (0 to 1) makes edges sharper. `from` on the close picture is the camera distance, in world units,
+`sharpen` on a picture (0 to 1) makes edges sharper. `dates` on a picture replaces the number of dates in `build`; use more where clouds stay.
+The tool evens out the colour of open water, and where few dates are clear it fills small clouds and their shadows from the land around them. `from` on the close picture is the camera distance, in world units,
 at which it loads. `camera.startPhone` is the first distance on a narrow screen, and `camera.homePhone` changes the first place there. `camera.follow` keeps the camera above the mountains. Use it on a
 map where a person can come nearer than about 10 km.
 

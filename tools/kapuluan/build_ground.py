@@ -152,7 +152,39 @@ def build_picture(grid, scenes):
         for i in range(3):
             v = np.take_along_axis(part[:, i], order, 0)
             out[i, top:top + 256] = np.where(m > 0, (v * take).sum(0) / np.maximum(take.sum(0), 1), np.nan)
-    return out, n
+    return drop_clouds(out, n), n
+
+
+def drop_clouds(rgb, n):
+    """Where few dates are clear, a small cloud or its shadow can stay. There, take out what is much brighter or darker than the land
+    around it. finish_picture() fills the holes. Places with many clear dates keep their white roofs and dark ponds."""
+    few = ndimage.uniform_filter(n.astype(np.float32), 25) < 8
+    blue = np.nan_to_num(rgb[2])
+    seen = (blue > 0)[::8, ::8].astype(np.float32)
+    broad = ndimage.gaussian_filter(np.minimum(blue, 900)[::8, ::8], 12) / np.maximum(ndimage.gaussian_filter(seen, 12), 1e-6)
+    broad = ndimage.map_coordinates(broad, np.indices(blue.shape, np.float32) / 8, order=1, mode="nearest")
+    white = blue > 0.92 * np.nan_to_num(rgb[0])  # sand, bare soil and roads are more red than blue
+    cloud = ndimage.binary_opening(few & white & (blue > broad * 2 + 150))
+    shadow = few & (blue < broad * 0.6) & (ndimage.distance_transform_edt(~cloud) < 30)
+    return np.where(ndimage.binary_dilation(cloud | shadow, iterations=7) & few, np.nan, rgb)
+
+
+def even_water(rgb, water):
+    """A lake has a different colour on each date, so the mix of dates makes dark patches. Keep the broad colour of open water and
+    a quarter of the detail. Rivers and the first 60 m from the shore stay as they are."""
+    shore = ndimage.distance_transform_edt(water)
+    open_water = (shore > 4) & ~np.isnan(rgb[0])
+    if not open_water.any():
+        return rgb
+    small = open_water[::8, ::8].astype(np.float32)  # the broad colour needs no fine grid
+    total = np.maximum(ndimage.gaussian_filter(small, 10), 1e-6)
+    mix = np.clip((shore - 4) / 12, 0, 1) * open_water * 0.75
+    out = rgb.copy()
+    for i, v in enumerate(rgb):
+        broad = ndimage.gaussian_filter(np.where(open_water, v, 0)[::8, ::8].astype(np.float32), 10) / total
+        broad = ndimage.map_coordinates(broad, np.indices(v.shape, np.float32) / 8, order=1, mode="nearest")
+        out[i] = np.where(mix > 0, v + (broad - v) * mix, v)
+    return out
 
 
 def finish_picture(rgb, sharpen=0):
@@ -237,10 +269,14 @@ if __name__ == "__main__":
     for i, pic in enumerate(pictures):
         saved = work / f"{args.slug}-picture{i}.npy"
         if not saved.exists():
-            scenes = scenes or list_scenes(todo["tiles"], [(y, m) for y in todo["years"] for m in todo["months"]], todo["dates"])
+            scenes = scenes or list_scenes(todo["tiles"], [(y, m) for y in todo["years"] for m in todo["months"]], max(p.get("dates", todo["dates"]) for p in pictures))
             print("dates:", ", ".join(sorted(date for date, _ in scenes)))
-            np.save(saved, build_picture(Grid(pic.get("area", base["area"]), pic["w"], pic["h"]), scenes)[0])
-        image = finish_picture(np.load(saved), pic.get("sharpen", 0))
+            np.save(saved, build_picture(Grid(pic.get("area", base["area"]), pic["w"], pic["h"]), scenes[:pic.get("dates", todo["dates"])])[0])
+        area, part = base["area"], pic.get("area", base["area"])
+        # the row and column of the heights grid below each pixel of the picture
+        row = ((area["north"] - part["north"] + (np.arange(pic["h"]) + 0.5) / pic["h"] * (part["north"] - part["south"])) / (area["north"] - area["south"]) * spec["h"]).astype(int)
+        col = ((part["west"] - area["west"] + (np.arange(pic["w"]) + 0.5) / pic["w"] * (part["east"] - part["west"])) / (area["east"] - area["west"]) * spec["w"]).astype(int)
+        image = finish_picture(even_water(np.load(saved), d["water"][row][:, col]), pic.get("sharpen", 0))
         write_picture(base, pic, image)
         if i == 0:  # the first view shows a small copy of the wide picture
             write_picture(base, small, image.resize((small["w"], small["h"]), Image.LANCZOS))
