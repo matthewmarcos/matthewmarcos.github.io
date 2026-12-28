@@ -206,33 +206,35 @@ function showLayer(o, on) { o.scene.visible = on; o.labelsEl.hidden = !on; }
 /* Keep the address equal to what is open, also after a link that failed, so that the same link works again. */
 function showHash() {
   const { item, query } = Kapuluan.state, hash = Kapuluan.hashFor(Kapuluan.state);
-  if ((location.hash || item || query) && location.hash !== hash) history.replaceState(history.state, '', hash);
+  if ((location.hash || item || query || Kapuluan.state.overlay !== Kapuluan.parseHash('').overlay) && location.hash !== hash) history.replaceState(history.state, '', hash);
 }
 /* A mode with `links` puts its open item in the address. An item that opens from the list or the map is a new step, so the Back
    button of the browser goes to what was there before: the list, or only the map. From one item to the next is not a new step. */
 let arriving = false, leaving = false, switching = false;   // while the address changes the page, the page does not change the address
-let before = { hash: null, shut: false };                   // the address and the panel when the open item opened
+const UNKNOWN = { hash: null, shut: false };
+let before = UNKNOWN;   // the address when the open item opened, and if the panel was shut. The history entry of the item keeps it.
 function setItem(id) {
   const had = Kapuluan.state.item;
   if (arriving || !mode || !mode.links || had === id) return;
   Kapuluan.state = { ...Kapuluan.state, item: id };
   if (leaving) return;   // popstate writes the address
-  if (id && !had && !switching) { before = { hash: location.hash, shut: ui.wasShut }; history.pushState({ item: true }, '', Kapuluan.hashFor(Kapuluan.state)); }
+  if (id && !had && !switching) { before = { hash: location.hash, shut: ui.wasShut }; history.pushState({ item: true, before }, '', Kapuluan.hashFor(Kapuluan.state)); }
   else if (!id && history.state && history.state.item) { leaving = true; history.back(); }
   else showHash();
 }
 addEventListener('popstate', () => {
   if (!leaving) return;
   leaving = false;
-  if (Kapuluan.state.item) history.pushState({ item: true }, '', Kapuluan.hashFor(Kapuluan.state)); else showHash();
+  if (Kapuluan.state.item) history.pushState({ item: true, before }, '', Kapuluan.hashFor(Kapuluan.state)); else showHash();
 });
 /* open the rest of what the address names: what the list shows, and one item */
 function arrive({ item = null, query = '' }) {
   if (!mode.links) return;
   arriving = true;
+  if (item) before = (history.state && history.state.before) || UNKNOWN;
   try {
     if (mode.setQuery && query !== Kapuluan.state.query) mode.setQuery(query);
-    if (item !== Kapuluan.state.item) { if (item) mode.select(item); else if (before.shut) mode.deselect(); else $('#sb-back').click(); }   // the same as the Back button of the panel
+    if (item !== Kapuluan.state.item) { if (item) mode.select(item); else if (before.shut) mode.deselect(); else { emit('back'); mode.showList(); } }
     Kapuluan.state = { ...Kapuluan.state, item: mode.openItem() };
   } finally { arriving = false; }
 }

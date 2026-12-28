@@ -1,5 +1,5 @@
 /* Mode "hikes": mode "points" with a ranked list, search and filters in the panel, and a page that tells all about one hike.
-   Each item is short: { id, rank, name, aka, island, region, regionId, regionAlso, provinces, towns, lon, lat, elev, hook, days: [min, max], rating, status, wiki?, trail? }.
+   Each item is short: { id, rank, name, aka, island, region, regionAlso, provinces, towns, lon, lat, elev, hook, days: [min, max], rating, status, category, note?, wiki?, trail? }.
    The long text comes from cfg.folder when a person opens the hike: Kapuluan.hikeText[id]. tools/kapuluan/build_hikes.mjs makes both.
    Search and filters are in hikes-find.js. The address holds them, so a link or a reload shows the same list. */
 (function () {
@@ -46,7 +46,7 @@ let writeTimer = 0;
 const writeNow = () => { clearTimeout(writeTimer); writeTimer = 0; K.setQuery(F.write(want)); };
 function change(part, slowly) {
   want = F.tidy({ ...want, ...part }); hits = finder.find(want); visible = new Set(hits);
-  if (page === 'list') drawResults();
+  if (page === 'list') { drawResults(); body.scrollTop = Math.min(body.scrollTop, body.querySelector('.h-head').offsetHeight); }   // the best hits are at the top
   document.dispatchEvent(new CustomEvent('kapuluan:filter'));
   clearTimeout(writeTimer); writeTimer = setTimeout(writeNow, slowly ? 500 : 0);
 }
@@ -132,7 +132,7 @@ function noneHTML() {
     <button type="button" class="h-plain" data-all>Show all ${total}</button></div>`;
 }
 function wireList() {
-  const { field } = list, sheet = body.querySelector('.h-list'), chipOf = (key) => list.chips.querySelector(`[data-filter="${key}"]`);
+  const { field, rows } = list, sheet = body.querySelector('.h-list'), chipOf = (key) => list.chips.querySelector(`[data-filter="${key}"]`);
   let typingTimer = 0;
   const set = (q) => { field.value = q; change({ q }); };
   field.addEventListener('input', () => change({ q: field.value }, true));
@@ -140,10 +140,11 @@ function wireList() {
     document.dispatchEvent(new CustomEvent('kapuluan:panel', { detail: 'full' }));
     if (innerWidth < 760) { clearTimeout(typingTimer); sheet.classList.add('typing'); body.scrollTop = body.querySelector('.h-head').offsetHeight; }   // the keyboard takes half of the screen
   });
+  rows.addEventListener('touchmove', () => field.blur(), { passive: true });   // who moves the list does not type any more
   field.addEventListener('blur', () => { typingTimer = setTimeout(() => sheet.classList.remove('typing'), 350); });   // after the press that took the focus away
   field.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (field.value) set(''); else mode.deselect(); }
-    else if (e.key === 'Enter' && field.value) { e.preventDefault(); const row = list.rows.querySelector('a'); if (row) row.focus(); else field.blur(); }
+    else if (e.key === 'Enter') { e.preventDefault(); const row = field.value && list.rows.querySelector('a'); if (row) row.focus(); else field.blur(); }
     else if (e.key === 'ArrowDown') { const row = list.rows.querySelector('a'); if (row) { e.preventDefault(); row.focus(); } }
   });
   list.clear.addEventListener('click', () => { set(''); field.focus(); });
@@ -151,10 +152,10 @@ function wireList() {
   list.none.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const { try: name, loosen } = b.dataset;
-    if (name) { set(name); field.focus(); } else if (loosen) { change({ [loosen]: [] }); chipOf(loosen).focus(); } else { field.value = ''; clearAll(); body.querySelector('h1').focus({ preventScroll: true }); }
+    if (name) { set(name); field.focus(); } else if (loosen) { change({ [loosen]: [] }); sheet.classList.remove('typing'); chipOf(loosen).focus(); } else { field.value = ''; clearAll(); body.querySelector('h1').focus({ preventScroll: true }); }
   });
   body.querySelector('[data-guide]').addEventListener('click', (e) => { if (plainClick(e)) { e.preventDefault(); showGuide(); } });
-  const rows = list.rows, rowOf = (e) => e.target.closest('.h-row');
+  const rowOf = (e) => e.target.closest('.h-row');
   rows.addEventListener('click', (e) => { const r = rowOf(e); if (r && plainClick(e)) { e.preventDefault(); select(r.dataset.id); } });
   rows.addEventListener('keydown', (e) => {
     const li = e.target.closest('li'), to = li && { ArrowDown: li.nextElementSibling, ArrowUp: li.previousElementSibling }[e.key];
@@ -169,6 +170,14 @@ function wireList() {
 }
 const plainClick = (e) => !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey);   // else the browser opens the link in a new tab
 const indexOf = (id) => cfg.items.indexOf(byId.get(id));
+
+/* Android can close its keyboard and keep the focus in the box. Then nobody types any more. */
+let small = false;
+if (window.visualViewport) visualViewport.addEventListener('resize', () => {
+  const now = visualViewport.height < innerHeight - 150;
+  if (small && !now && page === 'list') list.field.blur();
+  small = now;
+});
 
 /* ---------------- the filters: one dialog with all of them. Each change applies at once behind it. ---------------- */
 const filters = (() => {
@@ -253,7 +262,7 @@ function factsHTML(h, t) {
   return `<dl class="h-info">
     ${fact('Difficulty', h.rating == null ? '<b>No published rating</b>' : `<b>${h.rating} of 9</b> ${meter(h.rating)}`, [d.by && h.rating != null && `Rating by ${d.by}.`, d.class && `Trail class ${d.class}.`, d.text].filter(Boolean).join(' '), from('difficultySources'))}
     ${fact('Days', h.days && `<b>${esc(daysText(h.days))}</b>`, t && t.daysText, from('daysSources'))}
-    ${fact('Height', h.elev && `<b>${num(h.elev)} m</b>`)}
+    ${fact('Height', h.elev && `<b>${num(h.elev)} m</b>`, t && t.coordText)}
     ${t ? fact('Walk', walk && `<b>${walk}</b>`, t.statsText, from('statsSources')) + fact('Climb', t.climb_m && `<b>${num(t.climb_m)} m up</b>`) + fact('Best months', t.bestMonths && esc(t.bestMonths)) : ''}</dl>`;
 }
 const cited = (rows, src, more = () => '') => (rows && rows.length ? `<ul class="h-cited">${rows.map((r) => `<li>${more(r)}${esc(r.text)}${cite(r.source, src)}</li>`).join('')}</ul>` : '');
@@ -273,7 +282,8 @@ function restHTML(h, t) {
       + `<p><a href="${esc(Kapuluan.hashFor({ ...Kapuluan.state, item: GUIDE, query: '' }))}" data-guide>All organizers and hiking apps</a></p>`)}
     ${block('Trails', t.trails && t.trails.length ? `<ul class="h-trails">${t.trails.map((r) => `<li><b>${esc(r.name)}</b>${[r.days, r.difficulty].filter(Boolean).length ? `<small>${esc([r.days, r.difficulty].filter(Boolean).join('. '))}</small>` : ''}${r.text ? `<p>${esc(r.text)}</p>` : ''}</li>`).join('')}</ul>` : '')}
     ${h.trail ? `<p><a class="h-go" href="${esc(h.trail.to)}">${icon('trail')}See the trail on the ${esc(h.trail.base)} map</a></p>` : ''}
-    ${block('How to get there', t.getThere && paragraphs(t.getThere))}
+    ${block('How to get there', t.getThere && paragraphs(t.getThere) + (t.getThereSources ? `<p class="h-from">From these sources: ${cites(t.getThereSources, src)}</p>` : ''))}
+    ${block('In the hiking apps', cited(t.apps, src, (a) => (a.name ? `<b>${esc(a.name)}:</b> ` : '')))}
     ${block('Why it has this rank', t.why && paragraphs(t.why))}
     ${block('Not found', t.unknown && t.unknown.length ? `<p>We looked for these and did not find them.</p><ul class="h-cited">${t.unknown.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>` : '')}
     ${block('Sources', sourceList(src))}`;

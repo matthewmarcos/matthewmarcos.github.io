@@ -71,7 +71,13 @@ const regionOf = (text) =>
   REGIONS.map((r) => [(text || '').search(r[3]), r])
     .filter(([at]) => at >= 0)
     .sort((a, b) => a[0] - b[0])[0]?.[1];
-const LISTS_OF_SOURCES = ['aboutSources', 'daysSources', 'difficultySources', 'statsSources'];
+const LISTS_OF_SOURCES = [
+  'aboutSources',
+  'daysSources',
+  'difficultySources',
+  'statsSources',
+  'getThereSources',
+];
 
 /* ---- checks ---- */
 function check(r, i) {
@@ -91,6 +97,7 @@ function check(r, i) {
   if (n != null && !(Number.isInteger(n) && n >= 1 && n <= 9))
     fault(id, `the rating ${JSON.stringify(n)} is not a whole number from 1 to 9`);
   const { min, max } = r.days || {};
+  if (min == null && max != null) fault(id, 'the days have an end but no start');
   if (
     min != null &&
     !(Number.isInteger(min) && Number.isInteger(max) && min >= 1 && max >= min && max <= 30)
@@ -108,13 +115,15 @@ function check(r, i) {
     ...(r.fees || []),
     ...(r.organizers || []),
     ...(r.warnings || []),
+    ...(r.apps || []),
+    r.difficulty,
   ];
   for (const c of cited)
     if (c && c.source != null && !(r.sources || [])[c.source])
       fault(id, `source ${c.source} does not exist`);
   for (const k of LISTS_OF_SOURCES)
     for (const s of r[k] || [])
-      if (!r.sources[s]) fault(id, `${k} names source ${s}, which does not exist`);
+      if (!r.sources?.[s]) fault(id, `${k} names source ${s}, which does not exist`);
   for (const [k, rows] of Object.entries({
     status: [r.status],
     rules: r.rules,
@@ -186,7 +195,8 @@ const list = (v) => (v || []).filter(Boolean);
 const text = (rows) => list(rows).filter((x) => x.text);
 
 /* the first sentence, for one line in the list */
-const first = (t) => (t || '').match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? t;
+const first = (t) =>
+  (t || '').match(/^.*?(?<!\b(?:Mts?|No|Brgy|Sto|Sta|St|Dr))[.!?](?=\s|$)/s)?.[0] ?? t;
 
 const short = records.map((r) => {
   const [region, island, , regionAlso] = regionOf(r.region).slice(1);
@@ -268,6 +278,9 @@ const long = (r) => {
     contact: r.contact?.office ? r.contact : null,
     trails: list(r.trails).filter((t) => t.name),
     getThere: r.getThere,
+    getThereSources: r.getThereSources,
+    apps: text(r.apps),
+    coordText: r.coordText,
     why: r.rankReason ?? r.why,
     unknown: list(r.unknown),
     sources: sources.map((s) => drop({ ...s, date: isDate(s.date), read: isDate(s.read) })),
@@ -331,7 +344,7 @@ function guide() {
             line('Kind', o.kind),
             line('Accreditation', o.accreditation),
             line('Seen on its pages', o.asOf && month(o.asOf).slice(2, -1)),
-            ...list(o.prices).map((p) =>
+            ...text(o.prices).map((p) =>
               line('Price', p.text + month(p.asOf), refs(organizers.sources, p.source)),
             ),
           ]),
@@ -353,7 +366,7 @@ function guide() {
       list(organizers.clubs).length && {
         title: 'Clubs that teach',
         text: 'This list comes from an old page. Ask each club what it does now.',
-        cards: organizers.clubs.map((c) => ({
+        cards: text(organizers.clubs).map((c) => ({
           name: c.name,
           lines: list([
             line('', c.text + month(c.asOf), refs(organizers.sources, c.source)),

@@ -78,14 +78,15 @@ Kapuluan.createPanel = function () {
     fillPhoto(body.querySelector('.big'), p.big, d.name);
     $('#credit-line').innerHTML = 'Photo: ' + Kapuluan.photoCredit(p);
   }
-  return {
+  const panel = {
     body, show, showItem, cardsHTML, photoHTML, sourcesHTML,
     /* the photo of an item in a frame that photoHTML made */
     fillPhoto(el, d) { fillPhoto(el, PHOTOS[d.wiki].big, d.name); },
     photoOf: (d) => PHOTOS[d.wiki],
     wasShut: true,   // before the last open()
-    open() { this.wasShut = !document.body.classList.contains('sb-open'); document.body.classList.add('sb-open'); $('#sidebar').classList.add('open'); },
+    open() { panel.wasShut = !document.body.classList.contains('sb-open'); document.body.classList.add('sb-open'); $('#sidebar').classList.add('open'); },
     close() { $('#sidebar').classList.remove('open'); document.body.classList.remove('sb-open'); },
   };
+  return panel;   // a mode can copy it, so open() does not use "this"
 };
 })();

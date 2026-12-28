@@ -202,6 +202,7 @@ new MutationObserver(() => {
 const titleWatch = new IntersectionObserver((list) => panel.classList.toggle('k-titled', !list.at(-1).isIntersecting), { root: panelBody });
 panelBody.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) lastCard = c.dataset.id; }, true);
 $('#sb-back').addEventListener('click', () => { wentBack = true; });
+on('back', () => { wentBack = true; });   // the Back button of the browser
 panelHead.addEventListener('click', (e) => {
   if (!sheet.phone || e.target.closest('#sb-back, #sb-close')) return;
   if (!isOpen) openList(grip); else if (e.target.closest('#k-grip')) sheet.cycle(); else if (sheet.at === 'low') sheet.go('half');
