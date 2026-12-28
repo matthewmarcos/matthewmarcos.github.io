@@ -58,7 +58,7 @@ const plain = (s) =>
     .toLowerCase();
 const core = (s) =>
   plain(s)
-    .replace(/\b(mount|mt|mountain)\b\.?/g, ' ')
+    .replace(/\b(mount|mt|mountain|volcano)\b\.?/g, ' ')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
@@ -164,16 +164,16 @@ const photoOf = new Map(
     .map((k) => [core(k), k]),
 );
 photoOf.set('mayon', 'Mayon');
+/* the names of a hike, also the one in brackets: "Tarak Ridge (Mount Mariveles)" */
+const namesOf = (r) =>
+  [r.name, ...(r.aka || [])].flatMap((n) => n.split(/[()]/)).filter((n) => core(n));
 const trails = globals('landas/data/landas.js').TOPIC_DATA;
 const km = (a, b) =>
   Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180));
+const parts = (s) => core(s).split(' and ');
 const trailOf = (r) => {
   const t = trails.find(
-    (x) =>
-      km(x, r) < 6 &&
-      core(x.name)
-        .split(' and ')
-        .some((n) => [r.name, ...(r.aka || [])].some((m) => core(m) === n)),
+    (x) => km(x, r) < 6 && parts(x.name).some((n) => namesOf(r).some((m) => parts(m).includes(n))),
   );
   return t && { to: `#rizal/landas/${t.id}`, base: 'Rizal' };
 };
@@ -190,7 +190,9 @@ const first = (t) => (t || '').match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? t;
 
 const short = records.map((r) => {
   const [region, island, , regionAlso] = regionOf(r.region).slice(1);
-  const wiki = [r.name, ...list(r.aka)].map((n) => photoOf.get(core(n))).find((k) => photos[k]);
+  const wiki = namesOf(r)
+    .map((n) => photoOf.get(core(n)))
+    .find((k) => photos[k]);
   const rating = r.difficulty?.pinoyMountaineer ?? null;
   return {
     id: r.id,
