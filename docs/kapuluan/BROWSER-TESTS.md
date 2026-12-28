@@ -72,9 +72,9 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 
 ## Rizal and the trails (first server)
 
-39. Open `#rizal/landas`. The map shows four lines: one orange, three light blue. There are no errors in the console. Record the time to the first picture. The first picture is a small one. A few seconds later the sharp one takes its place, with no flash and no change of colour.
+39. Open `#rizal/landas`. The map shows five lines: one orange, four light blue. There are no errors in the console. Record the time to the first picture. The first picture is a small one. A few seconds later the sharp one takes its place, with no flash and no change of colour.
 40. Open the picker. Rizal is in the list of base maps, with its outline. Trails is on Rizal only.
-41. Press the line of Daraitan and Tinipak. The panel opens, and the camera goes to the mountain. The whole trail is in the part of the map that you can see. Do the same for the other three trails.
+41. Press the line of Daraitan and Tinipak. The panel opens, and the camera goes to the mountain. The whole trail is in the part of the map that you can see. Do the same for the other four trails. No name covers a different name. Mount Mapalad and Mount Batolusong share the path near San Andres, and a press there opens Mapalad: press Batolusong near its top.
 42. Move the slider below the height profile, with a finger and with the arrow keys. A red dot moves along the line. The text shows the distance and the height.
 43. Press a name in the list of stops. The slider and the dot go there.
 44. Turn the map around a mountain. The part of the line behind the mountain is thin and faint. The line does not flicker and does not go into the ground.

@@ -111,11 +111,11 @@ K.labelsEl.append(layer); layer.append(dot);
 
 return { ...mode,
   updateLabels() {
-    mode.updateLabels();
     place(dot, open && at && toScreen(...at));
-    if (!open) return;
+    if (!open) { mode.updateLabels(); return; }
     for (const s of open.stops) { s.at = toScreen(s.x, s.z); place(s.pin, s.at); }
-    layoutLabels(open.stops.slice().sort((a, b) => b.first - a.first), (s) => s.at && nameAt(s), (s) => (s.el.style.opacity = 0), (s) => (s.el.style.opacity = 1));
+    const placed = layoutLabels(open.stops.slice().sort((a, b) => b.first - a.first), (s) => s.at && nameAt(s), (s) => (s.el.style.opacity = 0), (s) => (s.el.style.opacity = 1));
+    mode.updateLabels(placed);   // the names of the other trails stay clear of the stops
   },
 };
 };

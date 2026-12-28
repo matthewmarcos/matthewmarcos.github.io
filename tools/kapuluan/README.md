@@ -45,6 +45,7 @@ python3 tools/kapuluan/build_trails.py
    It stops if a point is more than 60 m from a mapped path. It never draws a line where the map has no path.
 3. Compare the length and the climb with a source, and look at the line on the map. A mapped line is often shorter than
    the walk. Put the length that hikers give in `reported`, so that nobody plans a day that is too short.
+   If no source gives a length, leave out `km` and say so in `text`.
 4. Set `look` (`heading` and `pitch` in degrees) if a different side of the mountain is better.
 
 Do not edit `landas/data/landas.js`. It comes from this tool and is under the Open Database License.

@@ -150,8 +150,9 @@ def build(G, trail):
         dict(label="Climb", value=f"about {climb:,} m"),
         dict(label="Lowest and highest point", value=f"{z.min():.0f} m and {z.max():,.0f} m"),
     ]
+    far = f" to {trail['reported']['km']}" if "km" in trail["reported"] else ""  # not every source gives a length
     item = {k: v for k, v in trail.items() if k not in ("via", "top", "shape", "facts", "reported")}
-    item.update(lon=top["lon"], lat=top["lat"], stat=f"{total:.0f} to {trail['reported']['km']} km, {climb:,} m climb", facts=measured + trail["facts"],
+    item.update(lon=top["lon"], lat=top["lat"], stat=f"{total:.0f}{far} km, {climb:,} m climb", facts=measured + trail["facts"],
                 stops=stops, profile=[int(round(float(v))) for v in z], length=round(float(length), 3), outAndBack=out_and_back,
                 shape=dict(type="line", parts=[[[round(c, 6) for c in p] for p in line]]))
     return item

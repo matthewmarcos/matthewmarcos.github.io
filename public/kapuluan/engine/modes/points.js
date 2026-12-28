@@ -315,6 +315,7 @@ function updateShape(it, vis, dimK) {
   if (it.ghostMat) { it.ghostMat.uniforms.uColor.value.copy(_c); it.ghostMat.uniforms.uAlpha.value = (0.35 + 0.2 * k) * vis * (1 - 0.5 * dimK * (1 - k)); }
   if (it.fillMat) { it.fillMat.uniforms.uColor.value.copy(_c); it.fillMat.uniforms.uAlpha.value = (0.16 + 0.2 * h + 0.2 * k) * vis; }
   for (const o of it.shapeObjs) o.visible = vis > 0.01;
+  if (PC.solid) it.shapeObjs.forEach((o, i) => { o.renderOrder = 14 + i + (k > 0.5 ? 3 : 0); }); // two lines can share a path: the open one is on top
 }
 function update(dt) {
   const kh = damp(14, dt), ks = damp(7, dt);
@@ -339,7 +340,7 @@ function update(dt) {
   placeGlow(glowHov, hoverId >= 0 && hoverId !== selected && !items[hoverId].shape ? items[hoverId] : null, 0.5);
 }
 
-function updateLabels() {
+function updateLabels(placed) {
   const W = innerWidth, H = innerHeight;
   const frac = 0.14 + 0.86 * clamp(Math.log(2000 / cur.dist) / Math.log(2000 / 220), 0, 1);
   const limit = Math.max(PC.minLabels || 0, Math.ceil(frac * items.length));
@@ -349,7 +350,7 @@ function updateLabels() {
     _v.set(it.x, it.y + markerPx(it) * 15 * (it.shape ? 0.6 : 1.9), it.z).project(camera);
     const x = (_v.x * 0.5 + 0.5) * W, y = (-_v.y * 0.5 + 0.5) * H - 14;
     return _v.z < 1 && K.onScreen(x, y) ? { x: clamp(x - it.lw / 2, 4, Math.max(4, W - it.lw - 4)), y: y - it.lh / 2 } : null;
-  }, (it) => (it.el.style.opacity = 0), (it) => (it.el.style.opacity = 1));
+  }, (it) => (it.el.style.opacity = 0), (it) => (it.el.style.opacity = 1), placed);
   for (const it of items) it.el.classList.toggle('sel', it.i === selected);
 }
 

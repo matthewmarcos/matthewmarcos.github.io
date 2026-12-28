@@ -133,7 +133,7 @@
         "Ask the guide which paths are open and in which direction you will go.",
         "The rocks are loose and slippery on the steep parts, and there are stream crossings.",
         "The sun can be very strong. Bring water.",
-        "A guide site said in December 2026 that Mount Batolusong, on the west side of this valley, is closed. Ask before you add it.",
+        "Mount Batolusong, on the west side of this valley, is also on this map, but it is closed (checked on 29 December 2026). Do not add it to this hike.",
         "Status on 27 December 2026: Tanay allowed all tourism activities again on 5 December 2026, after floods. The town stops hikes in bad weather, so check with the Tanay Tourism Office before you go."
       ],
       "map": "The line joins the mapped ridge path and the mapped creek path. Guides describe the same idea, up one side and down the other, but the exact paths can be different. A guide site gives 10 km for its route and 765 m for the top. The height data gives 714 m, and OpenStreetMap gives 710 m. The satellite pictures from 2024 to 2026 show a dirt road that crosses the north side and follows a part of the upper ridge. OpenStreetMap does not have this road, and it can change the path there. Do not use this map for navigation.",
@@ -298,6 +298,85 @@
         {
           "title": "Tanay cancels outdoor activities because of bad weather, Manila Bulletin (October 2024)",
           "url": "https://mb.com.ph/2024/10/22/tanay-lgu-cancels-outdoor-tourism-activities-due-to-inclement-weather"
+        },
+        {
+          "title": "Trail line: OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    },
+    {
+      "id": "batolusong",
+      "name": "Mount Batolusong",
+      "province": "Tanay, Rizal",
+      "region": "calabarzon",
+      "category": "day",
+      "rank": 5,
+      "shape": "out and back",
+      "top": "Rangyas Peak",
+      "look": { "heading": 300, "pitch": 54 },
+      "via": [
+        { "at": [121.34648, 14.6318], "name": "San Andres", "kind": "start" },
+        { "at": [121.332, 14.6438], "name": "Creek junction" },
+        { "at": [121.325692, 14.6372435], "name": "Mapatag Plateau" },
+        { "at": [121.3221797, 14.6387034], "name": "Rangyas Peak", "kind": "summit" }
+      ],
+      "hook": "A wide plateau of grass above the clouds, then a short climb on rock to the peak. Closed at this time.",
+      "about": "Mount Batolusong is closed at this time. It is known for Mapatag Plateau, a wide and open field of grass near the top. In the cool months people came for the clouds that fill the valleys at sunrise. Above the plateau, the path goes through bamboo and up a steep wall of rock to Rangyas Peak, the highest point of this hike. A wind farm now stands in this part of Tanay, and its construction closed the trail.",
+      "reported": { "text": "5 to 8 hours for the full hike. We found no length." },
+      "facts": [
+        { "label": "Status", "value": "Closed (checked on 29 December 2026)" },
+        { "label": "Height", "value": "883 m (Hike to Mountains)" },
+        { "label": "Difficulty", "value": "3 of 9" },
+        { "label": "Time", "value": "about 3 hours to the top" },
+        { "label": "Start and end", "value": "Barangay San Andres, Tanay" }
+      ],
+      "route": [
+        "San Andres to the creek junction: a small road, then a path, follows the water up the valley. This is also the way back from Mount Mapalad.",
+        "The creek junction to Mapatag Plateau: the steepest part. The path climbs about 300 m through trees to the open grass.",
+        "Mapatag Plateau to Rangyas Peak: across the grass, through bamboo, then up a steep wall of rock. Use your hands here.",
+        "Go back the same way."
+      ],
+      "know": [
+        "Closed. Status on 29 December 2026: the town closed the part from Duhatan Ridge to Mapatag Plateau in November 2024, because of the construction of a wind farm. A guide site said in December 2026 that the mountain is still closed. We found no notice that it is open again.",
+        "Tanay allowed all tourism activities again on 5 December 2026, after floods. That notice does not name this mountain. Ask the Tanay Tourism Office before you make a plan or pay for a tour.",
+        "When it is open, you need a local guide. Register at the barangay hall in San Andres. Do not go in from the Kay-ibon side: guide sites say that this entry is closed.",
+        "There is no shade on the plateau. Bring water.",
+        "The rock below the peak is steep, and the wind can be strong there. The path is muddy in the wet months."
+      ],
+      "map": "This line follows the path that OpenStreetMap has from San Andres. It comes to the plateau from the north. Guides describe a way over Duhatan Ridge. OpenStreetMap does not have that name or a path from San Andres to it, so this map does not show them, and the way that guides use can be different. The satellite pictures from 2024 to 2026 show new dirt roads across Mapatag Plateau, and they can change the path there. Hikers give 883 m for Rangyas Peak. The height data gives 817 m, and OpenStreetMap gives 810 m. Do not use this map for navigation.",
+      "sources": [
+        {
+          "title": "Notice: Mt. Batolusong temporarily closed, Tanay Tourism (November 2024)",
+          "url": "https://www.facebook.com/tanaytourism/posts/890017799984972/"
+        },
+        {
+          "title": "Sea of clouds in Tanay, Lakbay Pinas (December 2026)",
+          "url": "https://lakbaypinas.com/10-must-visit-sea-of-clouds-in-tanay-rizal-2025/"
+        },
+        {
+          "title": "Mt. Batolusong guide, Hike to Mountains (2022)",
+          "url": "https://hiketomountains.com/mt-batolusong-dayhike-guide-itinerary-tips/"
+        },
+        {
+          "title": "Mt. Batolusong travel guide, King Tolentino (2021)",
+          "url": "https://www.kingtolentino.com/blog/mt-batolusong-diy-travel-guide"
+        },
+        {
+          "title": "Mt. Batolusong and Mapatag Plateau, Pinoy Mountaineer (2013)",
+          "url": "https://www.pinoymountaineer.com/2013/02/mt-batolusongmapatag-plateau-and-susong.html"
+        },
+        {
+          "title": "San Andres Trail, akyat.app",
+          "url": "https://akyat.app/trails/san-andres-trail"
+        },
+        {
+          "title": "Tanay wind farm gives its first power, Alternergy (July 2026)",
+          "url": "https://www.alternergy.com/post/alternergy-s-tanay-wind-delivers-first-power-to-the-luzon-grid"
+        },
+        {
+          "title": "Tanay opens all tourism activities, Manila Bulletin (6 December 2026)",
+          "url": "https://mb.com.ph/2026/12/06/tanay-opens-all-tourism-activities-invites-christmas-visitors"
         },
         {
           "title": "Trail line: OpenStreetMap contributors",
