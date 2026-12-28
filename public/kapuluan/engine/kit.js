@@ -126,8 +126,8 @@ function heightReader(T, elev) {
 }
 /* Labels: walk `order` (most important first) and hide each label that would cover an earlier one.
    place(it) returns the top-left corner of the label in px, or null to hide it. */
-function layoutLabels(order, place, onHide, onShow) {
-  const placed = [];
+/* `placed` has the names that are already there. Returns it with the new ones. */
+function layoutLabels(order, place, onHide, onShow, placed = []) {
   for (const it of order) {
     const at = place(it), hw = it.lw / 2 + 4, hh = it.lh / 2 + 2;
     const cx = at && at.x + it.lw / 2, cy = at && at.y + it.lh / 2;
@@ -136,6 +136,7 @@ function layoutLabels(order, place, onHide, onShow) {
     it.el.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px)`;
     onShow(it);
   }
+  return placed;
 }
 
 /* lower case and no accents, so that "dasmarinas" finds "Dasmari\u00f1as" */

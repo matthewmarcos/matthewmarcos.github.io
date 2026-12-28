@@ -31,6 +31,7 @@ const NORMAL = `
 
 Kapuluan.grounds.photo = async function ({ THREE, scene, camera, base, sky, heights, redraw, renderer, lonX, latZ, MAP_CENTER }) {
 const [first, wide, close] = base.pictures;
+const blobs = {};   // the pictures that are here, by file
 const firstPicture = loadPicture(base.soft ? { ...base.soft, part: 'picture' } : first);
 firstPicture.catch(() => {}); // reported below
 const W = await heights, { T, surfaceY, relief } = W;
@@ -45,8 +46,12 @@ const own = {
 /* A bitmap decodes outside the main thread. The GPU then has the only copy, because the bitmap of a large picture is 64 MB. */
 async function loadPicture(spec) {
   await Kapuluan.loadScript(spec.file);
-  const [, type, text] = (spec.part ? window[spec.name][spec.part] : window[spec.name]).split(/[:;,]/).filter((p) => p !== 'base64'), blob = new Blob([bytesOf(text)], { type });
-  if (!spec.part) delete window[spec.name]; // the picture is smaller than its text
+  if (!blobs[spec.file]) {
+    const [, type, text] = (spec.part ? window[spec.name][spec.part] : window[spec.name]).split(/[:;,]/).filter((p) => p !== 'base64');
+    blobs[spec.file] = new Blob([bytesOf(text)], { type });
+    if (!spec.part) delete window[spec.name]; // the picture is smaller than its text
+  }
+  const blob = blobs[spec.file];
   const t = new THREE.Texture();
   t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   t.onUpdate = () => t.image.close();
@@ -59,11 +64,13 @@ async function loadPicture(spec) {
 /* Get a picture once the map shows. The map is complete without it, so after a failure just try again later. */
 function later(spec, show) {
   let asked = false;
-  return () => {
+  const get = () => {
     if (asked) return;
     asked = true;
-    loadPicture(spec).then(show).catch(() => setTimeout(() => { asked = false; }, 30000));
+    loadPicture(spec).then(show).catch(() => setTimeout(get.reset, 30000));
   };
+  get.reset = () => { asked = false; };
+  return get;
 }
 const hazeEdge = (mat, fade) => { // runs after the fog, in the same colour space as the fog
   const before = mat.onBeforeCompile;
@@ -127,11 +134,16 @@ return {
     for (const g of old) g.dispose();
     sky.still();
   },
+  /* Another base map opens. A phone has not enough memory for the sharp pictures of two maps. This one comes back from its Blob, with no download. */
+  leave() {
+    if (!own.uCloseOn.value) return;
+    own.uCloseOn.value = 0; own.uClose.value.dispose(); own.uClose.value = blank; closeUp = false; addClose.reset();
+  },
   update(cur) {
     addFirst();
     if (!base.soft) addWide(); // from the start distance of the others, the first picture is as sharp as the screen
     // near the ground, get the picture of the place in view before the one of the whole map
-    const cityFirst = overClose(cur.tx, cur.tz) && cur.dist < 1100;
+    const cityFirst = overClose(cur.tx, cur.tz) && cur.dist < (close.from || 1100);
     if (cityFirst) addClose();
     if ((spare || cur.dist < 0.8 * base.camera.start * base.unitsPerKm) && (closeUp || !cityFirst)) addWide();
   },

@@ -10,6 +10,8 @@ python3 tools/kapuluan/build_ground.py metro-manila --work /tmp/kapuluan
 
 It needs no account or key. A map of 128 km by 128 km takes about 10 minutes, most of it download.
 The work folder keeps the raw results. Delete a file there to make it again.
+Metro Manila was made before the tool learned to join tiles and to remove haze. If you make its pictures again, compare
+Laguna de Bay with the live picture first: in a sample, the lake was darker and less even.
 
 ## Add a place
 
@@ -24,6 +26,29 @@ The work folder keeps the raw results. Delete a file there to make it again.
 6. Add the `base.js` line to `public/kapuluan/index.html`.
 7. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
 8. Run `npm test`.
+
+`sharpen` on a picture (0 to 1) makes edges sharper. `dates` on a picture replaces the number of dates in `build`; use more where clouds stay.
+The tool evens out the colour of open water, and where few dates are clear it fills small clouds and their shadows from the land around them. `from` on the close picture is the camera distance, in world units,
+at which it loads. `camera.startPhone` is the first distance on a narrow screen, and `camera.homePhone` changes the first place there. `camera.follow` keeps the camera above the mountains. Use it on a
+map where a person can come nearer than about 10 km.
+
+## Add a trail
+
+```sh
+python3 -m pip install pyarrow networkx
+python3 tools/kapuluan/build_trails.py
+```
+
+1. Add an entry to `trails.json`: the text with its sources, and in `via` the points that the line passes, in order.
+   Give a point a `name` if it is a stop. `kind` is `start`, `end`, `summit`, `camp`, `peak` or `river`.
+2. Run the tool. It finds the way between the points on the paths of OpenStreetMap, and measures length and climb.
+   It stops if a point is more than 60 m from a mapped path. It never draws a line where the map has no path.
+3. Compare the length and the climb with a source, and look at the line on the map. A mapped line is often shorter than
+   the walk. Put the length that hikers give in `reported`, so that nobody plans a day that is too short.
+   If no source gives a length, leave out `km` and say so in `text`.
+4. Set `look` (`heading` and `pitch` in degrees) if a different side of the mountain is better.
+
+Do not edit `landas/data/landas.js`. It comes from this tool and is under the Open Database License.
 
 ## Pack the ground for the browser
 
@@ -51,6 +76,7 @@ The first point is a step from 0, 0.
 
 The scripts that made the plain files of the Philippines are not in this repository. The plain files are in the history of
 Git, at commit 50cd162: `engine/data/terrain.js` and `engine/data/regions.js`.
+The plain heights of Rizal are at commit 7c23797: `bases/rizal/terrain.js`.
 
 ## Three.js
 

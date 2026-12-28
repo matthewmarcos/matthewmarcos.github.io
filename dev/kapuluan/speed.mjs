@@ -427,6 +427,13 @@ for (const [name, folder] of sites) {
         Math.min(runs, 3),
         `manila-open-${key}`,
       );
+      r.openings[`${SPEEDS[key].name}: Rizal, trails`] = await openings(
+        site,
+        key,
+        'index.html#rizal/landas',
+        Math.min(runs, 3),
+        `rizal-open-${key}`,
+      );
       if (key !== 'desk')
         for (const o of ['bundok', 'katutubo', 'likha'])
           r.openings[`${SPEEDS[key].name}: Philippines, ${o}`] = await openings(

@@ -132,7 +132,7 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
 #k-hint[hidden], #k-hint .touch { display: none; }
 @media (hover: none) and (pointer: coarse) { #k-hint .touch { display: inline; } #k-hint .mouse { display: none; } }
 
-#credit { right: calc(var(--k-edge) + var(--k-safe-r)); bottom: calc(6px + var(--k-safe-b)); max-width: calc(100vw - 2 * var(--k-edge)); padding: 0 var(--space-2); border-radius: 6px; background: var(--color-wood); color: var(--color-on-wood); font-size: var(--type-size-xs); line-height: 1.4; text-shadow: none; }
+#credit { z-index: 6; right: calc(var(--k-edge) + var(--k-safe-r)); bottom: calc(6px + var(--k-safe-b)); max-width: calc(100vw - 2 * var(--k-edge)); padding: 0 var(--space-2); border-radius: 6px; background: var(--color-wood); color: var(--color-on-wood); font-size: var(--type-size-xs); line-height: 1.4; text-shadow: none; }
 #credit a { padding-block: 5px; }
 
 /* ---------------- timeline ---------------- */

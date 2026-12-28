@@ -24,6 +24,7 @@ const LEVELS = {
     sharp: { step: 10, sea: 8, grid: 5, loose: 4 },
   },
   'metro-manila': { soft: { half: true, step: 70 }, sharp: { step: 10 } },
+  rizal: { soft: { half: true, step: 70 }, sharp: { step: 6 } },
 };
 
 function writer() {
@@ -214,10 +215,12 @@ let base;
 run(join(root, `bases/${slug}/base.js`), { Kapuluan: { base: (def) => (base = def) } });
 const { T, elev, plane } = readPlain(join(folder, `${slug}-terrain.js`));
 const regions = base.regions && Object.values(run(join(folder, `${slug}-regions.js`)))[0];
+const COPERNICUS =
+  'Copernicus DEM GLO-30, resampled. (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.';
 const NOTE = {
   philippines: 'Heights and sea depth on the same km plane as the regions.',
-  'metro-manila':
-    'Copernicus DEM GLO-30, resampled. (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.',
+  'metro-manila': COPERNICUS,
+  rizal: COPERNICUS,
 }[slug];
 const base64 = (bytes) => Buffer.from(bytes).toString('base64');
 

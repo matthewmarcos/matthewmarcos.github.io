@@ -22,7 +22,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const DEG = Math.PI / 180;
 const MIN_P = 25 * DEG, MAX_P = 80 * DEG;
 const emit = (name, detail) => document.dispatchEvent(new CustomEvent('kapuluan:' + name, { detail }));
-const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)'), calm = () => reduced && reduced.matches;
 
 Kapuluan.state = { base: null, overlay: null };
 Kapuluan.mode = null;
@@ -81,13 +81,24 @@ function clampGoal(g) {
   g.dist = clamp(g.dist, MIN_D, MAX_D);
   g.pitch = clamp(g.pitch, MIN_P, MAX_P);
 }
+/* On a base map with camera.follow, the camera looks at the ground and not at sea level, and it stays above the mountains.
+   Without it, a close view of a high mountain would put the camera inside the rock. */
+let lift = 0, over = 0;   // height of the point that the camera looks at, and what the camera needs on top of that
+function groundLevel() {
+  if (!world.base.camera.follow) return [0, 0];
+  const r = cur.dist * 0.12, y = world.surfaceY, [fx, fz] = fwd(cur.heading), back = cur.dist * Math.sin(cur.pitch);
+  const mean = (2 * y(cur.tx, cur.tz) + y(cur.tx - r, cur.tz) + y(cur.tx + r, cur.tz) + y(cur.tx, cur.tz - r) + y(cur.tx, cur.tz + r)) / 6; // so that a drag over small hills stays calm
+  const x = cur.tx - fx * back, z = cur.tz - fz * back, side = cur.dist * 0.22;   // below the camera and on both sides, so that it starts to climb before a mountain comes
+  return [mean, Math.max(0, Math.max(y(x, z), y(x - fz * side, z + fx * side), y(x + fz * side, z - fx * side)) + 10 - cur.dist * Math.cos(cur.pitch) - mean)];
+}
 const fwd = (h) => [Math.sin(h), -Math.cos(h)];     // ground direction the camera faces
 const rgt = (h) => [Math.cos(h), Math.sin(h)];
 
 function applyCamera() {
   const sinP = Math.sin(cur.pitch), cosP = Math.cos(cur.pitch), [fx, fz] = fwd(cur.heading);
-  camera.position.set(cur.tx - fx * cur.dist * sinP, cur.dist * cosP, cur.tz - fz * cur.dist * sinP);
-  camera.lookAt(cur.tx, 0, cur.tz);
+  camera.position.set(cur.tx - fx * cur.dist * sinP, lift + over + cur.dist * cosP, cur.tz - fz * cur.dist * sinP);
+  if (world.base.camera.follow) camera.position.y = Math.max(camera.position.y, world.surfaceY(camera.position.x, camera.position.z) + 5); // the last guard: groundLevel() comes first and is smooth
+  camera.lookAt(cur.tx, lift, cur.tz);
 }
 const unitsPerPx = (dist = cur.dist) => (2 * dist * Math.tan(camera.fov * DEG / 2)) / innerHeight;
 
@@ -97,15 +108,16 @@ function flyTo(to, ms = 1200) {
   fly = { from: { ...cur }, to: t, t0: performance.now(), ms };
 }
 function cancelFly() { if (fly) { Object.assign(goal, cur); fly = null; } }
-const nearestTurn = () => Math.round(cur.heading / (2 * Math.PI)) * 2 * Math.PI;
+const nearestTurn = (want = 0) => Math.round((cur.heading - want) / (2 * Math.PI)) * 2 * Math.PI; // whole turns, so that the map takes the short way
 function resetView() { flyTo({ ...world.home, heading: nearestTurn() }, 900); }
 
 /* What the interface covers while the panel is open. */
 let padding = { top: 0, right: 0, bottom: 0, left: 0 };
 Kapuluan.setPadding = (p) => { padding = { top: 0, right: 0, bottom: 0, left: 0, ...p }; };
-/* Fly to a ground point so that it lands in the middle of the part of the screen that stays free. */
-function frame(x, z, dist) {
-  const p = padding, heading = goal.heading, pitch = 50 * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
+/* Fly to a ground point so that it lands in the middle of the part of the screen that stays free.
+   look can name a heading and a pitch in degrees, for a thing that has a best side. */
+function frame(x, z, dist, look = {}) {
+  const p = padding, heading = look.heading == null ? goal.heading : nearestTurn(look.heading * DEG) + look.heading * DEG, pitch = (look.pitch || 50) * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
   const [rx, rz] = rgt(heading), [fx, fz] = fwd(heading);
   const side = (p.right - p.left) / 2 * upp, down = (p.bottom - p.top) / 2 * upp / Math.cos(pitch);
   flyTo({ tx: x + rx * side - fx * down, tz: z + rz * side - fz * down, dist: d, pitch, heading });
@@ -171,7 +183,7 @@ async function createWorld(base) {
     THREE, scene, camera, renderer, canvas, base, sky, redraw, rise: base.exaggeration * u, BOUNDS, MAP_CENTER, lonX, latZ, unitsPerKm: u,
     closeUp: (base.camera.closeUp || 1) * u,   // an item's own viewing distance (km) to world units on this map
     MIN_D: base.camera.min * u, MAX_D: base.camera.max * u,
-    home: { tx: MAP_CENTER.x, tz: MAP_CENTER.y, heading: 0, pitch: 55 * DEG, dist: base.camera.start * u, ...base.camera.home },
+    home: { tx: MAP_CENTER.x, tz: MAP_CENTER.y, heading: 0, pitch: 55 * DEG, dist: (innerWidth < 760 && base.camera.startPhone || base.camera.start) * u, ...base.camera.home, ...(innerWidth < 760 && base.camera.homePhone) },
     contains: (lon, lat) => lon >= a.west && lon <= a.east && lat >= a.south && lat <= a.north,
     overlays: {},
   };
@@ -198,6 +210,7 @@ async function sharpen(W) {
   await idle();
   W.take(window[base.terrain.name]);
   await W.ground.sharpen(idle);
+  for (const o of Object.values(W.overlays)) if (o.mode.settle) o.mode.settle(); // lines and marks lie on the ground
   for (const f of [base.soft, ...sharp]) delete window[f.name]; // the text is not needed again
   emit('sharp', { base: base.slug });
   if (saving()) return;
@@ -244,7 +257,7 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
     showLayer(active, false);
     document.body.classList.remove('m-' + active.cfg.mode);
   }
-  if (world !== W) { world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); applyCamera(); }
+  if (world !== W) { if (world && world.ground.leave) world.ground.leave(); world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); [lift, over] = groundLevel(); applyCamera(); }
   active = next; mode = Kapuluan.mode = active.mode;
   showLayer(active, true);
   document.body.classList.add('m-' + cfg.mode);
@@ -378,8 +391,10 @@ function update(dt) {
     cur.heading += (goal.heading - cur.heading) * a; cur.pitch += (goal.pitch - cur.pitch) * a;
     cur.dist = Math.exp(Math.log(cur.dist) + (Math.log(goal.dist) - Math.log(cur.dist)) * damp(8, dt));
   }
+  const [level, extra] = groundLevel(), go = (from, to, k) => (calm() ? to : from + (to - from) * damp(k, dt));
+  lift = go(lift, level, 4); over = go(over, extra, extra > over ? 7 : 3);
   applyCamera();
-  const still = !fly && Math.hypot(goal.tx - cur.tx, goal.tz - cur.tz) < cur.dist * 1e-3 && Math.abs(goal.heading - cur.heading) < 1e-3
+  const still = !fly && Math.abs(level - lift) + Math.abs(extra - over) < cur.dist * 1e-3 && Math.hypot(goal.tx - cur.tx, goal.tz - cur.tz) < cur.dist * 1e-3 && Math.abs(goal.heading - cur.heading) < 1e-3
     && Math.abs(goal.pitch - cur.pitch) < 1e-3 && Math.abs(goal.dist / cur.dist - 1) < 1e-3;
   if (still && moving) emit('camera');
   moving = !still;
