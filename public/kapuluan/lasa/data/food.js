@@ -69,6 +69,7 @@ window.PH_FOOD = {
     "origin": "Batac, Ilocos Norte",
     "hook": "A bright orange, deep-fried rice-flour pocket with papaya, egg and longganisa.",
     "tag": "Regional staple",
+    "wiki": "Batac empanada",
     "what": "The Ilocos empanada has a crisp shell of rice flour dough coloured orange with annatto (atsuete). It is stuffed with grated green papaya, bean sprouts, a hard-boiled egg and chopped Ilocos longganisa, then deep fried. Batac, Ilocos Norte, is the town most tied to it and holds an annual Empanada Festival on June 23.",
     "ingredients": [
      "Rice flour dough with annatto",
@@ -247,6 +248,7 @@ window.PH_FOOD = {
     "origin": "Mountain Province (Bontoc, Sagada)",
     "hook": "Salted, smoked pork that keeps for weeks without a fridge.",
     "tag": "Regional staple",
+    "wiki": "Etag",
     "what": "Etag is pork (sometimes venison or chicken) that is heavily salted and then dried by smoke, air or sun until dark red or brown. It was the answer to keeping meat in a landlocked, pre-refrigeration region. It is eaten as is, steamed and sliced, or added to soups, vegetable dishes and beans. Sagada holds an Etag Festival from January 29 to February 2.",
     "ingredients": [
      "Pork (or venison or chicken)",
@@ -351,6 +353,7 @@ window.PH_FOOD = {
     "origin": "Baguio City, Benguet",
     "hook": "Warm tofu in strawberry syrup with whole berries.",
     "tag": "Regional staple",
+    "wiki": "Strawberry taho",
     "what": "Strawberry taho is Baguio's take on taho, the street snack of silken tofu, syrup and tapioca pearls. Here the syrup is strawberry and whole strawberries go on top, a nod to Baguio's strawberry fame. Ube taho is also sold. The Wikipedia photo is of plain taho.",
     "ingredients": [
      "Silken tofu",
@@ -408,6 +411,7 @@ window.PH_FOOD = {
     "origin": "Tuguegarao, Cagayan",
     "hook": "Fresh miki noodles under sautéed carabeef, with a hot egg broth poured on top.",
     "tag": "Regional staple",
+    "wiki": "Pancit batil patong",
     "what": "A Tuguegarao noodle dish that began as carinderia food in the 1970s. Fresh miki noodles are topped with sautéed carabao beef, vegetables, and often chicharon, liver and lechon karahay, with a fried or raw egg on the side. A beef broth with beaten egg is poured over the noodles at the table. Nearly every barangay in Tuguegarao has a panciteria.",
     "ingredients": [
      "Fresh miki noodles",
@@ -446,6 +450,7 @@ window.PH_FOOD = {
     "origin": "Cabagan, Isabela",
     "hook": "Wok-fried miki in a sweet and salty sauce, topped like a feast.",
     "tag": "Local secret",
+    "wiki": "Pancit Cabagan",
     "what": "Pancit Cabagan is a saucy, not soupy, noodle dish from the town of Cabagan in Isabela. Miki noodles are fried in a wok and served with a sweet-and-salty sauce and a pile of toppings. One local account traces it to a Chinese trader from Amoy who settled in Cabagan and opened a panciteria before the war.",
     "ingredients": [
      "Miki noodles (wheat flour, lye water, egg)",
@@ -482,6 +487,7 @@ window.PH_FOOD = {
     "origin": "Batanes",
     "hook": "Grated banana-trunk heart with minced meat, rolled into balls or served in broth.",
     "tag": "Local secret",
+    "wiki": "Uved",
     "what": "Uved is Ivatan comfort food made from the finely grated inner part of a banana plant trunk, mixed with ground beef or pork and minced fish. It is seasoned with onion, garlic, salt and pepper, then shaped into balls or served loose, with or without broth.",
     "ingredients": [
      "Grated inner banana trunk",
@@ -610,6 +616,7 @@ window.PH_FOOD = {
     "origin": "Pampanga",
     "hook": "Sticky rice paella coloured with turmeric and cooked in coconut milk.",
     "tag": "Regional staple",
+    "wiki": "Bringhe",
     "what": "Bringhe is the Kapampangan take on paella. It uses glutinous rice, which gives a soft, sticky texture, and is coloured with turmeric or annatto instead of saffron. It is cooked in a wide pan, often with chicken and chorizo, and it is a special-occasion dish served at Christmas Eve and fiestas. The Wikipedia page covers paelya, the wider family of Filipino paella dishes.",
     "ingredients": [
      "Glutinous rice",
@@ -818,6 +825,7 @@ window.PH_FOOD = {
     "origin": "Binondo, Manila",
     "hook": "A small, flaky Chinese-Filipino pastry stuffed with mung bean, pork or ube.",
     "tag": "Regional staple",
+    "wiki": "Hopia",
     "what": "Hopia is a two-inch round flaky pastry in the Chinese-Filipino tradition, sold in Binondo's old bakeries. Classic fillings are mongo (mung bean), pork and ube (purple yam). Eng Bee Tin, founded in 1912 on Ongpin in Binondo, says its hopia dates to 1921 and that hopia ube, developed in the 1980s, revived its business. The hopia article on Wikipedia is a plant page, so this dish should use the placeholder.",
     "ingredients": [
      "Wheat flour dough (flaky)",
@@ -1049,6 +1057,7 @@ window.PH_FOOD = {
     "origin": "Lucban, Quezon",
     "hook": "Stir-fried noodles eaten straight off a banana leaf with no utensils.",
     "tag": "Regional staple",
+    "wiki": "Pancit habhab",
     "what": "Pancit habhab is a street noodle dish from Lucban, Quezon. Thin rice noodles are stir-fried with pork, shrimp and vegetables, served on a banana leaf and eaten without utensils. Diners lift the leaf to their mouths and slurp the noodles. Vinegar is often added for tang. No English Wikipedia article was found, so this dish probably needs the placeholder.",
     "ingredients": [
      "Thin rice noodles",
@@ -1135,6 +1144,7 @@ window.PH_FOOD = {
     "origin": "Palawan",
     "hook": "A mangrove shipworm eaten raw, marinated in vinegar.",
     "tag": "Local secret",
+    "wiki": "Tamilok",
     "what": "Tamilok is a shipworm, a shell-less saltwater clam that bores into mangrove wood, harvested from old mangroves in Palawan and also sold in Aklan, Capiz and Sultan Kudarat. It is served marinated in vinegar and garlic, and people compare its taste to oysters. The Wikipedia link goes to the shipworm article, so the photo is likely of the animal.",
     "ingredients": [
      "Tamilok (shipworm)",
@@ -1234,6 +1244,7 @@ window.PH_FOOD = {
     "origin": "Oriental Mindoro",
     "hook": "Sticky rice cooked in lye water, wrapped in banana leaves, eaten with coco jam.",
     "tag": "Regional staple",
+    "wiki": "Suman sa lihiya",
     "what": "Suman sa lihiya is a sticky rice cake wrapped in banana leaves and served with coco jam. A 2025 MIMAROPA Filipino Food Month feature lists it as an Oriental Mindoro specialty. Lihiya is lye water, which gives the rice a firmer chew and a slightly yellow colour.",
     "ingredients": [
      "Glutinous rice",
@@ -1368,6 +1379,7 @@ window.PH_FOOD = {
     "origin": "Bicol region",
     "hook": "Taro-leaf parcels of pork or fish, steamed slowly in coconut milk.",
     "tag": "Regional staple",
+    "wiki": "Pinangat",
     "what": "Pinangat is gabi (taro) leaves wrapped around pork or fish and cooked slowly in coconut milk with peppers and spices. It is the wrapped, steamed cousin of laing, and the Wikipedia page for pinangat covers it with laing and a separate fish dish called pinangat na isda.",
     "ingredients": [
      "Taro leaves",
@@ -1405,6 +1417,7 @@ window.PH_FOOD = {
     "origin": "Bicol region",
     "hook": "Flaked stingray with malunggay in coconut cream.",
     "tag": "Local secret",
+    "wiki": "Kinunot",
     "what": "Kinunot is a Bicolano dish of flaked padi (stingray) cooked with malunggay (moringa) leaves, siling labuyo and coconut cream. Shark, crab or other fish can stand in. It is usually served as an appetizer but works as a main.",
     "ingredients": [
      "Stingray (padi) or shark",
@@ -1811,6 +1824,7 @@ window.PH_FOOD = {
     "local": "Cansi",
     "origin": "Bacolod",
     "tag": "Local secret",
+    "wiki": "Cansi",
     "hook": "Beef shank soup soured with batuan, Bacolod's answer to bulalo.",
     "what": "A sour beef soup flavoured with batuan fruit and slow-cooked beef. It is a Bacolod favourite that most Filipinos outside Negros have not tried.",
     "ingredients": [
@@ -2331,6 +2345,7 @@ window.PH_FOOD = {
     "origin": "Sulu Archipelago and Zamboanga",
     "hook": "Three small skewers of grilled meat in warm peanut sauce.",
     "tag": "Regional staple",
+    "wiki": "Satti",
     "what": "The Filipino version of satay, common in Zamboanga, the Sulu Archipelago and Tawi-Tawi. It is especially associated with Tausug cuisine and is often eaten for breakfast. A serving usually has three small strips of roasted meat on a stick.",
     "ingredients": [
      "Chicken or beef (sometimes pork or liver)",
@@ -2689,6 +2704,7 @@ window.PH_FOOD = {
     "origin": "General Santos City",
     "hook": "Tuna jaw grilled over coals in the country's tuna capital.",
     "tag": "Regional staple",
+    "wiki": "Grilled tuna panga",
     "what": "The jaw of the tuna, grilled until crisp outside and juicy inside. General Santos is called the Tuna Capital of the Philippines and has the country's second-largest daily fish landing after Navotas.",
     "ingredients": [
      "Tuna jaw (panga)",

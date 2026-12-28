@@ -121,6 +121,15 @@ describe('kapuluan photos', () => {
         .map(([title]) => title),
     ).toEqual([]);
   });
+  it('each say what they show when a place has more than one', () => {
+    const box = sandbox();
+    box.load('engine/data/photos.js');
+    type Photo = { more?: { alt?: string }[] };
+    const photos = Object.entries(box.win.PH_PHOTOS as Record<string, Photo>);
+    const bad = photos.filter(([, p]) => p.more?.some((x) => !x.alt));
+    expect(photos.some(([, p]) => p.more)).toBe(true);
+    expect(bad.map(([title]) => title)).toEqual([]);
+  });
   it('have a gallery that loads only when a place needs it', () => {
     expect(scripts).not.toContain('ui/gallery.js');
     expect(page).not.toContain('gallery.css');

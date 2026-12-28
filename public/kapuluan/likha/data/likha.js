@@ -1298,6 +1298,7 @@ window.TOPIC_DATA = [
   "category": "terraces",
   "rank": 4,
   "hook": "An amphitheatre of Ifugao rice terraces in Barangay Batad, Banaue.",
+  "wiki": "Batad Rice Terraces",
   "stat": "UNESCO cluster, 1995",
   "about": "Batad is a terrace cluster in Barangay Batad, Banaue. Its terraces are described as resembling an amphitheatre. The Ifugao people built and maintain them.",
   "facts": [
@@ -1511,6 +1512,7 @@ window.TOPIC_DATA = [
   "category": "terraces",
   "rank": 6,
   "hook": "The Hapao terraces of Hungduan, one of five Ifugao clusters on the UNESCO list.",
+  "wiki": "Hungduan (Hapao) Rice Terraces",
   "stat": "UNESCO cluster, 1995",
   "about": "Hungduan is a municipality of Ifugao and home to the Hapao Rice Terraces. The main crop is tinawon rice. The Ifugao people built and keep the terraces.",
   "facts": [
@@ -2180,6 +2182,7 @@ window.TOPIC_DATA = [
   "category": "terraces",
   "rank": 7,
   "hook": "The Mayoyao central terraces, another of the five UNESCO clusters in Ifugao.",
+  "wiki": "Mayoyao Rice Terraces",
   "stat": "UNESCO cluster, 1995",
   "about": "Mayoyao is a municipality of Ifugao. Its central terrace cluster is one of the five inscribed by UNESCO in 1995. The terraces are built and maintained by the Ifugao.",
   "facts": [
@@ -5288,6 +5291,7 @@ window.TOPIC_DATA = [
   "category": "heritage",
   "rank": 6,
   "hook": "UNESCO calls it the best-preserved planned Spanish colonial town in Asia.",
+  "wiki": "Historic City of Vigan",
   "stat": "UNESCO 1999, 17.25 ha",
   "about": "Vigan was established in the 16th century as a Spanish colonial trading town. Its grid of streets and old houses still stands in Ilocos Sur.",
   "facts": [
@@ -5691,6 +5695,7 @@ window.TOPIC_DATA = [
   "category": "water",
   "rank": 12,
   "hook": "A chain of six power plants on a 36 km river that drains Lake Lanao.",
+  "wiki": "Agus River hydropower cascade",
   "stat": "6 plants, 36.5 km river",
   "about": "The Agus River flows from Lake Lanao at Marawi down to Iligan Bay. Six hydroelectric plants (Agus I, II, IV, V, VI and VII) sit along it, from the lake outlet in Marawi to Maria Cristina Falls in Iligan. The plants are owned by PSALM and operated by NPC.",
   "facts": [
@@ -5750,6 +5755,7 @@ window.TOPIC_DATA = [
   "category": "water",
   "rank": 20,
   "hook": "A waterfall harnessed for power since 1953, near Iligan City.",
+  "wiki": "Agus VI Hydroelectric Plant at Maria Cristina Falls",
   "stat": "Commissioned 1953",
   "about": "Maria Cristina Falls is on the lower Agus River, about 9 km southwest of Iligan City. The Agus VI plant was commissioned there on May 31, 1953, and was authorized by President Elpidio Quirino.",
   "facts": [
@@ -5907,6 +5913,7 @@ window.TOPIC_DATA = [
   "category": "modern",
   "rank": 28,
   "hook": "The tuna landing port behind General Santos, opened in 1999.",
+  "wiki": "General Santos Fish Port Complex",
   "stat": "Opened 1999, 32 ha",
   "about": "The port complex was built with a Japanese yen loan to cut post-harvest losses and raise supplies of fish. Port operations began in 1999. Tuna arrives early each morning for quality checks and sale to local buyers and exporters.",
   "facts": [
