@@ -305,6 +305,20 @@ async function openings(site, key, address, times, shot) {
   };
 }
 
+/* ---- the quiz: plain pages of text, shown when its scripts have run ---- */
+async function quiz(site, key) {
+  const all = [];
+  for (let i = 0; i < 3; i++) {
+    const p = await open(site, SPEEDS[key], 'quiz/index.html');
+    await p.until(`performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd > 0`);
+    await sleep(1000);
+    all.push(await p.run(`performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd`));
+    if (i === 2) all.kb = kb(p.net);
+    await p.close();
+  }
+  return { usable: Math.round(middle(all)), kb: all.kb };
+}
+
 /* ---- a change on an open page: how long until the new map shows, and what it downloads ---- */
 async function changes(site, key) {
   const p = await open(site, SPEEDS[key], 'index.html');
@@ -420,6 +434,7 @@ for (const [name, folder] of sites) {
             Math.min(runs, 3),
           );
       r.changes[key] = await changes(site, key);
+      r.changes[key].quiz = await quiz(site, key);
       console.error(name, key, 'done');
     }
     await looks(site);
