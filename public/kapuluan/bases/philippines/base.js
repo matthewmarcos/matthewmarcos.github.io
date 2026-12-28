@@ -9,7 +9,8 @@ Kapuluan.base({
   "exaggeration": 6,
   "camera": { "start": 2000, "min": 30, "max": 2500 },
   "ground": "regions",
-  "terrain": { "file": "engine/data/terrain.js", "name": "PH_TERRAIN" },
-  "regions": { "file": "engine/data/regions.js", "name": "PH_REGIONS" },
+  "soft": { "file": "engine/data/soft.js", "name": "PH_SOFT" },
+  "terrain": { "file": "engine/data/heights.js", "name": "PH_HEIGHTS" },
+  "regions": { "file": "engine/data/outlines.js", "name": "PH_OUTLINES" },
   "clouds": { "from": 450, "to": 1250, "layers": 1 }
 });

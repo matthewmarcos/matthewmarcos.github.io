@@ -31,7 +31,7 @@ const NORMAL = `
 
 Kapuluan.grounds.photo = async function ({ THREE, scene, camera, base, sky, heights, redraw, renderer, lonX, latZ, MAP_CENTER }) {
 const [first, wide, close] = base.pictures;
-const firstPicture = loadPicture(first);
+const firstPicture = loadPicture(base.soft ? { ...base.soft, part: 'picture' } : first);
 firstPicture.catch(() => {}); // reported below
 const { T, terrain, surfaceY, relief } = await heights;
 const width = T.w * T.cell, depth = T.h * T.cell;
@@ -45,11 +45,12 @@ const own = {
 /* A bitmap decodes outside the main thread. The GPU then has the only copy, because the bitmap of a large picture is 64 MB. */
 async function loadPicture(spec) {
   await Kapuluan.loadScript(spec.file);
-  if (typeof window[spec.name] === 'string') window[spec.name] = new Blob([bytesOf(window[spec.name].split(',')[1])], { type: 'image/webp' }); // smaller than the text
+  const [, type, text] = (spec.part ? window[spec.name][spec.part] : window[spec.name]).split(/[:;,]/).filter((p) => p !== 'base64'), blob = new Blob([bytesOf(text)], { type });
+  if (!spec.part) delete window[spec.name]; // the picture is smaller than its text
   const t = new THREE.Texture();
   t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   t.onUpdate = () => t.image.close();
-  const decode = async () => { t.image = null; t.image = await createImageBitmap(window[spec.name]); t.needsUpdate = true; renderer.initTexture(t); }; // now, because a hidden map is not drawn
+  const decode = async () => { t.image = null; t.image = await createImageBitmap(blob); t.needsUpdate = true; renderer.initTexture(t); }; // now, because a hidden map is not drawn
   const again = () => decode().catch(() => setTimeout(() => redraw.has(again) && again(), 3000));
   await decode(); redraw.add(again);
   t.addEventListener('dispose', () => redraw.delete(again));
@@ -81,7 +82,7 @@ for (let j = 0, k = 0; j < CELLS; j++) for (let i = 0; i < CELLS; i++) {
   const a = j * n + i, b = a + 1, c = a + n, d = c + 1;
   idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d;
 }
-const normals = new THREE.BufferAttribute(up, 4, true), index = new THREE.BufferAttribute(idx, 1);
+const chunks = [], normals = new THREE.BufferAttribute(up, 4, true), index = new THREE.BufferAttribute(idx, 1);
 for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
   const pos = new Float32Array(n * n * 3);
   for (let j = 0, v = 0; j < n; j++) for (let i = 0; i < n; i++, v += 3) {
@@ -92,7 +93,7 @@ for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', normals); geo.setIndex(index);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = mesh.receiveShadow = true;
-  scene.add(mesh);
+  scene.add(mesh); chunks.push(geo.attributes.position);
 }
 { // haze outside the map
   const m = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -105,11 +106,24 @@ for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
 renderer.compile(scene, camera); // the graphics driver makes the shaders while the picture still loads
 sky.still(); // the land does not move, so one shadow picture for each position of the sun is enough
 own.uWide.value = await firstPicture;
-const sharpen = later(wide, (t) => { own.uWide.value.dispose(); own.uWide.value = t; });
+const replace = (t) => { own.uWide.value.dispose(); own.uWide.value = t; };
+const addFirst = base.soft ? later(first, (t) => (own.uWide.value.image?.width > first.w ? t.dispose() : replace(t))) : () => {};
+const addWide = later(wide, replace);
 const addClose = close && later(close, (t) => { own.uClose.value = t; own.uCloseOn.value = 1; });
 return {
+  /* The sharp heights are in place. */
+  async sharpen(idle) {
+    own.uRelief.value.remake();
+    for (const at of chunks) {
+      await idle();
+      for (let v = 0; v < at.array.length; v += 3) at.array[v + 1] = surfaceY(at.array[v], at.array[v + 2]);
+      at.needsUpdate = true;
+    }
+    sky.still();
+  },
   update(cur) {
-    sharpen();
+    addFirst();
+    if (!base.soft || cur.dist < 0.8 * base.camera.start * base.unitsPerKm) addWide(); // from the start distance the first picture is as sharp as the screen
     if (close && cur.dist < 1100) addClose(); // a person who stays far away never downloads it
   },
 };

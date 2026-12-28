@@ -9,7 +9,8 @@ Kapuluan.base({
   "exaggeration": 2.5,
   "camera": { "start": 150, "min": 12, "max": 210, "closeUp": 0.4, "home": { "tx": 0, "tz": -20, "pitch": 0.96 } },
   "ground": "photo",
-  "terrain": { "file": "bases/metro-manila/terrain.js", "name": "MANILA_TERRAIN", "w": 1536, "h": 1536 },
+  "soft": { "file": "bases/metro-manila/soft.js", "name": "MANILA_SOFT", "picture": { "w": 1024, "h": 1024, "quality": 45 } },
+  "terrain": { "file": "bases/metro-manila/heights.js", "name": "MANILA_HEIGHTS", "w": 1536, "h": 1536 },
   "pictures": [
     { "file": "bases/metro-manila/first.js", "name": "MANILA_FIRST", "w": 2048, "h": 2048, "quality": 60 },
     { "file": "bases/metro-manila/ground.js", "name": "MANILA_GROUND", "w": 4096, "h": 4096, "quality": 72, "late": true },

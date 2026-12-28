@@ -61,29 +61,21 @@ function bytesOf(base64) {
 }
 /* Read a terrain file (see tools/kapuluan/README.md): heights in metres, then a second plane at full or half size.
    The ground kind says what the second plane is: sea depth for "regions", water for "photo". */
-async function decodeTerrain(T) {
-  const n = T.w * T.h, raw = new Uint8Array(await new Response(new Blob([bytesOf(T.data)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
-  const second = raw.subarray(2 * n);
-  return {
-    elev: addSteps(new Uint16Array(n), T.w, (i) => (raw[i] << 8) + raw[n + i]),
-    plane: addSteps(new Uint8Array(second.length), second.length < n ? T.w / 2 : T.w, (i) => second[i]),
-  };
+function decodeTerrain(T) {
+  const { reader, field, mask } = Kapuluan.unpack, bit = reader(bytesOf(T.data));
+  const elev = field(bit, T.w, T.h, T.step, new Uint16Array(T.w * T.h), T.maxLand);
+  if (T.sea) return { elev, plane: field(bit, T.w / 2, T.h / 2, T.sea, new Uint8Array(T.w * T.h / 4), 255) };
+  const plane = mask(bit, T.w, new Uint8Array(T.w * T.h));
+  for (let i = 0; i < plane.length; i++) if (plane[i]) plane[i] = 255;
+  return { elev, plane };
 }
-/* Each value is a step from left + up - corner, so the value minus the one above it is the sum of the steps in its row so far.
-   Steps are folded: 0, -1, 1, -2, 2... are 0, 1, 2, 3, 4... */
-function addSteps(out, w, step) {
-  for (let i = 0, row = 0; i < out.length; i++) {
-    if (i % w === 0) row = 0;
-    const s = step(i);
-    row += (s >>> 1) ^ -(s & 1);
-    out[i] = i < w ? row : row + out[i - w];
-  }
-  return out;
-}
-/* A region file keeps each ring as steps of 0.01 units: x, z, x, z... */
-function readRing(steps) {
-  let x = 0, z = 0;
-  return steps.map((d, k) => (k % 2 ? z += d : x += d) / 100);
+/* Read a region file: the regions with their rings as [x, z, x, z...] in world units. */
+function decodeRegions(R) {
+  const { reader, number, ring } = Kapuluan.unpack, bit = reader(bytesOf(R.data));
+  return R.list.map((r) => ({ ...r, rings: Array.from({ length: number(bit, 12240) }, () => {
+    let x = 0, z = 0;
+    return ring(bit).map((d, k) => (k % 2 ? z += d : x += d) * R.grid / 100);
+  }) }));
 }
 /* true when the point is inside a ring [x, z, x, z...] */
 function inside(ring, x, z) {
@@ -146,6 +138,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, readRing, inside, bytesOf, decodeTerrain, heightReader, layoutLabels, plain, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, inside, bytesOf, decodeTerrain, decodeRegions, heightReader, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();

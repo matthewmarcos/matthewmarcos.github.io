@@ -2,7 +2,7 @@
    Used by the Philippines. The "regions" mode needs this ground, because it lifts and tints one region at a time. */
 (function () {
 'use strict';
-const { WAVES_GLSL, RELIEF_NORMAL_GLSL, refine, readRing } = Kapuluan.kit;
+const { WAVES_GLSL, RELIEF_NORMAL_GLSL, refine, decodeRegions } = Kapuluan.kit;
 const PALETTE = ['#c98e50', '#b8793f', '#d6a062', '#a96a3b', '#cba46b', '#b5834a', '#d09852', '#a8703f', '#d9aa72', '#bd8a55',
   '#c4753f', '#b0803f', '#dcb078', '#a77a4a', '#c98e5a', '#b9824f', '#d4a05f', '#be7f48'];
 const CREAM = '#f7ecd0';
@@ -97,9 +97,9 @@ function landUniforms(base) {
   return { uBase: { value: base }, uLow: mix('#a0a456', 0.5), uMid: mix('#4d6a32', 0.7), uHi: mix('#7b6a4c', 0.7), uPeak: mix('#d8ccb0', 1), uRock: mix('#8a7a62', 1) };
 }
 
-await Kapuluan.loadScript(base.regions.file);
-window[base.regions.name].forEach((r, i) => {
-  const rings = r.polys.map(readRing), areas = rings.map((p) => Math.abs(signedArea(p))), total = areas.reduce((s, a) => s + a, 0);
+await Kapuluan.loadScript((base.soft || base.regions).file);
+decodeRegions(base.soft ? window[base.soft.name].regions : window[base.regions.name]).forEach((r, i) => {
+  const { rings } = r, areas = rings.map((p) => Math.abs(signedArea(p))), total = areas.reduce((s, a) => s + a, 0);
   let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
   rings.filter((p, k) => areas[k] > total * 0.03).forEach((p) => {
     for (let k = 0; k < p.length; k += 2) { minX = Math.min(minX, p[k]); maxX = Math.max(maxX, p[k]); minZ = Math.min(minZ, p[k + 1]); maxZ = Math.max(maxZ, p[k + 1]); }
@@ -119,7 +119,7 @@ window[base.regions.name].forEach((r, i) => {
   const lmat = new THREE.LineBasicMaterial({ color: CREAM, transparent: true });
   mesh.add(new THREE.LineSegments(new THREE.BufferGeometry(), lmat));
   scene.add(mesh);
-  const obj = { ...r, rings, i, mesh, mat, lmat, base: base0, hover: 0, sel: 0, area: total,
+  const obj = { ...r, i, mesh, mat, lmat, base: base0, hover: 0, sel: 0, area: total,
     frame: { cx: (minX + maxX) / 2, cz: (minZ + maxZ) / 2, w: maxX - minX, h: maxZ - minZ } };
   regions.push(obj); byId[r.id] = obj;
 });
@@ -136,6 +136,20 @@ regions.forEach((r, i) => { r.labelY = surfaceY(r.label[0], r.label[1]); raiseLa
 let lifted = NaN;
 return {
   regions, byId,
+  /* The sharp heights are in place. Cut the land again along the sharp coasts, one region at a time, so that the map does not stop. */
+  async sharpen(idle) {
+    depths.needsUpdate = true; sky.U.uRelief.value.remake();
+    const sharp = decodeRegions(window[base.regions.name]);
+    for (const r of regions) {
+      await idle();
+      const { rings } = sharp.find((s) => s.id === r.id);
+      r.mesh.geometry.dispose(); r.mesh.children[0].geometry.dispose();
+      raiseLand(r.mesh, cutLand(r.mesh, rings), surfaceY);
+      r.mesh.geometry.computeBoundingSphere(); r.mesh.children[0].geometry.computeBoundingSphere();
+      r.rings = rings; r.labelY = surfaceY(...r.label);
+    }
+    sky.still();
+  },
   /* The shadows are half of the work of a picture, so draw them again only while a region moves up or down. */
   update() {
     let now = 0;
