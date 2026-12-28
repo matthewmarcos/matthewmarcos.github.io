@@ -2,7 +2,7 @@
      node tools/kapuluan/build_hikes.mjs                         read tools/kapuluan/hikes, write public/kapuluan
      node tools/kapuluan/build_hikes.mjs --from DIR --out DIR    for a preview with other data
    It checks each record first and stops at a fault: a wrong source number, a place outside the country, a gap in the ranks.
-   It writes no fact of its own. See README.md, "Change the hikes". */
+   It writes no fact of its own. It also prints notes: things that are correct, but that a person must look at. See README.md, "Change the hikes". */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,6 +64,14 @@ const core = (s) =>
 
 const faults = [];
 const fault = (id, text) => faults.push(`${id}: ${text}`);
+const notes = [];
+const isWeb = (v) => /^https?:\/\/[^\s"<>]+$/.test(v || '');
+/* the region that the text names first */
+const regionOf = (text) =>
+  REGIONS.map((r) => [(text || '').search(r[3]), r])
+    .filter(([at]) => at >= 0)
+    .sort((a, b) => a[0] - b[0])[0]?.[1];
+const LISTS_OF_SOURCES = ['aboutSources', 'daysSources', 'difficultySources', 'statsSources'];
 
 /* ---- checks ---- */
 function check(r, i) {
@@ -74,8 +82,10 @@ function check(r, i) {
     if (!r[k] || !String(r[k]).trim()) fault(id, `no ${k}`);
   if (!(r.lat > 4.5 && r.lat < 21.2 && r.lon > 116.9 && r.lon < 126.7))
     fault(id, `the place ${r.lat}, ${r.lon} is outside the map`);
-  if (!REGIONS.some(([, , , re]) => re.test(r.region || '')))
-    fault(id, `unknown region "${r.region}"`);
+  if (!regionOf(r.region)) fault(id, `unknown region "${r.region}"`);
+  for (const k of ['elevation_m', 'length_km', 'climb_m', 'hours'])
+    if (r[k] != null && !(typeof r[k] === 'number' && r[k] > 0))
+      fault(id, `${k} is ${JSON.stringify(r[k])}, not a number`);
   if (!STATES.includes(r.status?.state)) fault(id, `unknown status "${r.status?.state}"`);
   const n = r.difficulty?.pinoyMountaineer;
   if (n != null && !(Number.isInteger(n) && n >= 1 && n <= 9))
@@ -88,11 +98,9 @@ function check(r, i) {
     fault(id, `the days ${min} to ${max} are wrong`);
   if (!Array.isArray(r.sources) || !r.sources.length) fault(id, 'no sources');
   for (const [k, s] of (r.sources || []).entries())
-    if (!s.title || !/^https?:\/\/[^\s"<>]+$/.test(s.url || ''))
-      fault(id, `source ${k} has no title or no web address`);
+    if (!s.title || !isWeb(s.url)) fault(id, `source ${k} has no title or no web address`);
   for (const o of r.organizers || [])
-    if (o.url && !/^https?:\/\/[^\s"<>]+$/.test(o.url))
-      fault(id, `organizer ${o.name} has a wrong address`);
+    if (o.url && !isWeb(o.url)) fault(id, `organizer ${o.name} has a wrong address`);
   const cited = [
     r.status,
     r.contact,
@@ -104,11 +112,33 @@ function check(r, i) {
   for (const c of cited)
     if (c && c.source != null && !(r.sources || [])[c.source])
       fault(id, `source ${c.source} does not exist`);
+  for (const k of LISTS_OF_SOURCES)
+    for (const s of r[k] || [])
+      if (!r.sources[s]) fault(id, `${k} names source ${s}, which does not exist`);
+  for (const [k, rows] of Object.entries({
+    status: [r.status],
+    rules: r.rules,
+    fees: r.fees,
+    warnings: r.warnings,
+  }))
+    for (const c of rows || []) {
+      if (c?.text && c.source == null)
+        notes.push(`${id}: no source for ${k}: "${c.text.slice(0, 60)}"`);
+      if (c?.asOf && !isDate(c.asOf))
+        fault(id, `the date "${c.asOf}" of ${k} is not like 2026-12-29`);
+    }
 }
 
 const { hikes, organizers, apps, ranking } = Object.fromEntries(
   ['hikes', 'organizers', 'apps', 'ranking'].map((n) => [n, read(n + '.json')]),
 );
+for (const [name, f, rows] of [
+  ['organizers', organizers, organizers.organizers],
+  ['apps', apps, apps.apps],
+  ['ranking', ranking, []],
+])
+  for (const x of [...rows, ...(f.sources || []), ...(f.howToCheck?.officialLinks || [])])
+    if (x.url && !isWeb(x.url)) fault(name, `wrong address ${x.url}`);
 const records = (Array.isArray(hikes) ? hikes : hikes.hikes)
   .slice()
   .sort((a, b) => a.rank - b.rank);
@@ -120,6 +150,10 @@ for (const key of ['id', 'name']) {
   const seen = new Set();
   for (const r of records)
     seen.has(r[key]) ? fault(r.id, `the ${key} is there two times`) : seen.add(r[key]);
+}
+if (faults.length) {
+  console.error(`${faults.length} faults:\n` + faults.join('\n'));
+  process.exit(1);
 }
 
 /* ---- links to what Kapuluan has already: photos, and trails with a line on a regional map ---- */
@@ -151,9 +185,11 @@ const drop = (o) =>
 const list = (v) => (v || []).filter(Boolean);
 const text = (rows) => list(rows).filter((x) => x.text);
 
+/* the first sentence, for one line in the list */
+const first = (t) => (t || '').match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? t;
+
 const short = records.map((r) => {
-  const [regionId, region, island, , regionAlso] =
-    REGIONS.find(([, , , re]) => re.test(r.region)) || [];
+  const [region, island, , regionAlso] = regionOf(r.region).slice(1);
   const wiki = [r.name, ...list(r.aka)].map((n) => photoOf.get(core(n))).find((k) => photos[k]);
   const rating = r.difficulty?.pinoyMountaineer ?? null;
   return {
@@ -163,7 +199,6 @@ const short = records.map((r) => {
     aka: list(r.aka),
     island,
     region,
-    regionId,
     regionAlso,
     provinces: list(r.provinces),
     towns: list(r.towns),
@@ -173,7 +208,8 @@ const short = records.map((r) => {
     hook: r.summary,
     days: r.days?.min ? [r.days.min, r.days.max] : null,
     rating,
-    status: r.status?.state,
+    status: r.status.state,
+    ...(r.status.state === 'closed' && { note: first(r.status.text) }),
     category: rating == null ? 'none' : rating < 4 ? 'low' : rating < 7 ? 'mid' : 'high',
     ...(wiki && { wiki }),
     ...(trailOf(r) && { trail: trailOf(r) }),
@@ -187,17 +223,16 @@ function runners(r, sources) {
     names = new Set(have.map((o) => core(o.name)));
   const more = orgRows
     .filter((o) => list(o.hikesSeen).includes(r.id) && !names.has(core(o.name)))
-    .map((o) => {
-      const s = organizers.sources[list(o.sources)[0]];
-      let source = s ? sources.findIndex((x) => x.url === s.url) : null;
-      if (source === -1) source = sources.push(s) - 1;
-      return {
-        name: o.name,
-        url: o.url,
-        text: o.kind ? o.kind[0].toUpperCase() + o.kind.slice(1) + '.' : '',
-        source,
-      };
-    });
+    .map((o) => ({
+      name: o.name,
+      url: o.url,
+      text: o.kind ? o.kind[0].toUpperCase() + o.kind.slice(1) + '.' : '',
+      sources: (o.sources || []).map((i) => {
+        const s = organizers.sources[i];
+        const at = sources.findIndex((x) => x.url === s.url);
+        return at >= 0 ? at : sources.push(s) - 1;
+      }),
+    }));
   return [...have, ...more];
 }
 const long = (r) => {
@@ -207,8 +242,18 @@ const long = (r) => {
   const orgs = runners(r, sources);
   return drop({
     about: r.about,
-    days: drop({ text: r.days?.text }),
-    difficulty: drop({ text: r.difficulty?.text, class: r.difficulty?.class }),
+    aboutSources: r.aboutSources,
+    daysText: r.days?.text,
+    daysSources: r.daysSources,
+    difficulty: drop({
+      text: r.difficulty?.text,
+      class: r.difficulty?.class,
+      by: r.difficulty?.by,
+    }),
+    difficultySources:
+      r.difficultySources ?? (r.difficulty?.source != null ? [r.difficulty.source] : null),
+    statsText: r.statsText,
+    statsSources: r.statsSources,
     length_km: r.length_km,
     climb_m: r.climb_m,
     hours: r.hours,
@@ -270,7 +315,7 @@ function guide() {
       ...rankingSections(add),
       {
         title: 'The difficulty rating',
-        text: 'The number is the difficulty that Pinoy Mountaineer gives, from 1 (easy) to 9 (very hard). The colours on the map show it in three groups: 1 to 3, 4 to 6, and 7 to 9.\n\nIf we found no published rating, the list says "No rating". We do not give a number of our own.',
+        text: 'The number says how hard a hike is, from 1 (easy) to 9 (very hard). The page of each hike says who gave the number, with the source. The colours on the map show it in three groups: 1 to 3, 4 to 6, and 7 to 9.\n\nIf we found no published rating, the list says "No rating". We do not give a number of our own.',
       },
       {
         title: 'Who runs climbs',
@@ -283,6 +328,7 @@ function guide() {
             line('Area', o.area),
             line('Kind', o.kind),
             line('Accreditation', o.accreditation),
+            line('Seen on its pages', o.asOf && month(o.asOf).slice(2, -1)),
             ...list(o.prices).map((p) =>
               line('Price', p.text + month(p.asOf), refs(organizers.sources, p.source)),
             ),
@@ -297,6 +343,10 @@ function guide() {
           text: s.text,
           source: add(organizers.sources, s.source),
         })),
+      },
+      list(how?.officialLinks).length && {
+        title: 'Official list of tour companies',
+        cards: how.officialLinks.map((l) => ({ name: l.text, url: l.url })),
       },
       list(organizers.clubs).length && {
         title: 'Clubs that teach',
@@ -346,11 +396,6 @@ function rankingSections(add) {
   ]);
 }
 
-if (faults.length) {
-  console.error(`${faults.length} faults:\n` + faults.join('\n'));
-  process.exit(1);
-}
-
 const F = readBands();
 function readBands() {
   const window = {};
@@ -389,3 +434,8 @@ const count = (k) => short.filter((h) => h[k]).length;
 console.log(
   `${records.length} hikes. ${count('wiki')} have a photo, ${count('trail')} have a trail line, ${short.filter((h) => h.rating == null).length} have no rating.`,
 );
+for (const o of orgRows)
+  for (const id of list(o.hikesSeen))
+    if (!records.some((r) => r.id === id))
+      notes.push(`organizers: ${o.name} names ${id}, which is not in the list`);
+if (notes.length) console.log(`${notes.length} notes:\n` + notes.join('\n'));

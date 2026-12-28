@@ -12,7 +12,6 @@ type Hike = {
   aka: string[];
   island: string;
   region: string;
-  regionId: string;
   regionAlso: string;
   provinces: string[];
   towns: string[];
@@ -23,7 +22,7 @@ type Hike = {
   category: string;
   trail?: { to: string };
 };
-type Want = { q: string; where: string; days: string[]; rating: string[]; status: string[] };
+type Want = { q: string; days: string[]; rating: string[]; status: string[] };
 type Finder = {
   find(w: Want): Hike[];
   counts(w: Want, key: string): Record<string, number>;
@@ -67,7 +66,6 @@ const hike = (rank: number, name: string, more: Partial<Hike>): Hike => ({
   aka: [],
   island: 'luzon',
   region: 'Cordillera',
-  regionId: 'car',
   regionAlso: 'CAR',
   provinces: ['Benguet'],
   towns: [],
@@ -84,7 +82,6 @@ const HIKES = [
   hike(3, 'Mount Benguetan', {
     provinces: ['Sorsogon'],
     region: 'Bicol Region',
-    regionId: 'bicol',
     regionAlso: 'Region 5',
   }),
   hike(4, 'Dalisay Peak', { aka: ['Mount Karikit'], rating: null, category: 'none', days: null }),
@@ -113,6 +110,11 @@ describe('hikes search', () => {
     expect(ranks({ q: 'aluna benguet' })).toEqual([1]);
     expect(ranks({ q: 'aluna sorsogon' })).toEqual([]);
   });
+  it('does not need a word such as "hikes in", and keeps numbers whole', () => {
+    expect(ranks({ q: 'hikes in sorsogon' })).toEqual([3]);
+    expect(ranks({ q: 'region 5' })).toEqual([3]);
+    expect(ranks({ q: 'region 1' })).toEqual([]);
+  });
   it('forgives one typing error, but only when nothing fits exactly', () => {
     expect(ranks({ q: 'alnua' })).toEqual([1]);
     expect(ranks({ q: 'dalisey' })).toEqual([4]);
@@ -130,8 +132,6 @@ describe('hikes filters', () => {
     expect(ranks({ days: ['2'] })).toEqual([1]);
     expect(ranks({ days: ['3'] })).toEqual([1]);
     expect(ranks({ days: ['1'] })).toEqual([2, 3]);
-    expect(ranks({ where: 'p:Sorsogon' })).toEqual([3]);
-    expect(ranks({ where: 'luzon' })).toEqual([1, 2, 3, 4]);
   });
   it('counts what each value would give', () => {
     const want = { ...F.none(), rating: ['8'], status: ['open'] };
@@ -144,7 +144,6 @@ describe('hikes filters', () => {
   it('writes the address and reads it back, and ignores values that do not exist', () => {
     const want = {
       q: 'Peñablanca',
-      where: 'p:Ifugao',
       days: ['1', '3'],
       rating: ['7', 'none'],
       status: ['open'],
@@ -163,9 +162,10 @@ describe('hikes data', () => {
   hikes.forEach((h) => run(`akyat/data/hikes/${h.id}.js`));
   run('akyat/data/guide.js');
 
-  it('has 100 hikes with the ranks 1 to 100, and one page for each', () => {
-    expect(hikes.map((h) => h.rank)).toEqual(Array.from({ length: 100 }, (_, i) => i + 1));
-    expect(readdirSync(resolve(root, 'akyat/data/hikes')).length).toBe(100);
+  it('has ranks with no gap, and one page for each hike', () => {
+    expect(hikes.length).toBeGreaterThan(0);
+    expect(hikes.map((h) => h.rank)).toEqual(hikes.map((_, i) => i + 1));
+    expect(readdirSync(resolve(root, 'akyat/data/hikes')).length).toBe(hikes.length);
     expect(Object.keys(texts).sort()).toEqual(hikes.map((h) => h.id).sort());
   });
   it('has no invented test data', () => {

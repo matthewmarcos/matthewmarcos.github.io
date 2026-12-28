@@ -213,6 +213,7 @@ grip.addEventListener('keydown', (e) => {
 });
 on('panel', (at) => { if (sheet.phone) sheet.go(at); });   // a page can ask for more space
 panelBody.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });   // arrows and Space scroll the page, not the map
+on('select', (d) => { const o = overlayOf(Kapuluan.state.overlay); if (o) document.title = d ? `${d.name}: ${o.title}` : `${o.title}: ${o.subtitle}`; });
 on('select', (d) => { if (d && document.activeElement === $('#view')) found.textContent = `${d.name}. Details are open.`; });
 
 /* ---- timeline ---- */

@@ -1,7 +1,6 @@
 /* Mode "hikes": the ranked list, its search and filters, and the page of a hike. Colours come from ui/tokens.css. */
 .h-list, .h-page { --pad: 18px; font-size: var(--type-size-base); }
 #sb-body:has(> .h-list) { padding-top: 0; }
-#sb-body .k-icon { width: 1.25rem; height: 1.25rem; }
 .h-head { padding-top: var(--space-4); }
 .h-head p { margin: 0 0 var(--space-2); color: var(--color-ink-muted); }
 .h-list a:not(.card), .h-page a:not(.h-go, .h-cite) { color: var(--color-accent-ink); }
@@ -15,20 +14,9 @@
 .h-search input::placeholder { color: var(--color-ink-muted); opacity: 1; }
 .h-search input::-webkit-search-cancel-button { display: none; }
 .h-search input:focus { border-color: var(--color-accent-ink); box-shadow: 0 0 0 1px var(--color-accent-ink); }
-#sidebar .h-search input:focus-visible { outline: none; }
+#sidebar .h-search input:focus-visible { outline: 2px solid transparent; }   /* shows in high contrast mode */
 .h-clear { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: var(--size-target-lg); height: var(--size-target-lg); padding: 0; border: 0; background: none; color: var(--color-ink-muted); cursor: pointer; }
-.h-clear[hidden], .h-start[hidden], .h-none[hidden], .h-reset[hidden], .h-plain[hidden], .h-rows[hidden] { display: none; }
-.h-start { position: absolute; z-index: 1; top: calc(100% + var(--space-1)); left: 0; right: 0; padding: var(--space-2) var(--space-3) var(--space-3); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-bg); box-shadow: var(--shadow-lg); }
-.h-start-head { display: flex; align-items: center; justify-content: space-between; min-height: 2rem; font-size: var(--type-size-sm); color: var(--color-ink-muted); }
-.h-start button:not(.h-chip) { display: flex; align-items: center; gap: var(--space-2); min-width: var(--size-target); min-height: var(--size-target); padding: 0 var(--space-1); border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.h-start-head button { justify-content: flex-end; color: var(--color-accent-ink) !important; font-weight: var(--type-weight-semibold) !important; }
-.h-start ul { margin: 0; padding: 0; list-style: none; }
-.h-start li { display: flex; }
-.h-start li button:first-child { flex: 1; min-width: 0; text-align: start; }
-.h-start li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.h-start li button:last-child { flex: none; justify-content: center; }
-.h-start li .k-icon { color: var(--color-ink-muted); }
-.h-starts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.h-clear[hidden], .h-none[hidden], .h-reset[hidden], .h-plain[hidden], .h-rows[hidden] { display: none; }
 
 .h-chips { display: flex; gap: var(--space-2); margin: 0 calc(-1 * var(--pad)); padding: var(--space-3) var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x;
   -webkit-mask: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
@@ -45,7 +33,7 @@
 /* ---- the ranked rows ---- */
 .h-count { min-height: 1.35rem; margin: var(--space-3) 0 var(--space-1); font-size: var(--type-size-sm); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
 .h-rows { margin: 0 calc(-1 * var(--space-2)); padding: 0; list-style: none; }
-.h-rows li { border-bottom: var(--border-width) solid var(--color-line); content-visibility: auto; contain-intrinsic-size: auto 5.75rem; }
+.h-rows li { border-bottom: var(--border-width) solid var(--color-line); }
 .card.h-row { display: grid; grid-template-columns: 2.75rem 1fr; gap: var(--space-2); padding: var(--space-3) var(--space-2); border: 0; border-radius: var(--radius-md); background: none; color: inherit; text-decoration: none; transition: none; scroll-margin-top: 8rem; }
 .card.h-row:hover { transform: none; box-shadow: none; }
 .card.h-row:active, .card.h-row.over { background: var(--color-accent-soft); }
@@ -55,6 +43,7 @@
 .h-text > b { display: block; font: var(--type-weight-bold) var(--type-size-md) / 1.3 var(--type-font-serif); }
 .h-text > small { display: block; font-size: var(--type-size-sm); color: var(--color-ink-muted); }
 .h-text mark { background: none; color: inherit; font-weight: var(--type-weight-bold); text-decoration: underline 2px var(--color-accent); text-underline-offset: 3px; }
+.h-note { margin-top: 2px; }
 .h-facts { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); margin-top: var(--space-1); font-size: var(--type-size-sm); font-variant-numeric: tabular-nums; }
 .h-badge { display: inline-flex; align-items: center; gap: 4px; height: 1.375rem; padding: 0 6px; border: var(--border-width) solid transparent; border-radius: 6px; font-size: var(--type-size-xs); font-weight: var(--type-weight-semibold); white-space: nowrap; color: var(--color-ink-muted); }
 #sb-body .h-badge .k-icon { width: 0.875rem; height: 0.875rem; stroke-width: 2.25; }
@@ -77,7 +66,6 @@
 .h-dialog .k-dialog-body { padding-bottom: var(--space-4); }
 .h-dialog fieldset { min-width: 0; margin: var(--space-4) 0 0; padding: 0; border: 0; }
 .h-dialog legend { margin-bottom: var(--space-2); padding: 0; font-size: var(--type-size-sm); font-weight: var(--type-weight-semibold); color: var(--color-ink-muted); }
-.h-dialog select { width: 100%; height: var(--size-target-lg); padding: 0 var(--space-3); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-ink); font: var(--type-size-input) / 1.3 var(--type-font-sans); }
 .h-option { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); border-radius: var(--radius-sm); cursor: pointer; }
 .h-option input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--color-accent-ink); }
 .h-option span { flex: 1; display: flex; align-items: center; gap: var(--space-2); }
@@ -97,7 +85,6 @@
 .h-dialog-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-4) calc(var(--space-3) + var(--k-safe-b)); border-top: var(--border-width) solid var(--color-line); }
 .h-dialog-foot .k-action { min-width: 11rem; font-variant-numeric: tabular-nums; }
 .h-dialog-foot p { order: -1; flex: 1 1 100%; margin: 0; color: var(--color-bad); }
-.h-dialog-foot p:empty { display: none; }
 
 /* ---- the page of a hike ---- */
 .h-page h1 { overflow-wrap: anywhere; }
@@ -117,10 +104,12 @@
 .h-status.closed > .k-icon, .h-status.closed h2 { color: var(--color-bad); }
 .h-status.closed small { color: var(--color-ink); }
 .h-info { margin: 0; }
-.h-info > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-top: var(--border-width) solid var(--color-line); }
-.h-info dt { color: var(--color-ink-muted); }
-.h-info dd { margin: 0; font-variant-numeric: tabular-nums; }
+.h-info > div { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); padding: var(--space-2) 0; border-top: var(--border-width) solid var(--color-line); }
+.h-info dt { flex: 0 0 6.5rem; color: var(--color-ink-muted); }
+.h-info dd { flex: 1 1 11rem; min-width: 0;   /* below the name when the text is large */ margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .h-info small { display: block; font-size: var(--type-size-sm); color: var(--color-ink-muted); }
+.h-page .block .h-from { margin-top: var(--space-2); font-size: var(--type-size-sm); color: var(--color-ink-muted); }
+.h-page .h-rest[aria-busy="true"] { min-height: 70vh; }   /* the buttons below wait in their place */
 .h-unknown { color: var(--color-ink-muted); }
 .h-meter { display: inline-flex; gap: 2px; margin-inline-start: var(--space-2); vertical-align: middle; }
 .h-meter i { width: 7px; height: 12px; border: 1px solid var(--color-line-strong); border-radius: 2px; }
@@ -173,10 +162,12 @@
 @media (min-width: 760px) {
   .k-listsearch #k-search-open { display: flex; flex: 1 1 100%; justify-content: flex-start; gap: var(--space-2); height: var(--size-target); padding: 0 var(--space-3); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-ink-muted); box-shadow: var(--shadow-md); font-size: var(--type-size-input); }
   .k-listsearch #k-search-open span { position: static; width: auto; height: auto; clip-path: none; }
-  .k-listsearch.sb-open #k-search-open { display: none; }
+  .k-listsearch.sb-open #k-search-open { visibility: hidden; }
 }
+/* the keyboard of a phone leaves little space: the title moves up and the filters wait */
+@media (max-width: 759px) { .h-list.typing { min-height: calc(100% + 10rem); } .typing .h-chips { visibility: hidden; height: var(--space-2); padding-block: 0; } }
 @media (hover: hover) {
-  .card.h-row:hover, .h-chip:hover, .h-plain:hover, .h-option:hover, .card.h-step:hover, .h-start button:hover { background: var(--color-accent-soft); }
+  .card.h-row:hover, .h-chip:hover, .h-plain:hover, .h-option:hover, .card.h-step:hover { background: var(--color-accent-soft); }
   .h-cite:hover { background: var(--color-accent-soft); }
 }
 @media (prefers-reduced-motion: reduce) { .h-bones::after, .h-in { animation: none; } .h-bars i { transition: none; } }

@@ -5,9 +5,9 @@
      F.counts(want, key)     how many hikes each value of one filter would give, with the other filters as they are
      F.loosen(want)          when nothing fits: the one filter whose removal gives the most hikes, or null
      F.nearest(q)            a name that is close to the text, or null
-     Finder.read(query), Finder.write(want)   the part of the address after "?"
+     Kapuluan.hikeFinder.read(query), .write(want)   the part of the address after "?"
 
-   want = { q: 'text', where: '' | 'luzon' | region id | 'p:Province', days: ['1'], rating: ['7'], status: ['open'] }
+   want = { q: 'text', days: ['1'], rating: ['7'], status: ['open'] }
    Values of one filter add up (1 day or 2 days). Different filters must all fit. An empty filter lets all hikes pass. */
 (function () {
 'use strict';
@@ -27,11 +27,10 @@ const STATUS = [['open', 'Open'], ['limited', 'Limited'], ['unclear', 'Ask first
 const LISTS = { days: DAYS.map(([v]) => v), rating: RATINGS, status: STATUS.map(([v]) => v) };
 
 const ratingOf = (h) => (h.rating == null ? 'none' : String(h.rating));
-const bandOf = (h) => BANDS.find((b) => b.ratings.includes(ratingOf(h)));
 const daysOf = (h) => DAYS.map(([v]) => v).filter((v) => h.days && (v === '3' ? h.days[1] >= 3 : h.days[0] <= +v && h.days[1] >= +v));
 
-/* "mt" and "mount" say nothing about which mountain, so they count only when they stand alone */
-const FILLER = new Set(['mt', 'mount', 'mountain', 'bundok']);
+/* these say nothing about which hike, so they count only when nothing else is there */
+const FILLER = new Set(['mt', 'mount', 'mountain', 'mountains', 'bundok', 'hike', 'hikes', 'hiking', 'trail', 'trails', 'in', 'near', 'the', 'of']);
 function words(q) {
   const all = plain(q).split(/[^a-z0-9]+/).filter(Boolean), real = all.filter((w) => !FILLER.has(w));
   return real.length ? real : all.map((w) => (w === 'mt' ? 'mount' : w));
@@ -50,8 +49,8 @@ function typos(a, b, max) {
   }
   return Math.min(one[b.length], max + 1);
 }
-/* 0: a word starts with it. 1: it is inside a word. 9: it is not there. */
-const inText = (text, w) => (text.startsWith(w) || text.includes(' ' + w) ? 0 : text.includes(w) ? 1 : 9);
+/* 0: a word starts with it. 1: it is inside a word. 9: it is not there. A number must be the whole word: 1 is not 10. */
+const inText = (text, w) => (/^\d+$/.test(w) ? (` ${text} `.includes(` ${w} `) ? 0 : 9) : text.startsWith(w) || text.includes(' ' + w) ? 0 : text.includes(w) ? 1 : 9);
 const flat = (...parts) => plain(parts.flat().filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g, ' ').trim();
 
 function hikeFinder(items) {
@@ -70,21 +69,16 @@ function hikeFinder(items) {
     if (!hits.length) hits = index.filter((e) => close(e, ws)).map((e) => [e.h, 0]);   // one typing error for each word, only when nothing fits exactly
     return new Map(hits);
   }
-  const placed = (h, where) => !where || h.island === where || h.regionId === where || (where.startsWith('p:') && h.provinces.includes(where.slice(2)));
-  const passes = (h, want, skip) => (skip === 'where' || placed(h, want.where))
-    && (skip === 'days' || !want.days.length || daysOf(h).some((d) => want.days.includes(d)))
+  const passes = (h, want, skip) => (skip === 'days' || !want.days.length || daysOf(h).some((d) => want.days.includes(d)))
     && (skip === 'rating' || !want.rating.length || want.rating.includes(ratingOf(h)))
     && (skip === 'status' || !want.status.length || want.status.includes(h.status));
 
-  function find(want, skip) {
-    const hits = skip === 'q' ? null : text(want.q);
+  function find(want, skip) {   // skip: a filter that does not count
+    const hits = text(want.q);
     const list = items.filter((h) => (!hits || hits.has(h)) && passes(h, want, skip));
     return hits ? list.sort((a, b) => hits.get(a) - hits.get(b) || a.rank - b.rank) : list.sort((a, b) => a.rank - b.rank);
   }
-  const VALUES = {
-    days: daysOf, rating: (h) => [ratingOf(h)], status: (h) => [h.status],
-    where: (h) => [h.island, h.regionId, ...h.provinces.map((p) => 'p:' + p)],
-  };
+  const VALUES = { days: daysOf, rating: (h) => [ratingOf(h)], status: (h) => [h.status] };
   return {
     find: (want) => find(want),
     counts(want, key) {
@@ -105,25 +99,25 @@ function hikeFinder(items) {
       }
       return best && best.name;
     },
-    placed,
   };
 }
-const active = (want) => ['where', 'days', 'rating', 'status'].filter((k) => want[k].length);
+const active = (want) => ['days', 'rating', 'status'].filter((k) => want[k].length);
 
 Kapuluan.hikeFinder = Object.assign(hikeFinder, {
-  DAYS, RATINGS, BANDS, STATUS, ratingOf, bandOf, words, active,
-  none: () => ({ q: '', where: '', days: [], rating: [], status: [] }),
+  DAYS, RATINGS, BANDS, STATUS, words, active,
+  none: () => ({ q: '', days: [], rating: [], status: [] }),
+  /* the values of each filter in their own order, so that the text on a button does not depend on the order of the presses */
+  tidy: (want) => ({ ...want, ...Object.fromEntries(Object.keys(LISTS).map((k) => [k, LISTS[k].filter((v) => want[k].includes(v))])) }),
   read(query) {
     const p = new URLSearchParams(query), want = this.none();
-    want.q = (p.get('q') || '').slice(0, 80); want.where = p.get('where') || '';
+    want.q = (p.get('q') || '').slice(0, 80);
     for (const k of Object.keys(LISTS)) { const got = (p.get(k) || '').split('.'); want[k] = LISTS[k].filter((v) => got.includes(v)); }   // only values that exist
     return want;
   },
   write(want) {
     const p = new URLSearchParams();
     if (want.q.trim()) p.set('q', want.q.trim());
-    if (want.where) p.set('where', want.where);
-    for (const k of Object.keys(LISTS)) if (want[k].length) p.set(k, LISTS[k].filter((v) => want[k].includes(v)).join('.'));
+    for (const k of Object.keys(LISTS)) if (want[k].length) p.set(k, want[k].join('.'));
     return p.toString();
   },
 });

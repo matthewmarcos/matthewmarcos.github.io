@@ -209,14 +209,15 @@ function showHash() {
   if ((location.hash || item || query) && location.hash !== hash) history.replaceState(history.state, '', hash);
 }
 /* A mode with `links` puts its open item in the address. An item that opens from the list or the map is a new step, so the Back
-   button of the browser closes it again. From one item to the next is not a new step. */
-let arriving = false, leaving = false;   // while the address changes the page, the page does not change the address
+   button of the browser goes to what was there before: the list, or only the map. From one item to the next is not a new step. */
+let arriving = false, leaving = false, switching = false;   // while the address changes the page, the page does not change the address
+let before = { hash: null, shut: false };                   // the address and the panel when the open item opened
 function setItem(id) {
   const had = Kapuluan.state.item;
   if (arriving || !mode || !mode.links || had === id) return;
   Kapuluan.state = { ...Kapuluan.state, item: id };
   if (leaving) return;   // popstate writes the address
-  if (id && !had) history.pushState({ item: true }, '', Kapuluan.hashFor(Kapuluan.state));
+  if (id && !had && !switching) { before = { hash: location.hash, shut: ui.wasShut }; history.pushState({ item: true }, '', Kapuluan.hashFor(Kapuluan.state)); }
   else if (!id && history.state && history.state.item) { leaving = true; history.back(); }
   else showHash();
 }
@@ -231,7 +232,7 @@ function arrive({ item = null, query = '' }) {
   arriving = true;
   try {
     if (mode.setQuery && query !== Kapuluan.state.query) mode.setQuery(query);
-    if (item !== Kapuluan.state.item) { if (item) mode.select(item); else $('#sb-back').click(); }   // the same as the Back button of the panel
+    if (item !== Kapuluan.state.item) { if (item) mode.select(item); else if (before.shut) mode.deselect(); else $('#sb-back').click(); }   // the same as the Back button of the panel
     Kapuluan.state = { ...Kapuluan.state, item: mode.openItem() };
   } finally { arriving = false; }
 }
@@ -243,10 +244,11 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
   if (world && world.base === baseDef && active && active.cfg === cfg) { arrive({ item, query }); return showHash(); }
   emit('loading', { base: baseDef.slug, overlay: cfg.slug, item, query });
   let W, next;
+  switching = true;
   try {
     W = worlds[baseDef.slug] = worlds[baseDef.slug] || await createWorld(baseDef);
     next = W.overlays[cfg.slug] = W.overlays[cfg.slug] || await createOverlay(W, cfg);
-  } catch (e) { emit('error', { message: e.message }); if (active) showHash(); throw e; }
+  } catch (e) { emit('error', { message: e.message }); if (active) showHash(); throw e; } finally { switching = false; }
   if (active) {
     arriving = true; mode.hover(null); mode.deselect(); arriving = false;
     showLayer(active, false);
@@ -270,7 +272,12 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
 Kapuluan.setSky = (want) => world.sky.set(want);
 $('#sb-close').onclick = () => mode.deselect();
 $('#sb-back').onclick = () => mode.back();
-addEventListener('hashchange', () => { if (active && location.hash !== Kapuluan.hashFor(Kapuluan.state)) Kapuluan.open(Kapuluan.parseHash(location.hash)).catch(() => {}); }); // the error event tells the page
+addEventListener('hashchange', () => {
+  if (!active || location.hash === Kapuluan.hashFor(Kapuluan.state)) return;
+  const want = Kapuluan.parseHash(location.hash);
+  if (Kapuluan.state.item && location.hash === before.hash) want.query = Kapuluan.state.query;   // Back keeps a filter that changed while the item was open
+  Kapuluan.open(want).catch(() => {});
+}); // the error event tells the page
 
 await Kapuluan.open(Kapuluan.parseHash(location.hash));
 

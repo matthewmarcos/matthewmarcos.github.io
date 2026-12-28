@@ -9,7 +9,6 @@ Kapuluan.hikeText = {};
 Kapuluan.hike = (id, text) => { Kapuluan.hikeText[id] = text; };
 
 const GUIDE = 'guide';                       // the page about the list itself. No hike has this id.
-const RECENT_KEY = 'kapuluan-hike-searches', RECENT_MAX = 5;
 const num = (v) => Number(v).toLocaleString('en-US');
 const many = (n, one, more) => `${num(n)} ${n === 1 ? one : more}`;
 const daysText = ([a, b]) => (a === b ? many(a, 'day', 'days') : `${a} to ${b} days`);
@@ -21,12 +20,8 @@ function rangeText(list) {
   n.forEach((v, i) => { if (i && n[i - 1] === v - 1) parts.at(-1)[1] = v; else parts.push([v, v]); });
   return [...parts.map(([a, b]) => (a === b ? a : `${a} to ${b}`)), ...(list.includes('none') ? ['no rating'] : [])].join(', ');
 }
-const daysValue = (list) => (list.length === 3 ? 'any' : list.join() === '1,2' ? '1 or 2 days' : list.join() === '2,3' ? '2 days or more' : list.map((v) => (v === '3' ? '3 days or more' : v === '1' ? '1 day' : '2 days')).join(', '));
+const daysValue = (list) => (list.length === 3 ? 'Any number of days' : list.join() === '1,2' ? '1 or 2 days' : list.join() === '2,3' ? '2 days or more' : list.map((v) => (v === '3' ? '3 days or more' : v === '1' ? '1 day' : '2 days')).join(', '));
 
-const store = {
-  get() { try { return (JSON.parse(localStorage.getItem(RECENT_KEY)) || []).filter((s) => typeof s === 'string').slice(0, RECENT_MAX); } catch (e) { return []; } },
-  set(list) { try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX))); } catch (e) { /* storage is off */ } },
-};
 const icon = (name) => Kapuluan.ui.icon(name);   // the interface loads after the modes
 const badge = (s) => `<span class="h-badge ${esc(s)}">${icon(STATUS_ICON[s])}${esc(STATUS_WORD[s])}</span>`;
 /* nine marks, filled up to the rating */
@@ -42,14 +37,14 @@ Kapuluan.modes.hikes = function (K, cfg) {
 const { ui } = K, body = ui.body, finder = Kapuluan.hikeFinder(cfg.items), byId = new Map(cfg.items.map((h) => [h.id, h]));
 const total = cfg.items.length;
 let want = F.none(), hits = finder.find(want), visible = new Set(hits);
-let page = null, open = null, scroll = 0, stay = false;   // page: 'list', 'hike', 'guide' or null. open: the hike. scroll: the place in the list
+let page = null, open = null, scroll = 0, stay = false, asker = null;   // page: 'list', 'hike', 'guide' or null. open: the hike. scroll: the place in the list. asker: the hike that led to the guide
 let list = null;                              // the parts of the list page that change
 
 /* ---------------- one state for the list, the markers, the colour key and the address ---------------- */
 let writeTimer = 0;
 const writeNow = () => { clearTimeout(writeTimer); writeTimer = 0; K.setQuery(F.write(want)); };
 function change(part, slowly) {
-  want = { ...want, ...part }; hits = finder.find(want); visible = new Set(hits);
+  want = F.tidy({ ...want, ...part }); hits = finder.find(want); visible = new Set(hits);
   if (page === 'list') drawResults();
   document.dispatchEvent(new CustomEvent('kapuluan:filter'));
   clearTimeout(writeTimer); writeTimer = setTimeout(writeNow, slowly ? 500 : 0);
@@ -62,18 +57,12 @@ let liveTimer = 0;
 const say = (text) => { clearTimeout(liveTimer); liveTimer = setTimeout(() => { live.textContent = text; }, 400); };
 const countText = () => (hits.length === total ? many(total, 'hike', 'hikes') : `${num(hits.length)} of ${many(total, 'hike', 'hikes')}`);
 
-/* ---------------- the names of the filter values ---------------- */
-const ISLANDS = [['luzon', 'Luzon'], ['visayas', 'Visayas'], ['mindanao', 'Mindanao']];
-const regions = [...new Map(cfg.items.map((h) => [h.regionId, h.region]))].sort((a, b) => a[1].localeCompare(b[1]));
-const provinces = [...new Set(cfg.items.flatMap((h) => h.provinces))].sort((a, b) => a.localeCompare(b));
-const whereName = (v) => (v.startsWith('p:') ? v.slice(2) : (ISLANDS.find(([id]) => id === v) || regions.find(([id]) => id === v) || [v, v])[1]);
+/* ---------------- the filters: their names, and their values as text ---------------- */
 const FILTERS = {
-  where: { title: 'Place', value: () => whereName(want.where) },
   rating: { title: 'Difficulty', value: () => 'Difficulty ' + rangeText(want.rating) },
   days: { title: 'Days', value: () => daysValue(want.days) },
   status: { title: 'Status', value: () => want.status.map((s) => STATUS_WORD[s]).join(', ') },
 };
-const emptyOf = (key) => ({ [key]: key === 'where' ? '' : [] });
 
 /* ---------------- the list page ---------------- */
 const place = (h) => (h.provinces.length ? h.provinces.join(', ') : h.region);
@@ -93,7 +82,7 @@ function rowHTML(h, ws) {
     <span class="h-rank"><span class="k-sr">Number </span>${h.rank}</span>
     <span class="h-text"><b>${mark(h.name, ws)}</b>${aka ? `<small>also ${mark(aka, ws)}</small>` : ''}
       <small>${mark(place(h), ws)}${h.elev ? `, ${num(h.elev)} m` : ''}</small>
-      <span class="h-facts">${badge(h.status)}<span>${h.days ? esc(daysText(h.days)) : 'Days not known'}</span><span>${h.rating == null ? 'No rating' : `Difficulty ${h.rating}<span class="h-of"> of 9</span>`}</span></span></span></a></li>`;
+      <span class="h-facts">${badge(h.status)}<span>${h.days ? esc(daysText(h.days)) : 'Days not known'}</span><span>${h.rating == null ? 'No rating' : `Difficulty ${h.rating}<span class="h-of"> of 9</span>`}</span></span>${h.note ? `<small class="h-note">${esc(h.note)}</small>` : ''}</span></a></li>`;
 }
 const CHIPS = Object.keys(FILTERS);
 function drawList() {
@@ -104,14 +93,13 @@ function drawList() {
     <div class="h-tools" data-sticky>
       <div class="h-search" role="search">${icon('search')}
         <input type="search" aria-label="Search the hikes" placeholder="Name, province or region" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
-        <button type="button" class="h-clear" aria-label="Clear the search text" hidden>${icon('close')}</button>
-        <div class="h-start" hidden></div></div>
+        <button type="button" class="h-clear" aria-label="Clear the search text" hidden>${icon('close')}</button></div>
       <div class="h-chips" role="group" aria-label="Filters">${CHIPS.map((k) => `<button type="button" class="h-chip" data-filter="${k}" aria-haspopup="dialog"><span></span>${icon('chevron-down')}</button>`).join('')}
         <button type="button" class="h-chip h-reset" hidden>Clear filters</button></div></div>
     <p class="h-count" aria-hidden="true"></p>
     <ol class="h-rows"></ol><div class="h-none" hidden></div></div>`);
   const $ = (s) => body.querySelector(s);
-  list = { field: $('.h-search input'), clear: $('.h-clear'), start: $('.h-start'), chips: $('.h-chips'), reset: $('.h-reset'), count: $('.h-count'), rows: $('.h-rows'), none: $('.h-none') };
+  list = { field: $('.h-search input'), clear: $('.h-clear'), chips: $('.h-chips'), reset: $('.h-reset'), count: $('.h-count'), rows: $('.h-rows'), none: $('.h-none') };
   list.field.value = want.q;
   drawResults();
   wireList();
@@ -142,50 +130,39 @@ function noneHTML() {
     ${!alone && loose ? `<button type="button" class="k-action" data-loosen="${loose.key}">Remove this filter</button>` : ''}
     <button type="button" class="h-plain" data-all>Show all ${total}</button></div>`;
 }
-function remember() { const q = want.q.trim(); if (q.length > 1) store.set([q, ...store.get().filter((s) => plain(s) !== plain(q))]); }
-const STARTS = [['1 day', { days: ['1'] }], ['Difficulty 1 to 3', { rating: F.BANDS[0].ratings }], ['Open', { status: ['open'] }]];
-function drawStart() {
-  const recent = store.get();
-  list.start.innerHTML = (recent.length ? `<div class="h-start-head"><b>Last searches</b><button type="button" data-forget-all>Clear all</button></div><ul>${recent.map((s, i) => `<li><button type="button" data-again="${i}">${icon('clock')}<span>${esc(s)}</span></button><button type="button" data-forget="${i}" aria-label="Remove ${esc(s)}">${icon('close')}</button></li>`).join('')}</ul>` : '')
-    + `<div class="h-start-head"><b>Start with</b></div><div class="h-starts">${STARTS.map(([name], i) => `<button type="button" class="h-chip" data-start="${i}">${esc(name)}</button>`).join('')}</div>`;
-}
 function wireList() {
-  const { field, start } = list, showStart = () => { if (!field.value) { drawStart(); start.hidden = false; } };
-  const set = (q) => { field.value = q; start.hidden = true; change({ q }); };
-  field.addEventListener('input', () => { start.hidden = !!field.value; if (!field.value) showStart(); change({ q: field.value }, true); });
-  field.addEventListener('focus', () => { document.dispatchEvent(new CustomEvent('kapuluan:panel', { detail: 'full' })); showStart(); });
+  const { field } = list, sheet = body.querySelector('.h-list'), chipOf = (key) => list.chips.querySelector(`[data-filter="${key}"]`);
+  let typingTimer = 0;
+  const set = (q) => { field.value = q; change({ q }); };
+  field.addEventListener('input', () => change({ q: field.value }, true));
+  field.addEventListener('focus', () => {
+    document.dispatchEvent(new CustomEvent('kapuluan:panel', { detail: 'full' }));
+    if (innerWidth < 760) { clearTimeout(typingTimer); sheet.classList.add('typing'); body.scrollTop = body.querySelector('.h-head').offsetHeight; }   // the keyboard takes half of the screen
+  });
+  field.addEventListener('blur', () => { typingTimer = setTimeout(() => sheet.classList.remove('typing'), 350); });   // after the press that took the focus away
   field.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (field.value) { set(''); showStart(); } else if (!start.hidden) start.hidden = true; else mode.deselect(); }
-    else if (e.key === 'Enter' && field.value) { e.preventDefault(); remember(); const row = list.rows.querySelector('a'); if (row) row.focus(); else field.blur(); }
-    else if (e.key === 'ArrowDown' && start.hidden) { const row = list.rows.querySelector('a'); if (row) { e.preventDefault(); row.focus(); } }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (field.value) set(''); else mode.deselect(); }
+    else if (e.key === 'Enter' && field.value) { e.preventDefault(); const row = list.rows.querySelector('a'); if (row) row.focus(); else field.blur(); }
+    else if (e.key === 'ArrowDown') { const row = list.rows.querySelector('a'); if (row) { e.preventDefault(); row.focus(); } }
   });
-  const box = field.closest('.h-search');
-  box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) start.hidden = true; });
-  start.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') e.preventDefault(); });   // the box keeps the focus
-  box.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b === list.clear) { set(''); field.focus(); showStart(); return; }
-    const recent = store.get(), { again, forget, start: s } = b.dataset;
-    if (again) { set(recent[again]); field.focus(); }
-    else if (s) { change(STARTS[s][1]); start.hidden = true; }
-    else { store.set(forget ? recent.filter((_, i) => i !== +forget) : []); drawStart(); field.focus(); }
-  });
+  list.clear.addEventListener('click', () => { set(''); field.focus(); });
   list.chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b === list.reset) { change({ ...F.none(), q: want.q }); list.chips.scrollLeft = 0; list.chips.querySelector('button').focus(); } else filters.show(b.dataset.filter); });
   list.none.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.try) set(b.dataset.try); else if (b.dataset.loosen) change(emptyOf(b.dataset.loosen)); else { field.value = ''; clearAll(); }
-    field.focus();
+    const { try: name, loosen } = b.dataset;
+    if (name) { set(name); field.focus(); } else if (loosen) { change({ [loosen]: [] }); chipOf(loosen).focus(); } else { field.value = ''; clearAll(); body.querySelector('h1').focus({ preventScroll: true }); }
   });
   body.querySelector('[data-guide]').addEventListener('click', (e) => { if (plainClick(e)) { e.preventDefault(); showGuide(); } });
   const rows = list.rows, rowOf = (e) => e.target.closest('.h-row');
-  rows.addEventListener('click', (e) => { const r = rowOf(e); if (r && plainClick(e)) { e.preventDefault(); if (want.q) remember(); select(r.dataset.id); } });
+  rows.addEventListener('click', (e) => { const r = rowOf(e); if (r && plainClick(e)) { e.preventDefault(); select(r.dataset.id); } });
   rows.addEventListener('keydown', (e) => {
     const li = e.target.closest('li'), to = li && { ArrowDown: li.nextElementSibling, ArrowUp: li.previousElementSibling }[e.key];
     if (to) { e.preventDefault(); to.firstElementChild.focus(); } else if (e.key === 'ArrowUp' && li) { e.preventDefault(); field.focus(); }
   });
+  let early = 0;
   /* a row and its marker light up together. The text of a hike starts to load before the press. */
-  rows.addEventListener('pointerover', (e) => { const r = rowOf(e); if (r && e.pointerType === 'mouse') { base.hover(indexOf(r.dataset.id), true); load(r.dataset.id).catch(() => {}); } });
-  rows.addEventListener('pointerleave', () => base.hover(null, true));
+  rows.addEventListener('pointerover', (e) => { const r = rowOf(e); if (r && e.pointerType === 'mouse') { base.hover(indexOf(r.dataset.id), true); clearTimeout(early); early = setTimeout(() => load(r.dataset.id).catch(() => {}), 100); } });
+  rows.addEventListener('pointerleave', () => { clearTimeout(early); base.hover(null, true); });
   rows.addEventListener('focusin', (e) => { const r = rowOf(e); if (r && r.matches(':focus-visible')) base.hover(indexOf(r.dataset.id), true); });
   rows.addEventListener('focusout', () => base.hover(null, true));
 }
@@ -197,14 +174,12 @@ const filters = (() => {
   const d = document.createElement('dialog'); d.className = 'k-dialog h-dialog'; d.setAttribute('aria-labelledby', 'h-dialog-title');
   document.body.append(d);
   const option = (key, v, text, extra = '') => `<label class="h-option"><input type="checkbox" name="${key}" value="${esc(v)}"><span>${extra}${esc(text)}</span><small></small></label>`;
-  const group = (label, list) => `<optgroup label="${esc(label)}">${list.map(([v, name]) => `<option value="${esc(v)}" data-name="${esc(name)}"></option>`).join('')}</optgroup>`;
   let ready = false;
   function build() {
     ready = true;
     d.innerHTML = `<div class="k-dialog-head"><h2 id="h-dialog-title">Filter the hikes</h2><button type="button" class="k-close" aria-label="Close">${icon('close')}</button></div>
     <div class="k-dialog-body">
-      <fieldset data-key="where"><legend>Place</legend><select aria-label="Place"><option value="">All of the Philippines</option>${group('Island groups', ISLANDS)}${group('Regions', regions)}${group('Provinces', provinces.map((p) => ['p:' + p, p]))}</select></fieldset>
-      <fieldset data-key="rating"><legend>Difficulty, on the 1 to 9 scale of Pinoy Mountaineer</legend>
+      <fieldset data-key="rating"><legend>Difficulty, from 1 (easy) to 9 (very hard)</legend>
         <div class="h-bands">${F.BANDS.slice(0, 3).map((b) => `<button type="button" class="h-chip" data-band="${b.id}" aria-pressed="false"><i style="background:${b.color}"></i>${esc(b.short)}</button>`).join('')}</div>
         <div class="h-bars">${F.RATINGS.slice(0, 9).map((r) => `<label><input type="checkbox" name="rating" value="${r}" aria-label="Difficulty ${r}"><i></i><b>${r}</b></label>`).join('')}</div>
         ${option('rating', 'none', 'No published rating')}</fieldset>
@@ -216,21 +191,19 @@ const filters = (() => {
     d.style.setProperty('--most', most);
     d.addEventListener('change', (e) => {
       const { name, value, checked } = e.target;
-      if (e.target.matches('select')) change({ where: value }); else change({ [name]: checked ? [...want[name], value] : want[name].filter((v) => v !== value) });
+      change({ [name]: checked ? [...want[name], value] : want[name].filter((v) => v !== value) });
       sync();
     });
     d.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (e.target === d || b && (b.matches('.k-close') || 'done' in b.dataset && hits.length)) d.close();
       else if (b && b.dataset.band) { toggleBand(b.dataset.band); sync(); }
-      else if (b && 'done' in b.dataset) { change(emptyOf(finder.loosen(want)?.key || 'where')); sync(); }
+      else if (b && 'done' in b.dataset) { const l = finder.loosen(want); if (l) change({ [l.key]: [] }); else { clearAll(); if (list && page === 'list') list.field.value = ''; } sync(); }
       else if (b && 'reset' in b.dataset) { change({ ...F.none(), q: want.q }); sync(); }
     });
   }
   function sync() {
     const $$ = (s) => d.querySelectorAll(s), n = Object.fromEntries(CHIPS.map((k) => [k, finder.counts(want, k)]));
-    for (const o of $$('option[data-name]')) o.textContent = `${o.dataset.name} (${n.where[o.value] || 0})`;
-    d.querySelector('select').value = want.where;
     for (const i of $$('input')) {
       const c = n[i.name][i.value] || 0; i.checked = want[i.name].includes(i.value);
       const small = i.parentElement.querySelector('small'); if (small) small.textContent = num(c);
@@ -238,23 +211,25 @@ const filters = (() => {
     }
     for (const b of $$('[data-band]')) b.setAttribute('aria-pressed', bandOn(b.dataset.band));
     const loose = !hits.length && finder.loosen(want);
-    d.querySelector('[data-done]').textContent = hits.length ? `Show ${many(hits.length, 'hike', 'hikes')}` : loose ? `Remove ${FILTERS[loose.key].title.toLowerCase()} filter` : 'Clear place filter';
-    d.querySelector('.h-dialog-foot p').textContent = hits.length ? '' : 'No hike fits all of this.';
+    d.querySelector('[data-done]').textContent = hits.length ? `Show ${many(hits.length, 'hike', 'hikes')}` : loose ? `Remove ${FILTERS[loose.key].title.toLowerCase()} filter` : `Show all ${total}`;
+    const p = d.querySelector('.h-dialog-foot p'), now = hits.length ? countText() : 'No hike fits all of this.';
+    p.classList.toggle('k-sr', hits.length > 0); if (p.textContent !== now) p.textContent = now;   // the page behind the dialog is silent
     d.querySelector('[data-reset]').hidden = !F.active(want).length;
   }
   return {
     show(key) {
       if (!ready) build();
       sync(); d.showModal();
-      const set = d.querySelector(`[data-key="${key}"]`); set.scrollIntoView({ block: 'nearest' }); set.querySelector('select, button, input').focus({ focusVisible: false });
+      const set = d.querySelector(`[data-key="${key}"]`); set.scrollIntoView({ block: 'nearest' }); set.querySelector('button, input').focus({ focusVisible: false });
     },
     sync() { if (d.open) sync(); },
   };
 })();
-const bandOn = (id) => { const { ratings } = F.BANDS.find((b) => b.id === id); return ratings.every((r) => want.rating.includes(r)); };
+const ratingsOf = (id) => F.BANDS.find((b) => b.id === id).ratings;
+const bandOn = (id) => ratingsOf(id).every((r) => want.rating.includes(r));
 function toggleBand(id) {
-  const { ratings } = F.BANDS.find((b) => b.id === id);
-  change({ rating: bandOn(id) ? want.rating.filter((r) => !ratings.includes(r)) : [...new Set([...want.rating, ...ratings])] });
+  const ratings = ratingsOf(id);
+  change({ rating: bandOn(id) ? want.rating.filter((r) => !ratings.includes(r)) : [...want.rating, ...ratings] });
 }
 
 /* ---------------- the page of one hike ---------------- */
@@ -268,28 +243,31 @@ const headHTML = (h) => {
     <p class="h-lead">${esc(h.hook)}</p>`;
 };
 const NOT_FOUND = '<span class="h-unknown">Not found</span>';
-const fact = (name, value, note) => `<div><dt>${esc(name)}</dt><dd>${value || NOT_FOUND}${note ? `<small>${esc(note)}</small>` : ''}</dd></div>`;
+const fact = (name, value, note, cites) => `<div><dt>${esc(name)}</dt><dd>${value || NOT_FOUND}${cites || ''}${note ? `<small>${esc(note)}</small>` : ''}</dd></div>`;
+const cites = (ids, src) => (ids || []).map((i) => cite(i, src)).join('');
+/* t is null while the text loads. Then only the facts of the list show. */
 function factsHTML(h, t) {
-  const walk = t && [t.length_km && `${num(t.length_km)} km`, t.hours && (typeof t.hours === 'number' ? many(t.hours, 'hour', 'hours') : esc(t.hours))].filter(Boolean).join(', ');
+  const from = (key) => (t ? cites(t[key], t.sources) : ''), d = (t && t.difficulty) || {};
+  const walk = t && [t.length_km && `${num(t.length_km)} km`, t.hours && many(t.hours, 'hour', 'hours')].filter(Boolean).join(', ');
   return `<dl class="h-info">
-    ${fact('Difficulty', h.rating == null ? '<b>No published rating</b>' : `<b>${h.rating} of 9</b> ${meter(h.rating)}`, t && [t.difficulty?.class && `Trail class ${t.difficulty.class}`, t.difficulty?.text].filter(Boolean).join('. '))}
-    ${fact('Days', h.days && `<b>${esc(daysText(h.days))}</b>`, t && t.days?.text)}
+    ${fact('Difficulty', h.rating == null ? '<b>No published rating</b>' : `<b>${h.rating} of 9</b> ${meter(h.rating)}`, [d.by && h.rating != null && `Rating by ${d.by}.`, d.class && `Trail class ${d.class}.`, d.text].filter(Boolean).join(' '), from('difficultySources'))}
+    ${fact('Days', h.days && `<b>${esc(daysText(h.days))}</b>`, t && t.daysText, from('daysSources'))}
     ${fact('Height', h.elev && `<b>${num(h.elev)} m</b>`)}
-    ${t ? fact('Walk', walk && `<b>${walk}</b>`) + fact('Climb', t.climb_m && `<b>${num(t.climb_m)} m up</b>`) + fact('Best months', t.bestMonths && `<b>${esc(t.bestMonths)}</b>`) : ''}</dl>`;
+    ${t ? fact('Walk', walk && `<b>${walk}</b>`, t.statsText, from('statsSources')) + fact('Climb', t.climb_m && `<b>${num(t.climb_m)} m up</b>`) + fact('Best months', t.bestMonths && esc(t.bestMonths)) : ''}</dl>`;
 }
 const cited = (rows, src, more = () => '') => (rows && rows.length ? `<ul class="h-cited">${rows.map((r) => `<li>${more(r)}${esc(r.text)}${cite(r.source, src)}</li>`).join('')}</ul>` : '');
-function statusHTML(h, t) {
-  const s = t.status || {};
+function statusHTML(h, t) {   // t is null while the text loads: the state itself is known
+  const s = t ? t.status : { text: 'Loading the details' };
   return `<div class="h-status ${esc(h.status)}">${icon(STATUS_ICON[h.status])}<div><h2>${{ open: 'Open to hikers', limited: 'Open with limits', unclear: 'Ask before you go', closed: 'Closed to hikers' }[h.status]}</h2>
-    <p>${esc(s.text || 'The sources do not give a clear status.')}${cite(s.source, t.sources)}</p>${s.asOf ? `<small>As of ${esc(dateText(s.asOf))}. This can change. Ask the local office before you go.</small>` : '<small>Ask the local office before you go.</small>'}</div></div>`;
+    <p>${esc(s.text || 'The sources do not give a clear status.')}${t ? cite(s.source, t.sources) : ''}</p>${s.asOf ? `<small>As of ${esc(dateText(s.asOf))}. This can change. Ask the local office before you go.</small>` : '<small>Ask the local office before you go.</small>'}</div></div>`;
 }
 function restHTML(h, t) {
   const src = t.sources, who = (o) => (o.url ? link(o.url, o.name) : esc(o.name)) + (o.text ? ': ' : '');
   return `${block('Warnings', cited(t.warnings, src))}
-    ${block('About', t.about && paragraphs(t.about))}
+    ${block('About', t.about && paragraphs(t.about) + (t.aboutSources ? `<p class="h-from">From these sources: ${cites(t.aboutSources, src)}</p>` : ''))}
     ${block('Rules', cited(t.rules, src) || '<p>We found no published rules. Ask the local office.</p>')}
     ${block('Fees', cited(t.fees, src, (f) => (f.asOf ? `<span class="h-when">${esc(dateText(f.asOf))}</span> ` : '')) || '<p>We found no published fees.</p>')}
-    ${block('Who runs this hike', (t.organizers && t.organizers.length ? `<ul class="h-cited">${t.organizers.map((o) => `<li>${who(o)}${esc(o.text)}${cite(o.source, src)}</li>`).join('')}</ul>` : '<p>We found no organizer with a page for this hike.</p>')
+    ${block('Who runs this hike', (t.organizers && t.organizers.length ? `<ul class="h-cited">${t.organizers.map((o) => `<li>${who(o)}${esc(o.text)}${cites(o.sources || [o.source], src)}</li>`).join('')}</ul>` : '<p>We found no organizer with a page for this hike.</p>')
       + (t.contact && t.contact.office ? `<p>Office to ask: ${esc(t.contact.office)}${cite(t.contact.source, src)}</p>` : '')
       + `<p><a href="${esc(Kapuluan.hashFor({ ...Kapuluan.state, item: GUIDE, query: '' }))}" data-guide>All organizers and hiking apps</a></p>`)}
     ${block('Trails', t.trails && t.trails.length ? `<ul class="h-trails">${t.trails.map((r) => `<li><b>${esc(r.name)}</b>${[r.days, r.difficulty].filter(Boolean).length ? `<small>${esc([r.days, r.difficulty].filter(Boolean).join('. '))}</small>` : ''}${r.text ? `<p>${esc(r.text)}</p>` : ''}</li>`).join('')}</ul>` : '')}
@@ -324,22 +302,23 @@ async function fill(slot, get, draw, isOpen) {
   slot.querySelector('button').onclick = again; addEventListener('online', again);
   say('The rest of this page did not load');
 }
-function drawHike(h) {
-  leaveList(); page = 'hike'; open = h;
-  ui.show(`<article class="h-page">${headHTML(h)}<div class="h-first">${h.status === 'open' ? '' : badge(h.status)}${factsHTML(h)}</div><div class="h-rest"></div>${stepsHTML(h)}</article>`, { canGoBack: true, onCard: select });
+function drawHike(it) {
+  const h = byId.get(it.id);   // mode "points" has a copy
+  leaveList(); base.hover(null, true); page = 'hike'; open = h;
+  ui.show(`<article class="h-page">${headHTML(h)}<div class="h-first">${statusHTML(h, null)}${factsHTML(h)}</div><div class="h-rest"></div>${stepsHTML(h)}</article>`, { canGoBack: true, onCard: select });
   if (ui.photoOf(h)) ui.fillPhoto(body.querySelector('.big'), h);
   const first = body.querySelector('.h-first');
   fill(body.querySelector('.h-rest'), () => load(h.id), (t) => { first.innerHTML = statusHTML(h, t) + factsHTML(h, t); return restHTML(h, t); }, () => open === h);
 }
 body.addEventListener('click', (e) => { const a = e.target.closest('.h-page [data-guide]'); if (a && plainClick(e)) { e.preventDefault(); showGuide(); } });
 /* Escape goes one step back: from a hike to the list, from the list to the map */
-body.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (page === 'hike' || page === 'guide') && body.contains(e.target)) { e.stopPropagation(); document.querySelector('#sb-back').click(); } });
+document.querySelector('#sidebar').addEventListener('keydown', (e) => { if (e.key === 'Escape' && (page === 'hike' || page === 'guide')) { e.stopPropagation(); document.querySelector('#sb-back').click(); } });
 /* before another page opens: keep the place in the list, and write the search to the address now, so that Back finds it */
 function leaveList() { if (page === 'list') scroll = body.scrollTop; if (writeTimer) writeNow(); }
 
 /* ---------------- the page about the list ---------------- */
 function showGuide() {
-  leaveList();
+  leaveList(); asker = open;
   if (open) { stay = true; base.deselect(); stay = false; }   // the marker of the last hike is not open any more
   page = 'guide'; open = null;
   ui.open();
@@ -367,16 +346,22 @@ const base = Kapuluan.modes.points({ ...K,
   tip: (it) => `${it.rank}. ${esc(it.name)} &middot; ${it.rating == null ? 'no rating' : `difficulty ${it.rating} of 9`}${it.status === 'closed' ? ' &middot; closed' : ''}`,
   minLabels: 14, frameDist: () => 110, ...cfg.points,
 } });
-function select(id) { if (id === GUIDE) showGuide(); else base.select(id); }
+function select(id) {
+  if (id === GUIDE) showGuide(); else if (byId.has(id)) base.select(id);
+  else if (innerWidth >= 760) showList();   // an old link to a hike that is not in the list any more
+}
+/* one step back: to the hike that led to the guide, else to the list */
+function back() { const h = page === 'guide' && asker; asker = null; if (h) select(h.id); else showList(); }
 function showList() {
   const from = page;
+  if (from === 'list') { ui.open(); return; }
   if (from === 'guide') K.selected(null);
   base.showList();
-  if (from !== 'list') body.scrollTop = scroll;
+  body.scrollTop = scroll;
 }
 
 const mode = { ...base,
-  select, showList, back: showList,
+  select, showList, back,
   openItem: () => (page === 'guide' ? GUIDE : base.openItem()),
   deselect() { leaveList(); base.deselect(); },
   /* a marker under the pointer tints its row */
@@ -388,7 +373,7 @@ const mode = { ...base,
     const now = id && [...list.rows.querySelectorAll('.h-row')].find((r) => r.dataset.id === id); if (now) now.classList.add('over');
   },
   /* the colour key on the map is the difficulty filter of the list */
-  legend: () => ({ kind: 'category', items: F.BANDS.map((b) => ({ id: b.id, label: b.label, short: b.short, color: b.color, on: !want.rating.length || bandOn(b.id) })) }),
+  legend: () => ({ kind: 'category', items: F.BANDS.map((b) => ({ id: b.id, label: b.label, short: b.short, color: b.color, on: !want.rating.length || b.ratings.some((r) => want.rating.includes(r)) })) }),
   setFilter(id) { toggleBand(id); if (page === 'hike' && !visible.has(open)) showList(); },
   /* the address */
   query: () => F.write(want),
