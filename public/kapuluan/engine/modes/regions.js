@@ -3,9 +3,9 @@
    { provinces, intro, dishes: [...], sources }. Wording and fields come from cfg.regions. */
 (function () {
 'use strict';
-const { esc, clamp, layoutLabels, plain, searchItems } = Kapuluan.kit;
+const { esc, clamp, layoutLabels, plain, searchItems, inside } = Kapuluan.kit;
 Kapuluan.modes.regions = function (K, cfg) {
-const { THREE, regions, byId, meshes, proxies, camera, damp, MAX_D, cur, frame, distToFit, ui } = K;
+const { THREE, regions, byId, camera, T, rise, surfaceY, damp, MAX_D, cur, frame, distToFit, ui } = K;
 const RC = cfg.regions;
 const DATA = window[RC.data] || {};
 const TAGS = RC.tags || {};
@@ -26,20 +26,16 @@ regions.forEach((r) => {
 function measureLabels() { regions.forEach((r) => { r.lw = r.el.offsetWidth; r.lh = r.el.offsetHeight; }); }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureLabels);
 
-/* ---- picking: cheap slabs first, then the real terrain ---- */
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+/* ---- picking: follow the ray down to the ground, then find the region around that point ---- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), HIGHEST = 1 + rise * T.maxLand / 1000;
 function pick(x, y) {
   ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const cand = ray.intersectObjects(proxies, false);
-  let best = -1, bd = Infinity;
-  const seen = new Set();
-  for (const c of cand) {
-    const ri = c.object.userData.regionIndex; if (seen.has(ri)) continue; seen.add(ri);
-    const h = ray.intersectObject(meshes[ri], false);
-    if (h.length && h[0].distance < bd) { bd = h[0].distance; best = ri; }
-  }
-  return best;
+  const { origin: o, direction: d } = ray.ray;
+  if (d.y > -0.01) return -1; // the sky
+  let t = Math.max(0, (HIGHEST - o.y) / d.y);
+  while (o.y + t * d.y > surfaceY(o.x + t * d.x, o.z + t * d.z)) t += 0.05 + t * 0.001; // about one pixel
+  return regions.findIndex((r) => r.rings.some((ring) => inside(ring, o.x + t * d.x, o.z + t * d.z)));
 }
 
 /* ---- selection ---- */
@@ -128,7 +124,7 @@ function updateLabels() {
 return {
   pick, hover, click, deselect, showList, select: selectRegion, setFilter() {}, setTime() {}, legend: () => null,
   back() { if (page === 'region') showList(); else if (selected >= 0) showRegion(regions[selected]); },
-  search, searchNone: RC.searchNone, update, updateLabels, measureLabels,
+  search, update, updateLabels, measureLabels,
   api: { selectRegion, deselect, showList, showDish: showItem, get selected() { return selected; }, get hover() { return hoverId; } },
 };
 };

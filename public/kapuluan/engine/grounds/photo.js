@@ -1,9 +1,10 @@
 /* Ground "photo": one height grid with a satellite picture on it. Rivers, lakes and the sea are part of the grid and get moving water.
-   Used by regional maps such as Metro Manila. A second, sharper picture can cover a part of the map; it loads after the first view shows.
+   Used by regional maps such as Metro Manila. base.pictures has a small picture for the first view, the same one at full size, which takes its place,
+   and optionally a sharper one of a part of the map, for when the camera comes near.
    Past the edge of the map the land goes into haze, because the data stops there. */
 (function () {
 'use strict';
-const { WAVES_GLSL, RELIEF_NORMAL_GLSL, reliefPixels } = Kapuluan.kit;
+const { WAVES_GLSL, RELIEF_NORMAL_GLSL, bytesOf } = Kapuluan.kit;
 const CHUNKS = 8, CELLS = 128;   // the grid is 8 x 8 meshes, so the camera draws only those in view
 const FADE = 110;                // world units from the edge of the map to full haze
 
@@ -28,28 +29,40 @@ const NORMAL = `
   normal = normalize((viewMatrix * vec4(mix(reliefNormal(rt), normalize(vec3(0.0, 1.0, 0.0) + waveNormal(vWp.xz * 1.6, dd) * 0.45), water), 0.0)).xyz);
   roughnessFactor = mix(0.96, 0.24, water);`;
 
-Kapuluan.grounds.photo = function ({ THREE, scene, base, sky, T, terrain, rise, surfaceY, reliefTexture, renderer, lonX, latZ, MAP_CENTER }) {
+Kapuluan.grounds.photo = async function ({ THREE, scene, camera, base, sky, heights, redraw, renderer, lonX, latZ, MAP_CENTER }) {
+const [first, wide, close] = base.pictures;
+const firstPicture = loadPicture(first);
+firstPicture.catch(() => {}); // reported below
+const { T, terrain, surfaceY, relief } = await heights;
 const width = T.w * T.cell, depth = T.h * T.cell;
 const boxOf = (a) => new THREE.Vector4(lonX(a.west), latZ(a.north), lonX(a.east) - lonX(a.west), latZ(a.south) - latZ(a.north));
 const blank = new THREE.DataTexture(new Uint8Array([90, 100, 80, 255]), 1, 1); blank.needsUpdate = true;
-const [wide, close] = base.pictures;
 const own = {
-  uRelief: { value: reliefTexture(reliefPixels(T, terrain.elev, rise, (x, z) => terrain.plane[z * T.w + x])) },
+  uRelief: { value: relief(terrain.plane) },
   uWide: { value: blank }, uClose: { value: blank }, uCloseOn: { value: 0 },
   uGrid: { value: new THREE.Vector4(T.x0, T.z0, width, depth) }, uCloseBox: { value: close ? boxOf(close.area) : new THREE.Vector4(0, 0, 1, 1) },
 };
-function loadPicture(spec) {
-  return new Promise((done, fail) => {
-    const img = new Image();
-    img.onload = () => {
-      const t = new THREE.Texture(img);
-      t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
-      window[spec.name] = null; // the text form is no longer necessary
-      done(t);
-    };
-    img.onerror = () => fail(new Error('Could not read the satellite picture ' + spec.file));
-    img.src = window[spec.name];
-  });
+/* A bitmap decodes outside the main thread. The GPU then has the only copy, because the bitmap of a large picture is 64 MB. */
+async function loadPicture(spec) {
+  await Kapuluan.loadScript(spec.file);
+  if (typeof window[spec.name] === 'string') window[spec.name] = new Blob([bytesOf(window[spec.name].split(',')[1])], { type: 'image/webp' }); // smaller than the text
+  const t = new THREE.Texture();
+  t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  t.onUpdate = () => t.image.close();
+  const decode = async () => { t.image = null; t.image = await createImageBitmap(window[spec.name]); t.needsUpdate = true; renderer.initTexture(t); }; // now, because a hidden map is not drawn
+  const again = () => decode().catch(() => setTimeout(() => redraw.has(again) && again(), 3000));
+  await decode(); redraw.add(again);
+  t.addEventListener('dispose', () => redraw.delete(again));
+  return t;
+}
+/* Get a picture once the map shows. The map is complete without it, so after a failure just try again later. */
+function later(spec, show) {
+  let asked = false;
+  return () => {
+    if (asked) return;
+    asked = true;
+    loadPicture(spec).then(show).catch(() => setTimeout(() => { asked = false; }, 30000));
+  };
 }
 const hazeEdge = (mat, fade) => { // runs after the fog, in the same colour space as the fog
   const before = mat.onBeforeCompile;
@@ -62,19 +75,21 @@ const hazeEdge = (mat, fade) => { // runs after the fog, in the same colour spac
 const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 });
 sky.patch(mat, COLOR, PRE, NORMAL, own);
 hazeEdge(mat, 'edgeFade(vWp.xz)');
+const n = CELLS + 1, up = new Int8Array(n * n * 4), idx = new Uint16Array(CELLS * CELLS * 6);   // all chunks share these
+for (let v = 0; v < n * n; v++) up[4 * v + 1] = 127;
+for (let j = 0, k = 0; j < CELLS; j++) for (let i = 0; i < CELLS; i++) {
+  const a = j * n + i, b = a + 1, c = a + n, d = c + 1;
+  idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d;
+}
+const normals = new THREE.BufferAttribute(up, 4, true), index = new THREE.BufferAttribute(idx, 1);
 for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
-  const n = CELLS + 1, pos = new Float32Array(n * n * 3), up = new Float32Array(n * n * 3), idx = new Uint32Array(CELLS * CELLS * 6);
+  const pos = new Float32Array(n * n * 3);
   for (let j = 0, v = 0; j < n; j++) for (let i = 0; i < n; i++, v += 3) {
     const x = T.x0 + (cx + i / CELLS) * width / CHUNKS, z = T.z0 + (cz + j / CELLS) * depth / CHUNKS;
-    pos[v] = x; pos[v + 1] = surfaceY(x, z); pos[v + 2] = z; up[v + 1] = 1;
-  }
-  for (let j = 0, k = 0; j < CELLS; j++) for (let i = 0; i < CELLS; i++) {
-    const a = j * n + i, b = a + 1, c = a + n, d = c + 1;
-    idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d;
+    pos[v] = x; pos[v + 1] = surfaceY(x, z); pos[v + 2] = z;
   }
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(up, 3));
-  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', normals); geo.setIndex(index);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = mesh.receiveShadow = true;
   scene.add(mesh);
@@ -87,21 +102,16 @@ for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
   scene.add(outside);
 }
 
+renderer.compile(scene, camera); // the graphics driver makes the shaders while the picture still loads
 sky.still(); // the land does not move, so one shadow picture for each position of the sun is enough
-let asked = false;
-return loadPicture(wide).then((t) => {
-  own.uWide.value = t;
-  return {
-    /* The sharp picture matters only when the camera comes near, so a person who stays far away never downloads it. */
-    update(cur) {
-      if (asked || !close || cur.dist > (close.from || 1100)) return;
-      asked = true;
-      Kapuluan.loadScript(close.file).then(() => loadPicture(close)).then((c) => { own.uClose.value = c; own.uCloseOn.value = 1; })
-        .catch(() => setTimeout(() => { asked = false; }, 30000)); // the map stays complete with the wide picture; try again later
-    },
-    /* A phone has not enough memory for two of these maps. Three.js sends the pictures again when the map comes back. */
-    free() { for (const k of ['uWide', 'uClose', 'uRelief']) own[k].value.dispose(); },
-  };
-});
+own.uWide.value = await firstPicture;
+const sharpen = later(wide, (t) => { own.uWide.value.dispose(); own.uWide.value = t; });
+const addClose = close && later(close, (t) => { own.uClose.value = t; own.uCloseOn.value = 1; });
+return {
+  update(cur) {
+    sharpen();
+    if (close && cur.dist < (close.from || 1100)) addClose(); // a person who stays far away never downloads it
+  },
+};
 };
 })();

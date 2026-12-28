@@ -11,7 +11,8 @@ Kapuluan.base({
   "ground": "photo",
   "terrain": { "file": "bases/metro-manila/terrain.js", "name": "MANILA_TERRAIN", "w": 1536, "h": 1536 },
   "pictures": [
-    { "file": "bases/metro-manila/ground.js", "name": "MANILA_GROUND", "w": 4096, "h": 4096, "quality": 72 },
+    { "file": "bases/metro-manila/first.js", "name": "MANILA_FIRST", "w": 2048, "h": 2048, "quality": 60 },
+    { "file": "bases/metro-manila/ground.js", "name": "MANILA_GROUND", "w": 4096, "h": 4096, "quality": 72, "late": true },
     { "file": "bases/metro-manila/city.js", "name": "MANILA_CITY", "w": 3008, "h": 5216, "quality": 68, "late": true,
       "area": { "west": 120.89, "south": 14.32, "east": 121.17, "north": 14.79 } }
   ],

@@ -11,7 +11,8 @@ Kapuluan.base({
   "ground": "photo",
   "terrain": { "file": "bases/rizal/terrain.js", "name": "RIZAL_TERRAIN", "w": 1536, "h": 1800 },
   "pictures": [
-    { "file": "bases/rizal/ground.js", "name": "RIZAL_GROUND", "w": 3072, "h": 3600, "quality": 78, "sharpen": 0.5 },
+    { "file": "bases/rizal/first.js", "name": "RIZAL_FIRST", "w": 1920, "h": 2250, "quality": 60 },
+    { "file": "bases/rizal/ground.js", "name": "RIZAL_GROUND", "w": 3072, "h": 3600, "quality": 78, "sharpen": 0.5, "late": true },
     { "file": "bases/rizal/trails.js", "name": "RIZAL_TRAILS", "w": 4096, "h": 3364, "quality": 80, "sharpen": 0.8, "late": true, "from": 520,
       "area": { "west": 121.14, "south": 14.56, "east": 121.48, "north": 14.83 } }
   ],
