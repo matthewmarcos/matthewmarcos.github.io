@@ -33,7 +33,7 @@ const saving = () => Boolean(navigator.connection && navigator.connection.saveDa
 /* The person opened the list of maps: get what the other maps need first. */
 Kapuluan.warm = () => { if (!saving()) for (const b of Kapuluan.bases) if (b.soft) Kapuluan.loadScript(b.soft.file).catch(() => {}); };
 /* A browser that has time left does this next. Safari has no requestIdleCallback. */
-const idle = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 1000 }) : setTimeout(done, 50)));
+const idle = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 250 }) : setTimeout(done, 50)));
 /* Every topic file sets the same TOPIC and TOPIC_DATA globals. A file runs and its load event fires in one step, so read them right after it. */
 const loadOverlay = async (cfg) => (cfg.data ? Kapuluan.loadScript(cfg.data).then(() => cfg.loaded = cfg.loaded || { topic: window.TOPIC, items: window.TOPIC_DATA }) : {});
 
@@ -200,7 +200,9 @@ async function sharpen(W) {
   await W.ground.sharpen(idle);
   for (const f of [base.soft, ...sharp]) delete window[f.name]; // the text is not needed again
   emit('sharp', { base: base.slug });
-  if (!saving()) for (const o of Kapuluan.overlaysOn(base.slug)) { await idle(); await loadOverlay(o).catch(() => {}); } // a change of topic is then immediate
+  if (saving()) return;
+  for (const o of Kapuluan.overlaysOn(base.slug)) { await idle(); await loadOverlay(o).catch(() => {}); } // a change of topic is then immediate
+  if (W.ground.rest) W.ground.rest();
 }
 
 /* ---------------- overlays: each one draws into its own group and label layer, so switching is show and hide ---------------- */

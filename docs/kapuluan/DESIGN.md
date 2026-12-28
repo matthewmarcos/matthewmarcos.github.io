@@ -21,6 +21,8 @@ Platform: web, phone first. One look, one mode.
 - 2026-12-27: Time of day and weather are in one box beside the Sky button. The box does not block the map, so you see each change. It shows only on a base map that has a sky.
 - 2026-12-27: No sound and no score on events of war. Each text has its source.
 - 2026-12-27: The grey text and the gold text are darker than before. The old contrast was 4.1 to 1 and 3.1 to 1. The minimum is 4.5 to 1.
+- 2026-12-29: The page opens with a still picture of the map, then the 3D map with soft land, then the sharp land. A person on a slow phone sees the map after about 2 seconds, not 9.
+- 2026-12-29: Large pictures and the other topics load only when nothing else has to. With "data saver" on, they load only when you come near or open them.
 
 ## Known gaps
 

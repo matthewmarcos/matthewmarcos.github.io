@@ -106,7 +106,9 @@ decodeRegions(base.soft ? window[base.soft.name].regions : window[base.regions.n
     for (let k = 0; k < p.length; k += 2) { minX = Math.min(minX, p[k]); maxX = Math.max(maxX, p[k]); minZ = Math.min(minZ, p[k + 1]); maxZ = Math.max(maxZ, p[k + 1]); }
   });
   const base0 = new THREE.Color(PALETTE[i % PALETTE.length]);
-  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.0, emissive: 0x000000, polygonOffset: true, polygonOffsetFactor: -i * 0.6, polygonOffsetUnits: -i * 2 });
+  // Two regions can touch at the same depth, so each one is a little nearer than the one before. The factor stays 0: with it, a slope that is
+  // nearly edge-on comes through the ridge in front of it as a dark line.
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.0, emissive: 0x000000, polygonOffset: true, polygonOffsetUnits: -i * 2 });
   sky.patch(mat, `
     vec4 rt = relief();
     diffuseColor.rgb *= mix(uBase * 0.55, landColor(rt), vTop);

@@ -1,6 +1,7 @@
 /* Makes public/kapuluan/engine/vendor/three.js from the official npm package, so that the page loads no code from other sites.
      node tools/kapuluan/build_three.mjs
    It stops if the package does not match the checksum below, which is `npm view three@0.187.0 dist.integrity`.
+   Then run trim_three.mjs, which takes out what Kapuluan does not use.
    The result is one classic script that sets window.THREE: a browser does not load a module from file://. */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';

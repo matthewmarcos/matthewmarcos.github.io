@@ -69,3 +69,10 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 36. Read the credit line on both base maps. The names are different. Press All credits. The credits page opens in a new tab.
 37. Press Quiz. The quiz opens. Press Back to the map. The map opens.
 38. In the quiz, answer one question and press the link to the map. The correct overlay opens in a new tab.
+
+## Opening on a slow connection (first server, or the built site)
+
+39. In the Chrome developer tools, set the network to "Slow 4G" and disable the cache. Load the page. A still picture of the map shows first. Then the 3D map takes its place, and nothing jumps.
+40. Wait. The coasts and the mountains get sharp. The map does not stop while you move it.
+41. Zoom to the mountains north of Baguio. There are no thin dark lines on the slopes, and no dark band along the line between two regions.
+42. Open `#metro-manila/kasaysayan`. Wait until all files are loaded. The land around the city is as green and as sharp as in the last release.

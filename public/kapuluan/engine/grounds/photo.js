@@ -115,7 +115,7 @@ own.uWide.value = await firstPicture;
 let widest = base.soft ? 0 : first.w; // of the pictures of the whole map that are here
 const better = (spec) => later(spec, (t) => { if (spec.w < widest) { t.dispose(); return; } widest = spec.w; own.uWide.value.dispose(); own.uWide.value = t; });
 const addFirst = base.soft ? better(first) : () => {}, addWide = better(wide);
-let closeUp = !close;   // the sharper picture is here, or there is none
+let spare = false, closeUp = !close;   // the sharper picture is here, or there is none
 const addClose = close && later(close, (t) => { own.uClose.value = t; own.uCloseOn.value = 1; closeUp = true; });
 const box = own.uCloseBox.value, overClose = (x, z) => close && x > box.x && x < box.x + box.z && z > box.y && z < box.y + box.w;
 return {
@@ -130,11 +130,13 @@ return {
   update(cur) {
     addFirst();
     if (!base.soft) addWide(); // from the start distance of the others, the first picture is as sharp as the screen
-    // near the ground, get the picture of the place in view before the one of the whole map. A person who stays far away downloads neither.
-    const here = overClose(cur.tx, cur.tz);
-    if (here && cur.dist < 1100) addClose();
-    if (cur.dist < 0.8 * base.camera.start * base.unitsPerKm && (closeUp || !here)) addWide();
+    // near the ground, get the picture of the place in view before the one of the whole map
+    const cityFirst = overClose(cur.tx, cur.tz) && cur.dist < 1100;
+    if (cityFirst) addClose();
+    if ((spare || cur.dist < 0.8 * base.camera.start * base.unitsPerKm) && (closeUp || !cityFirst)) addWide();
   },
+  /* Everything else is here, so there is time for the large picture too. */
+  rest() { spare = true; },
 };
 };
 })();

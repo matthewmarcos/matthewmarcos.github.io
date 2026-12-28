@@ -52,6 +52,11 @@ The first point is a step from 0, 0.
 The scripts that made the plain files of the Philippines are not in this repository. The plain files are in the history of
 Git, at commit 50cd162: `engine/data/terrain.js` and `engine/data/regions.js`.
 
+## Three.js
+
+`build_three.mjs` makes the full `engine/vendor/three.js`. `trim_three.mjs` then takes out what Kapuluan does not use: 118 KB
+to download, not 187 KB. Its first lines say how. If the engine uses a new part of Three.js, run both again.
+
 ## Measure the speed
 
 `node dev/kapuluan/speed.mjs` opens the built site in Chrome with a simulated slow connection. Its first lines say how.

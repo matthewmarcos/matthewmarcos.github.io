@@ -56,14 +56,16 @@ function refine(P, tris, maxEdge, passes) {
 /* Turn the shared edge of two triangles where that makes them less thin (Delaunay). Thin triangles look like cracks on a steep slope.
    Changes `tris` in place. The rim stays as it is, because each of its edges has only one triangle. */
 function evenOut(P, tris) {
-  const n = tris.length, twin = new Int32Array(n).fill(-1), open = new Map(), size = P.length / 2;
+  const n = tris.length, twin = new Int32Array(n).fill(-1);
   const next = (e) => (e % 3 === 2 ? e - 2 : e + 1), prev = (e) => (e % 3 === 0 ? e + 2 : e - 1); // edge e goes from corner e to the next corner
   const pair = (e, f) => { twin[e] = f; if (f >= 0) twin[f] = e; };
+  const from = new Int32Array(P.length / 2).fill(-1), also = new Int32Array(n); // the edges that start at a point: from[point], then also[edge]
   for (let e = 0; e < n; e++) {
-    const a = tris[e], b = tris[next(e)], other = open.get(b * size + a);
-    if (other === undefined) open.set(a * size + b, e); else pair(e, other);
+    const a = tris[e], b = tris[next(e)];
+    for (let f = from[b]; f >= 0; f = also[f]) if (tris[next(f)] === a) { pair(e, f); break; }
+    also[e] = from[a]; from[a] = e;
   }
-  const todo = Array.from({ length: n }, (_, e) => e);
+  const todo = []; for (let e = 0; e < n; e++) if (twin[e] > e) todo.push(e);
   for (let most = 20 * n; todo.length && most; most--) {
     const e = todo.pop(), f = twin[e]; if (f < 0) continue;
     const a = tris[e], b = tris[next(e)], c = tris[prev(e)], d = tris[prev(f)];

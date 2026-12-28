@@ -12,9 +12,9 @@ Kapuluan.base({
   "soft": { "file": "bases/metro-manila/soft.js", "name": "MANILA_SOFT", "picture": { "w": 1024, "h": 1024, "quality": 45 } },
   "terrain": { "file": "bases/metro-manila/heights.js", "name": "MANILA_HEIGHTS", "w": 1536, "h": 1536 },
   "pictures": [
-    { "file": "bases/metro-manila/first.js", "name": "MANILA_FIRST", "w": 2048, "h": 2048, "quality": 60 },
-    { "file": "bases/metro-manila/ground.js", "name": "MANILA_GROUND", "w": 4096, "h": 4096, "quality": 72, "late": true },
-    { "file": "bases/metro-manila/city.js", "name": "MANILA_CITY", "w": 3008, "h": 5216, "quality": 68, "late": true,
+    { "file": "bases/metro-manila/first.js", "name": "MANILA_FIRST", "w": 2048, "h": 2048, "quality": 55 },
+    { "file": "bases/metro-manila/ground.js", "name": "MANILA_GROUND", "w": 4096, "h": 4096, "quality": 50, "late": true },
+    { "file": "bases/metro-manila/city.js", "name": "MANILA_CITY", "w": 3008, "h": 5216, "quality": 50, "late": true,
       "area": { "west": 120.89, "south": 14.32, "east": 121.17, "north": 14.79 } }
   ],
   "clouds": { "from": 260, "to": 1500, "layers": 6, "height": 78, "gap": 3.2 },
