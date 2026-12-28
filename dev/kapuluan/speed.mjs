@@ -349,15 +349,17 @@ async function changes(site, key) {
   await p.picture(join(out, `manila-${key}-${site.name}-later.webp`));
   const from = p.net.length;
   const t0 = Date.now();
+  let city = null; // when the sharp picture of the city is here. The other files are for the land around it
   await p.run(`Object.assign(kapuluan.goal, { dist: 260, tx: 0, tz: -40 })`);
   for (let quiet = 0, n = from; quiet < 15 && Date.now() - t0 < 90000; await sleep(200)) {
     quiet = p.net.length === n && p.net.length > from ? quiet + 1 : 0;
     n = p.net.length;
+    if (!city && p.net.slice(from).some((r) => /city\.js/.test(r.url))) city = Date.now() - t0;
     if (p.loading.size)
       quiet = 0; // a large file can take longer than the 12 s below
     else if (Date.now() - t0 > 12000 && p.net.length === from) break;
   }
-  result['zoom to the city'] = { ms: Date.now() - t0 - 3000, kb: kb(p.net.slice(from)) };
+  result['zoom to the city'] = { city, ms: Date.now() - t0 - 3000, kb: kb(p.net.slice(from)) };
   await sleep(2000);
   await p.picture(join(out, `city-${key}-${site.name}.webp`));
   result.errors = [...(await p.run('__t.errors')), ...p.console];
