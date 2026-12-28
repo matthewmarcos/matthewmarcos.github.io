@@ -66,6 +66,21 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 33. With the box open, move the map. The box stays. Press Escape or the X. The box closes.
 34. On a phone: open a site while the box is open. The box closes and the panel opens. Pull the panel down. The Sky button is there again.
 35. Change to the Philippines. The Sky button is not there. Change back. The time and the weather are as you set them.
-36. Read the credit line on both base maps. The names are different. Press All credits. The credits page opens in a new tab.
+36. Read the credit line on all base maps. The names are different. Press All credits. The credits page opens in a new tab.
 37. Press Quiz. The quiz opens. Press Back to the map. The map opens.
 38. In the quiz, answer one question and press the link to the map. The correct overlay opens in a new tab.
+
+## Rizal and the trails (first server)
+
+39. Open `#rizal/landas`. The map shows five lines: one orange, four light blue. There are no errors in the console. Record the time to the first picture. The first picture is a small one. A few seconds later the sharp one takes its place, with no flash and no change of colour.
+40. Open the picker. Rizal is in the list of base maps, with its outline. Trails is on Rizal only.
+41. Press the line of Daraitan and Tinipak. The panel opens, and the camera goes to the mountain. The whole trail is in the part of the map that you can see. Do the same for the other four trails. No name covers a different name. Mount Mapalad and Mount Batolusong share the path near San Andres, and a press there opens Mapalad: press Batolusong near its top.
+42. Move the slider below the height profile, with a finger and with the arrow keys. A red dot moves along the line. The text shows the distance and the height.
+43. Press a name in the list of stops. The slider and the dot go there.
+44. Turn the map around a mountain. The part of the line behind the mountain is thin and faint. The line does not flicker and does not go into the ground.
+45. Zoom in to the limit at Mount Irid, then tilt to the horizon. The camera stays above the ground. The picture is soft but not broken.
+46. Drag the map across high mountains and low valleys. The camera goes up and down smoothly. Then zoom in to the limit, tilt to the horizon and turn with Q and E: the camera must not shake.
+47. Look at the panel with no photo: the profile is at the top, and no empty frame shows. Look at the cards in the list: each one has a small profile.
+48. Read "Before you go" and "About this line" on each trail. Press each source link.
+49. On a real iPhone, open Metro Manila, zoom in, then open Rizal and a trail. Record a crash or a reload. Rizal loads `ground.js` (3072 x 3600) after the first view, and `trails.js` (4096 x 3364) when you open a trail or zoom in. Then put the browser in the background for a minute and come back: the map, the lines and the pictures are there.
+50. Change to Metro Manila and to the Philippines, then back. The camera, the lines and the labels are correct each time.

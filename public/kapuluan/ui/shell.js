@@ -252,7 +252,7 @@ function layout() {
   if (!Kapuluan.setPadding) return;   // the screen can turn before the engine is ready
   const top = $('#k-top').getBoundingClientRect().bottom;
   Kapuluan.setPadding(sheet.phone
-    ? { top, bottom: sheet.half + dock.offsetHeight }
+    ? { top, right: innerWidth - $('#k-controls').getBoundingClientRect().right + $('#k-in').offsetWidth + 6, bottom: sheet.half + dock.offsetHeight + $('#credit').offsetHeight + 6 } // the buttons and the credit are above the sheet
     : { right: panel.offsetWidth, bottom: dock.offsetHeight ? dock.offsetHeight + 48 : 0 });
 }
 addEventListener('resize', layout);
