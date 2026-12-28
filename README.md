@@ -41,7 +41,7 @@ imports, so it's unit-testable on its own — that's where the tests are.
 
 A map is a **base map** ([bases/](public/kapuluan/bases/): the Philippines, Metro Manila, Rizal) with an
 **overlay** on it (a folder with a `topic.js`, such as `likha/`). `#metro-manila/likha` opens both.
-To add a place, see [tools/kapuluan](tools/kapuluan/README.md). `credits.html` lists every source and
+To add a place or to change the hikes, see [tools/kapuluan](tools/kapuluan/README.md). `credits.html` lists every source and
 tool.
 
 ## Development

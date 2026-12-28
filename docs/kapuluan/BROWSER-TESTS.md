@@ -84,3 +84,20 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 48. Read "Before you go" and "About this line" on each trail. Press each source link.
 49. On a real iPhone, open Metro Manila, zoom in, then open Rizal and a trail. Record a crash or a reload. Rizal loads `ground.js` (3072 x 3600) after the first view, and `trails.js` (4096 x 3364) when you open a trail or zoom in. Then put the browser in the background for a minute and come back: the map, the lines and the pictures are there.
 50. Change to Metro Manila and to the Philippines, then back. The camera, the lines and the labels are correct each time.
+
+## The hikes (first server)
+
+51. Open `#akyat`. At 1280 x 800 the list is open on the right, with 100 hikes in the order 1 to 100. On a phone the drawer is at the bottom and says "List: Hikes". There are no errors in the console.
+52. Type a name, a province and a region in the search box. The list and the markers change with each letter. The numbers of the ranks stay the same. Type a name with one wrong letter: the hike is there.
+53. On a phone, press the search button on the map. The drawer goes up, the keyboard opens, and the search box is in view. With an empty box, "Start with" shows below it and covers the filters.
+54. Press each filter. The dialog opens at that filter. On a phone it comes from the bottom. Press "7" and "8" in the difficulty bars, then "Show". The list, the count and the colour key on the map agree.
+55. Make a mix that no hike fits, for example difficulty 9 and 1 day. The page says which filter to remove, and one press removes it.
+56. Move the filters row sideways with a finger, with the drawer at half height and at full height. The drawer does not move.
+57. Open a hike in the middle of the list. The marker is in the part of the map that you can see. Press Back in the panel. The list is at the same place, and the focus is on the same row. Do it again with the Back button of the browser.
+58. Read one open, one limited and one closed hike. The status box, the difficulty marks, the rules, the fees, the organizers and the sources show. Each small number opens its source in a new tab.
+59. Copy the address of a hike, and of a list with filters. Open each one in a new tab. The same page opens.
+60. Go offline and open a hike that you did not open before. The name and the facts show, and a message says why the rest is not there. Go online. The rest loads without a press.
+61. Move the mouse over a row: its marker grows. Move the mouse over a marker: its row gets a colour.
+62. Scroll the list with a finger at full height. The search box and the filters stay at the top. It is smooth.
+63. Open a hike with a trail line, and press "See the trail on the Rizal map". The Rizal map opens with that trail.
+64. Text size 200%, then keyboard only: Tab goes from the search box to the filters and the rows. Up and Down move between rows. Escape goes from a hike to the list, then to the map.

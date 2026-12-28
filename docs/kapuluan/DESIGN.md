@@ -22,6 +22,12 @@ Platform: web, phone first. One look, one mode.
 - 2026-12-28: A trail page starts with its height profile, not with a photo. The slider moves a dot on the map, so the profile and the line explain each other.
 - 2026-12-28: A mountain hides the trail behind it, and the hidden part stays as a faint line. So you see how the trail goes around the mountain.
 - 2026-12-28: Each trail says what is not certain about its line, and that the map is not for navigation.
+- 2026-12-29: The hikes are a ranked list first, and markers second. On a wide screen the list opens with the overlay. On a phone it stays in the drawer.
+- 2026-12-29: The hikes list has its own search box, so the search button on the map opens that box. There is one search, not two.
+- 2026-12-29: The colour of a hike marker is its difficulty: light, orange, dark red, and blue-grey for no rating. The colour key on the map is the same filter as the one in the list.
+- 2026-12-29: A closed hike has a grey marker, the word "closed" in its label, and a red box at the top of its page. A colour alone never says it.
+- 2026-12-29: If a fact has no source, the page says "Not found". It never shows a guess.
+- 2026-12-29: The address holds the open place and the filters. A place that you open is one step for the Back button of the browser.
 - 2026-12-27: No sound and no score on events of war. Each text has its source.
 - 2026-12-27: The grey text and the gold text are darker than before. The old contrast was 4.1 to 1 and 3.1 to 1. The minimum is 4.5 to 1.
 

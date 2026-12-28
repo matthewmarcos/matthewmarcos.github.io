@@ -259,7 +259,10 @@ function guide() {
     value
       ? { ...(label && { label }), text: value, ...(ids && ids.length && { sources: ids }) }
       : null;
-  const month = (v) => (isDate(v) ? ` (${v})` : '');
+  const month = (v) =>
+    isDate(v)
+      ? ` (${new Intl.DateTimeFormat('en', { year: 'numeric', month: v.length > 4 ? 'long' : undefined, timeZone: 'UTC' }).format(new Date(v))})`
+      : '';
   const ids = new Set(records.map((r) => r.id));
   const how = organizers.howToCheck;
   return {

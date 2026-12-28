@@ -285,8 +285,8 @@ function statusHTML(h, t) {
 }
 function restHTML(h, t) {
   const src = t.sources, who = (o) => (o.url ? link(o.url, o.name) : esc(o.name)) + (o.text ? ': ' : '');
-  return `${block('About', t.about && paragraphs(t.about))}
-    ${block('Warnings', cited(t.warnings, src))}
+  return `${block('Warnings', cited(t.warnings, src))}
+    ${block('About', t.about && paragraphs(t.about))}
     ${block('Rules', cited(t.rules, src) || '<p>We found no published rules. Ask the local office.</p>')}
     ${block('Fees', cited(t.fees, src, (f) => (f.asOf ? `<span class="h-when">${esc(dateText(f.asOf))}</span> ` : '')) || '<p>We found no published fees.</p>')}
     ${block('Who runs this hike', (t.organizers && t.organizers.length ? `<ul class="h-cited">${t.organizers.map((o) => `<li>${who(o)}${esc(o.text)}${cite(o.source, src)}</li>`).join('')}</ul>` : '<p>We found no organizer with a page for this hike.</p>')

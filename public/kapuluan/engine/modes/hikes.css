@@ -58,7 +58,8 @@
 .h-facts { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); margin-top: var(--space-1); font-size: var(--type-size-sm); font-variant-numeric: tabular-nums; }
 .h-badge { display: inline-flex; align-items: center; gap: 4px; height: 1.375rem; padding: 0 6px; border: var(--border-width) solid transparent; border-radius: 6px; font-size: var(--type-size-xs); font-weight: var(--type-weight-semibold); white-space: nowrap; color: var(--color-ink-muted); }
 #sb-body .h-badge .k-icon { width: 0.875rem; height: 0.875rem; stroke-width: 2.25; }
-.h-facts .h-badge { margin-inline-start: -7px; min-width: 5.25rem; }
+.h-facts .h-badge { margin-inline-start: -7px; min-width: 5rem; }
+@media (max-width: 400px) { .h-of { display: none; } }   /* so that the facts stay on one line */
 .h-badge.limited, .h-badge.unclear { background: var(--color-accent-soft); color: var(--color-accent-ink); }
 .h-badge.closed { background: var(--color-bad-soft); color: var(--color-bad); }
 
