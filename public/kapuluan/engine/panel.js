@@ -21,6 +21,9 @@ function fillPhoto(el, src, alt) {
   img.src = src;
 }
 
+/* the gallery comes only when a place has two or more photos. Without it (offline) the first photo stays. */
+const addGallery = (place, photos, name) => Kapuluan.loadScript('ui/gallery.js').then(() => { if (place.isConnected) return Kapuluan.ui.gallery(place, photos, name); }).catch(() => {});
+
 Kapuluan.createPanel = function () {
   const PHOTOS = window.PH_PHOTOS; // keyed by Wikipedia article title. No entry means no photo.
   const body = $('#sb-body'), back = $('#sb-back');
@@ -64,19 +67,20 @@ Kapuluan.createPanel = function () {
         <div class="ct"><div class="nm">${esc(d.name)}</div><div class="hk">${esc(d.hook)}</div>${chip(d)}</div></button>`).join('')}</div>`;
   /* the page of one item. `meta` is the HTML of its chips. */
   function showItem(d, { meta, sections, placeholderNote = PLACEHOLDER_NOTE }) {
-    show(`
+    const p = PHOTOS[d.wiki];
+    show(`<article class="k-place${p ? '' : ' k-no-photo'}"><div class="k-place-photo">
     ${photoHTML(d, 'big')}
-    <div class="credit" id="credit-line"></div>
+    <div class="credit" id="credit-line"></div></div><div class="k-place-text">
     ${d.placeholder ? `<div class="ph-note">${esc(placeholderNote)}</div>` : ''}
     <h1 class="dname">${esc(d.name)}</h1>
     ${d.local ? `<p class="local">${esc(d.local)}</p>` : ''}
     <div class="meta">${meta}</div>
     ${sections.map((s) => sectionHTML(s, d)).join('')}
-    ${sourcesHTML(d.sources)}`, { canGoBack: true });
-    const p = PHOTOS[d.wiki];
+    ${sourcesHTML(d.sources)}</div></article>`, { canGoBack: true });
     if (!p) return;
     fillPhoto(body.querySelector('.big'), p.big, d.name);
     $('#credit-line').innerHTML = 'Photo: ' + Kapuluan.photoCredit(p);
+    if (p.more && p.more.length) addGallery(body.querySelector('.k-place'), [p, ...p.more], d.name);
   }
   return {
     body, show, showItem, cardsHTML, photoHTML, sourcesHTML,

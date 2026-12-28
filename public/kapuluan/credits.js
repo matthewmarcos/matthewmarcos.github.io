@@ -10,7 +10,9 @@
     }).join('') + '</div>';
   }).join('');
   $('#jump').innerHTML = K.CREDITS.map(function (g, i) { return '<a href="#g' + i + '">' + esc(g.title) + '</a>'; }).join('') + '<a href="#g-photos">Photos</a>';
-  var photos = Object.keys(PH_PHOTOS).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return { title: k, p: PH_PHOTOS[k] }; });
+  var photos = Object.keys(PH_PHOTOS).sort(function (a, b) { return a.localeCompare(b); }).flatMap(function (k) {
+    return [PH_PHOTOS[k]].concat(PH_PHOTOS[k].more || []).map(function (p) { return { title: k, p: p }; });
+  });
   function show() {
     var q = $('#find').value.trim().toLowerCase();
     var hit = photos.filter(function (x) { return (x.title + ' ' + x.p.by + ' ' + x.p.file + ' ' + x.p.license).toLowerCase().includes(q); });

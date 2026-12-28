@@ -1,6 +1,7 @@
 /* Serve Kapuluan for a preview, with no install and no build.
      node dev/kapuluan/serve.mjs                    http://127.0.0.1:37630/kapuluan/index.html
-     node dev/kapuluan/serve.mjs --samples          the same, with invented overlays that test the timeline and a long picker
+     node dev/kapuluan/serve.mjs --samples          the same, with invented overlays that test the timeline and a long picker,
+                                                    and with extra photos that test the gallery (sample-photos.js)
      PORT=8446 HOST=127.0.0.1 node dev/kapuluan/serve.mjs
    The samples come from this folder, which is outside public/, so they never go on the site. */
 import { createServer } from 'node:http';
@@ -23,9 +24,16 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
 };
-const SAMPLE_FILES = ['samples.js', 'sample-overlays.js', 'sample-data.js'];
+const SAMPLE_FILES = [
+  'samples.js',
+  'sample-overlays.js',
+  'sample-data.js',
+  'sample-photos.js',
+  'gallery-test.html',
+  'gallery-test.js',
+];
 const TAGS =
-  '<script src="samples/samples.js" defer></script>\n<script src="samples/sample-overlays.js" defer></script>\n';
+  '<script src="samples/samples.js" defer></script>\n<script src="samples/sample-overlays.js" defer></script>\n<script src="samples/sample-photos.js" defer></script>\n';
 
 createServer(async (req, res) => {
   try {
