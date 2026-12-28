@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The browser loads only what this list names: files of this site and Wikimedia photos. src/kapuluan/security.test.ts checks it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src data: https://thumb.wikimedia.org https://upload.wikimedia.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src https://thumb.wikimedia.org https://upload.wikimedia.org; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kapuluan: 3D exploration maps of the Philippines</title>
@@ -47,7 +47,6 @@
   <div id="k-note" role="status"><span id="k-note-text"></span><button type="button" id="k-note-again" hidden>Try again</button></div>
 </header>
 <div id="k-found" class="k-sr" role="status"></div>
-<div id="tools" hidden></div>
 
 <div id="k-controls" role="group" aria-label="Map controls">
   <button type="button" id="k-north" class="k-btn" aria-label="Turn north up" title="Turn north up" data-icon="compass"></button>
@@ -92,31 +91,31 @@
 
 <!-- Plain classic scripts, no bundler: this page works when double-clicked (file://) and over http.
      Data files are not listed here: the engine loads the ones that the open map needs. -->
-<script src="engine/kit.js"></script>
-<script src="engine/registry.js"></script>
-<script src="engine/panel.js"></script>
-<script src="engine/sky.js"></script>
-<script src="engine/grounds/regions.js"></script>
-<script src="engine/grounds/photo.js"></script>
-<script src="engine/modes/regions.js"></script>
-<script src="engine/modes/points.js"></script>
-<script src="engine/modes/pins.js"></script>
-<script src="engine/engine.js"></script>
-<script src="engine/data/credits.js"></script>
-<script src="bases/philippines/base.js"></script>
-<script src="bases/metro-manila/base.js"></script>
-<script src="lasa/topic.js"></script>
-<script src="kasaysayan/topic.js"></script>
-<script src="bundok/topic.js"></script>
-<script src="katutubo/topic.js"></script>
-<script src="likha/topic.js"></script>
-<script src="ui/icons.js"></script>
-<script src="ui/timeline-clock.js"></script>
-<script src="ui/timeline.js"></script>
-<script src="ui/sheet.js"></script>
-<script src="ui/sky.js"></script>
-<script src="ui/picker.js"></script>
-<script src="ui/shell.js"></script>
-<script src="ui/start.js"></script>
+<script src="engine/kit.js" defer></script>
+<script src="engine/registry.js" defer></script>
+<script src="engine/panel.js" defer></script>
+<script src="engine/sky.js" defer></script>
+<script src="engine/grounds/regions.js" defer></script>
+<script src="engine/grounds/photo.js" defer></script>
+<script src="engine/modes/regions.js" defer></script>
+<script src="engine/modes/points.js" defer></script>
+<script src="engine/modes/pins.js" defer></script>
+<script src="engine/engine.js" defer></script>
+<script src="engine/data/credits.js" defer></script>
+<script src="bases/philippines/base.js" defer></script>
+<script src="bases/metro-manila/base.js" defer></script>
+<script src="lasa/topic.js" defer></script>
+<script src="kasaysayan/topic.js" defer></script>
+<script src="bundok/topic.js" defer></script>
+<script src="katutubo/topic.js" defer></script>
+<script src="likha/topic.js" defer></script>
+<script src="ui/icons.js" defer></script>
+<script src="ui/timeline-clock.js" defer></script>
+<script src="ui/timeline.js" defer></script>
+<script src="ui/sheet.js" defer></script>
+<script src="ui/sky.js" defer></script>
+<script src="ui/picker.js" defer></script>
+<script src="ui/shell.js" defer></script>
+<script src="ui/start.js" defer></script>
 </body>
 </html>

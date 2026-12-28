@@ -26,15 +26,19 @@ const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-redu
 Kapuluan.state = { base: null, overlay: null };
 Kapuluan.mode = null;
 
-/* the files that a base map needs before it can open */
+/* the files that a base map needs before it can open, and those of an overlay */
 const baseFiles = (base) => [base.terrain, base.regions, ...(base.pictures || [])].filter((f) => f && f.file && !f.late).map((f) => f.file);
+/* Every topic file sets the same TOPIC and TOPIC_DATA globals. A file runs and its load event fires in one step, so read them right after it. */
+const loadOverlay = async (cfg) => (cfg.data ? Kapuluan.loadScript(cfg.data).then(() => cfg.loaded = cfg.loaded || { topic: window.TOPIC, items: window.TOPIC_DATA }) : {});
 
 Kapuluan.start = async function start() {
 const photos = Kapuluan.loadScript('engine/data/photos.js');
 photos.catch(() => {}); // reported below
 const three = Kapuluan.loadScript('engine/vendor/three.js');
-// ask for the first base map now, so that it comes at the same time as the code. Not the overlay: those files share one global name.
-for (const f of baseFiles(Kapuluan.bases.find((b) => b.slug === Kapuluan.parseHash(location.hash).base))) Kapuluan.loadScript(f).catch(() => {}); // createWorld reports it
+// ask for what the address names now, so that it comes at the same time as the code
+const first = Kapuluan.parseHash(location.hash);
+for (const f of baseFiles(Kapuluan.bases.find((b) => b.slug === first.base))) Kapuluan.loadScript(f).catch(() => {}); // createWorld reports it
+loadOverlay(Kapuluan.overlays.find((o) => o.slug === first.overlay)).catch(() => {}); // createOverlay reports it
 three.catch(() => {}); // reported below
 try { await three; await photos; } catch (e) { emit('error', { message: e.message }); throw e; }
 const THREE = window.THREE;
@@ -85,73 +89,95 @@ function cancelFly() { if (fly) { Object.assign(goal, cur); fly = null; } }
 const nearestTurn = () => Math.round(cur.heading / (2 * Math.PI)) * 2 * Math.PI;
 function resetView() { flyTo({ ...world.home, heading: nearestTurn() }, 900); }
 
-/* What the interface covers while the panel is open. Until the page calls setPadding, these are the sizes in engine.css. */
-let given = null;
-const padding = (phoneTop = 0) => given || (innerWidth >= 760 ? { top: 0, right: 420, bottom: 0, left: 0 } : { top: innerHeight * phoneTop, right: 0, bottom: innerHeight * 0.62, left: 0 });
-Kapuluan.setPadding = (p) => { given = p && { top: 0, right: 0, bottom: 0, left: 0, ...p }; };
-/* Fly to a ground point so that it lands in the middle of the part of the screen that stays free.
-   phoneTop is the part of a phone screen that a tall header covers. It counts only until the page calls setPadding. */
-function frame(x, z, dist, phoneTop) {
-  const p = padding(phoneTop), heading = goal.heading, pitch = 50 * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
+/* What the interface covers while the panel is open. */
+let padding = { top: 0, right: 0, bottom: 0, left: 0 };
+Kapuluan.setPadding = (p) => { padding = { top: 0, right: 0, bottom: 0, left: 0, ...p }; };
+/* Fly to a ground point so that it lands in the middle of the part of the screen that stays free. */
+function frame(x, z, dist) {
+  const p = padding, heading = goal.heading, pitch = 50 * DEG, d = clamp(dist, world.MIN_D, world.MAX_D), upp = unitsPerPx(d);
   const [rx, rz] = rgt(heading), [fx, fz] = fwd(heading);
   const side = (p.right - p.left) / 2 * upp, down = (p.bottom - p.top) / 2 * upp / Math.cos(pitch);
   flyTo({ tx: x + rx * side - fx * down, tz: z + rz * side - fz * down, dist: d, pitch, heading });
 }
 /* Distance at which a ground box of w by h fits the free part of the screen. */
 function distToFit(w, h) {
-  const p = padding(), pitch = 50 * DEG, tanH = Math.tan(camera.fov * DEG / 2);
+  const p = padding, pitch = 50 * DEG, tanH = Math.tan(camera.fov * DEG / 2);
   const aspect = Math.max(innerWidth - p.left - p.right, 200) / Math.max(innerHeight - p.top - p.bottom, 200);
   return Math.max((h * Math.cos(pitch) + 30) * 1.75 / (2 * tanH), (w + 30) * 1.75 / (2 * tanH * aspect));
 }
 /* true when a label at px (x, y) is on screen and not under the open panel */
 function onScreen(x, y, inset = 0) {
-  const p = document.body.classList.contains('sb-open') ? padding() : { right: 0 };
+  const p = document.body.classList.contains('sb-open') ? padding : { right: 0 };
   return x > 0 && x < innerWidth - p.right - inset && y > 0 && y < innerHeight;
 }
 
 Kapuluan.view = {
   zoomBy(factor) { flyTo({ dist: goal.dist / factor }, 300); },
   resetView, resetNorth() { flyTo({ heading: nearestTurn() }, 500); },
-  get heading() { return cur.heading; }, get pitch() { return cur.pitch; },
+  get heading() { return cur.heading; },
   get atMin() { return goal.dist <= world.MIN_D * 1.001; }, get atMax() { return goal.dist >= world.MAX_D * 0.999; },
 };
 
 /* ---------------- base maps: each one is a scene of its own, made on first use and then kept ---------------- */
-const worlds = {};
+const worlds = {}, redraw = new Set();
+/* The browser can take the GPU away, for example from a phone in the background. Three.js uploads its textures again when it comes back.
+   What only the GPU had must be made again here. */
+canvas.addEventListener('webglcontextrestored', () => redraw.forEach((make) => make()));
+
+/* Relief map, one RGBA cell per height: slope normal (x, z), height (square root) and `alpha` (one byte per cell, or nothing).
+   Shading per pixel from this map is finer than the mesh. The GPU draws it, because 4 million cells take a phone a quarter of a second. */
+function reliefMap(T, elev, rise, alpha) {
+  const target = new THREE.WebGLRenderTarget(T.w, T.h, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8 });
+  const cells = (data, format, type) => { const t = new THREE.DataTexture(data, T.w, T.h, format, type); t.needsUpdate = true; return t; };
+  const uniforms = { uHeights: { value: cells(elev, THREE.RedIntegerFormat, THREE.UnsignedShortType) }, uAlpha: { value: alpha ? cells(alpha, THREE.RedFormat) : null } };
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms, depthTest: false,
+    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `uniform highp usampler2D uHeights; uniform sampler2D uAlpha;
+      float height(ivec2 p){ return float(texelFetch(uHeights, clamp(p, ivec2(0), ivec2(${T.w - 1}, ${T.h - 1})), 0).r); }
+      void main(){
+        ivec2 p = ivec2(gl_FragCoord.xy), x = ivec2(1, 0), z = ivec2(0, 1);
+        vec2 g = vec2(height(p + x) - height(p - x), height(p + z) - height(p - z)) * ${(rise / 1000 / (2 * T.cell)).toExponential()};
+        gl_FragColor = floor(vec4(127.5 - g * 127.0 / sqrt(dot(g, g) + 1.0), sqrt(height(p) / ${T.maxLand.toFixed(1)}) * 255.0, ${alpha ? 'texelFetch(uAlpha, p, 0).r * 255.0 + 0.5' : '255.0'})) / 255.0;
+      }`,
+  }));
+  quad.frustumCulled = false;
+  const make = () => { renderer.setRenderTarget(target); renderer.render(quad, camera); renderer.setRenderTarget(null); uniforms.uHeights.value.dispose(); if (alpha) uniforms.uAlpha.value.dispose(); }; // 8 MB that nothing else reads
+  make(); redraw.add(make);
+  return target.texture;
+}
+
 async function createWorld(base) {
-  await Promise.all(baseFiles(base).map(Kapuluan.loadScript));
   const { lonX, latZ } = plane(base), u = base.unitsPerKm, m = base.margin * u, a = base.area;
   const west = lonX(a.west), east = lonX(a.east), north = latZ(a.north), south = latZ(a.south);
   const BOUNDS = { minX: west - m, maxX: east + m, minZ: north - m, maxZ: south + m };
   const MAP_CENTER = new THREE.Vector2((west + east) / 2, (north + south) / 2);
-  const T = window[base.terrain.name], terrain = await decodeTerrain(T), rise = base.exaggeration * u, heightAt = heightReader(T, terrain.elev);
   const scene = new THREE.Scene();
   const sky = Kapuluan.createSky({ THREE, scene, renderer, base, bounds: BOUNDS, center: MAP_CENTER });
+  redraw.add(sky.redraw);
   const W = {
-    THREE, scene, camera, renderer, canvas, base, sky, T, terrain, rise, BOUNDS, MAP_CENTER, lonX, latZ, unitsPerKm: u,
+    THREE, scene, camera, renderer, canvas, base, sky, redraw, rise: base.exaggeration * u, BOUNDS, MAP_CENTER, lonX, latZ, unitsPerKm: u,
     closeUp: (base.camera.closeUp || 1) * u,   // an item's own viewing distance (km) to world units on this map
     MIN_D: base.camera.min * u, MAX_D: base.camera.max * u,
-    surfaceY: (x, z) => 1.0 + rise * heightAt(x, z) / 1000,
-    reliefTexture(pixels) {
-      const t = new THREE.DataTexture(pixels, T.w, T.h, THREE.RGBAFormat);
-      t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
-      return t;
-    },
     home: { tx: MAP_CENTER.x, tz: MAP_CENTER.y, heading: 0, pitch: 55 * DEG, dist: base.camera.start * u, ...base.camera.home },
     contains: (lon, lat) => lon >= a.west && lon <= a.east && lat >= a.south && lat <= a.north,
     overlays: {},
   };
+  /* The heights come last, so a ground does all other work before it waits for them: const { T, terrain, surfaceY, relief } = await W.heights */
+  W.heights = Kapuluan.loadScript(base.terrain.file).then(async () => {
+    const T = window[base.terrain.name], terrain = await decodeTerrain(T), heightAt = heightReader(T, terrain.elev);
+    return Object.assign(W, { T, terrain, surfaceY: (x, z) => 1.0 + W.rise * heightAt(x, z) / 1000, relief: (alpha) => reliefMap(T, terrain.elev, W.rise, alpha) });
+  });
+  W.heights.catch(() => {}); // the ground reports it
   W.ground = await Kapuluan.grounds[base.ground](W);
   return W;
 }
 
-/* ---------------- overlays: each one draws into its own group, label layer and tools row, so switching is show and hide ---------------- */
+/* ---------------- overlays: each one draws into its own group and label layer, so switching is show and hide ---------------- */
 async function createOverlay(W, cfg) {
-  // Every topic file sets the same TOPIC and TOPIC_DATA globals. A file runs and its load event fires in one step, so read them right after it.
-  if (cfg.data && !cfg.loaded) { await Kapuluan.loadScript(cfg.data); cfg.loaded = { topic: window.TOPIC, items: window.TOPIC_DATA }; }
-  const own = { scene: new THREE.Group(), labelsEl: document.createElement('div'), toolsEl: document.createElement('div') };
-  W.scene.add(own.scene); $('#labels').append(own.labelsEl); $('#tools').append(own.toolsEl);
-  const { topic, items } = cfg.loaded || {};
+  const { topic, items } = await loadOverlay(cfg);
+  const own = { scene: new THREE.Group(), labelsEl: document.createElement('div') };
+  W.scene.add(own.scene); $('#labels').append(own.labelsEl);
   // The same overlay on a smaller base map shows only what lies on that map.
   const local = { ...cfg, topic, items: items && items.filter((d) => W.contains(d.lon, d.lat)) };
   const K = {
@@ -162,7 +188,7 @@ async function createOverlay(W, cfg) {
   };
   return { cfg, ...own, mode: Kapuluan.modes[cfg.mode](K, local) };
 }
-function showLayer(o, on) { o.scene.visible = on; o.labelsEl.hidden = o.toolsEl.hidden = !on; }
+function showLayer(o, on) { o.scene.visible = on; o.labelsEl.hidden = !on; }
 
 /* Keep the address equal to what is open, also after a link that failed, so that the same link works again. */
 function showHash() {

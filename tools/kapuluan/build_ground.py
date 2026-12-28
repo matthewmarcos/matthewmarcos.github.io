@@ -160,19 +160,32 @@ def write_js(base, spec, note, value):
     print(f"{path.name}: {raw / 1e6:.2f} MB, {len(zlib.compress(path.read_bytes(), 6)) / 1e6:.2f} MB as sent (gzip)")
 
 
+def write_picture(base, pic, image):
+    out, years = io.BytesIO(), base["build"]["years"]
+    image.save(out, "webp", quality=pic["quality"], method=6)
+    write_js(base, pic, f"Contains modified Copernicus Sentinel data {min(years)}-{max(years)}. Sentinel-2 L2A, several dates, clouds removed.",
+             json.dumps("data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()))
+
+
+def steps(plane, bits):
+    """Each value as its step from left + up - corner, folded so that small steps of both signs are small numbers."""
+    v = np.pad(plane.astype(np.int32), ((1, 0), (1, 0)))
+    step = v[1:, 1:] - v[:-1, 1:] - v[1:, :-1] + v[:-1, :-1]
+    step = step.astype(np.int16 if bits == 16 else np.int8).astype(np.int32)
+    return np.where(step < 0, -2 * step - 1, 2 * step).ravel()
+
+
 def write_terrain(base, elev, water):
-    """The format that engine/kit.js decodes: heights in metres as steps from the cell before, then water at full size."""
+    """The format that engine/kit.js decodes: heights in metres (high bytes, low bytes), then water at full size."""
     spec, a, u = base["terrain"], base["area"], base["unitsPerKm"]
     per_lon = round(KM_LAT * math.cos(math.radians(base["origin"]["lat"])), 4) * u
     x0, x1 = ((a[k] - base["origin"]["lon"]) * per_lon for k in ("west", "east"))
     z0 = -(a["north"] - base["origin"]["lat"]) * KM_LAT * u
-    v = np.round(elev).astype(np.int32)
-    step = v - np.pad(v, ((1, 0), (0, 0)))[:-1] - np.pad(v, ((0, 0), (1, 0)))[:, :-1] + np.pad(v, ((1, 0), (1, 0)))[:-1, :-1]
-    step = (step & 65535).ravel()
+    step = steps(np.round(elev), 16)
     data = zlib.compress((step >> 8).astype(np.uint8).tobytes() + (step & 255).astype(np.uint8).tobytes()
-                         + (water * 255).astype(np.uint8).tobytes(), 9)
-    head = dict(w=spec["w"], h=spec["h"], x0=round(x0, 3), z0=round(z0, 3), cell=round((x1 - x0) / spec["w"], 6), maxLand=int(v.max()),
-                steps="plane", data=base64.b64encode(data).decode())
+                         + steps(water * 255, 8).astype(np.uint8).tobytes(), 9)
+    head = dict(w=spec["w"], h=spec["h"], x0=round(x0, 3), z0=round(z0, 3), cell=round((x1 - x0) / spec["w"], 6),
+                maxLand=int(np.round(elev).max()), data=base64.b64encode(data).decode())
     write_js(base, spec, "Copernicus DEM GLO-30, resampled. (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, "
              "provided under COPERNICUS by the European Union and ESA; all rights reserved.", json.dumps(head))
 
@@ -196,14 +209,14 @@ if __name__ == "__main__":
     write_terrain(base, d["elev"], d["water"])
 
     scenes = None
-    for i, pic in enumerate(base["pictures"]):
+    small, *pictures = base["pictures"]
+    for i, pic in enumerate(pictures):
         saved = work / f"{args.slug}-picture{i}.npy"
         if not saved.exists():
             scenes = scenes or list_scenes(todo["tiles"], [(y, m) for y in todo["years"] for m in todo["months"]], todo["dates"])
             print("dates:", ", ".join(sorted(date for date, _ in scenes)))
             np.save(saved, build_picture(Grid(pic.get("area", base["area"]), pic["w"], pic["h"]), scenes)[0])
-        out = io.BytesIO()
-        finish_picture(np.load(saved)).save(out, "webp", quality=pic["quality"], method=6)
-        years = f"{min(todo['years'])}-{max(todo['years'])}"
-        write_js(base, pic, f"Contains modified Copernicus Sentinel data {years}. Sentinel-2 L2A, several dates, clouds removed.",
-                 json.dumps("data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()))
+        image = finish_picture(np.load(saved))
+        write_picture(base, pic, image)
+        if i == 0:  # the first view shows a small copy of the wide picture
+            write_picture(base, small, image.resize((small["w"], small["h"]), Image.LANCZOS))
