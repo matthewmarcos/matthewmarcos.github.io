@@ -58,11 +58,13 @@ async function loadPicture(spec) {
 /* Get a picture once the map shows. The map is complete without it, so after a failure just try again later. */
 function later(spec, show) {
   let asked = false;
-  return () => {
+  const get = () => {
     if (asked) return;
     asked = true;
-    loadPicture(spec).then(show).catch(() => setTimeout(() => { asked = false; }, 30000));
+    loadPicture(spec).then(show).catch(() => setTimeout(get.reset, 30000));
   };
+  get.reset = () => { asked = false; };
+  return get;
 }
 const hazeEdge = (mat, fade) => { // runs after the fog, in the same colour space as the fog
   const before = mat.onBeforeCompile;
@@ -111,6 +113,11 @@ return {
   update(cur) {
     sharpen();
     if (close && cur.dist < (close.from || 1100)) addClose(); // a person who stays far away never downloads it
+  },
+  /* Another base map opens. A phone has not enough memory for the sharp pictures of two maps. This one comes back from its Blob, with no download. */
+  leave() {
+    if (!own.uCloseOn.value) return;
+    own.uCloseOn.value = 0; own.uClose.value.dispose(); own.uClose.value = blank; addClose.reset();
   },
 };
 };

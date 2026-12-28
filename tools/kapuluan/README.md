@@ -10,6 +10,8 @@ python3 tools/kapuluan/build_ground.py metro-manila --work /tmp/kapuluan
 
 It needs no account or key. A map of 128 km by 128 km takes about 10 minutes, most of it download.
 The work folder keeps the raw results. Delete a file there to make it again.
+Metro Manila was made before the tool learned to join tiles and to remove haze. If you make its pictures again, compare
+Laguna de Bay with the live picture first: in a sample, the lake was darker and less even.
 
 ## Add a place
 
@@ -25,7 +27,7 @@ The work folder keeps the raw results. Delete a file there to make it again.
 7. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
 8. Run `npm test`.
 
-`sharpen` on a picture (0 to 1) makes edges sharper. `from` on the late picture is the camera distance, in world units,
+`sharpen` on a picture (0 to 1) makes edges sharper. `from` on the close picture is the camera distance, in world units,
 at which it loads. `camera.startPhone` is the first distance on a narrow screen. `camera.follow` keeps the camera above the mountains. Use it on a
 map where a person can come nearer than about 10 km.
 

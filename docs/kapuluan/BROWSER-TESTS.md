@@ -66,7 +66,7 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 33. With the box open, move the map. The box stays. Press Escape or the X. The box closes.
 34. On a phone: open a site while the box is open. The box closes and the panel opens. Pull the panel down. The Sky button is there again.
 35. Change to the Philippines. The Sky button is not there. Change back. The time and the weather are as you set them.
-36. Read the credit line on both base maps. The names are different. Press All credits. The credits page opens in a new tab.
+36. Read the credit line on all base maps. The names are different. Press All credits. The credits page opens in a new tab.
 37. Press Quiz. The quiz opens. Press Back to the map. The map opens.
 38. In the quiz, answer one question and press the link to the map. The correct overlay opens in a new tab.
 

@@ -224,7 +224,7 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
     showLayer(active, false);
     document.body.classList.remove('m-' + active.cfg.mode);
   }
-  if (world !== W) { world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); [lift, over] = groundLevel(); applyCamera(); }
+  if (world !== W) { if (world && world.ground.leave) world.ground.leave(); world = W; fly = null; moving = true; Object.assign(goal, W.home); Object.assign(cur, W.home); [lift, over] = groundLevel(); applyCamera(); }
   active = next; mode = Kapuluan.mode = active.mode;
   showLayer(active, true);
   document.body.classList.add('m-' + cfg.mode);
