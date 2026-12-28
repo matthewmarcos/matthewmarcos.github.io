@@ -11,6 +11,7 @@
      Kapuluan.view                          zoomBy(factor), resetView(), resetNorth(), heading, pitch, atMin, atMax
      Kapuluan.setPadding({ top, right, bottom, left })   px that the interface covers while the panel is open
      Kapuluan.setSky({ hour, weather })     time of day and weather
+     Kapuluan.warm()                        gets the first data of every map, before the person chooses one
    Events on document: kapuluan:loading, kapuluan:change, kapuluan:ready (first picture), kapuluan:sharp (all detail is in place), kapuluan:error, kapuluan:select, kapuluan:camera */
 (function () {
 'use strict';
@@ -28,6 +29,9 @@ Kapuluan.mode = null;
 
 /* the files that a base map needs before it can open, and those of an overlay */
 const baseFiles = (base) => (base.soft ? [base.soft] : [base.terrain, base.regions, ...(base.pictures || [])]).filter((f) => f && f.file && !f.late).map((f) => f.file);
+const saving = () => Boolean(navigator.connection && navigator.connection.saveData);
+/* The person opened the list of maps: get what the other maps need first. */
+Kapuluan.warm = () => { if (!saving()) for (const b of Kapuluan.bases) if (b.soft) Kapuluan.loadScript(b.soft.file).catch(() => {}); };
 /* A browser that has time left does this next. Safari has no requestIdleCallback. */
 const idle = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 1000 }) : setTimeout(done, 50)));
 /* Every topic file sets the same TOPIC and TOPIC_DATA globals. A file runs and its load event fires in one step, so read them right after it. */
@@ -151,7 +155,7 @@ function reliefMap(T, elev, rise, alpha) {
   quad.frustumCulled = false;
   const make = () => { renderer.setRenderTarget(target); renderer.render(quad, camera); renderer.setRenderTarget(null); uniforms.uHeights.value.dispose(); if (alpha) uniforms.uAlpha.value.dispose(); }; // 8 MB that nothing else reads
   make(); redraw.add(make);
-  target.texture.remake = make; // after the heights change
+  target.texture.release = () => { redraw.delete(make); target.dispose(); };
   return target.texture;
 }
 
@@ -174,15 +178,17 @@ async function createWorld(base) {
   /* The heights come last, so a ground does all other work before it waits for them: const { T, terrain, surfaceY, relief } = await W.heights */
   const early = base.soft || base.terrain;
   W.heights = Kapuluan.loadScript(early.file).then(() => {
-    const T = base.soft ? window[early.name].terrain : window[early.name], terrain = decodeTerrain(T), heightAt = heightReader(T, terrain.elev);
-    return Object.assign(W, { T, terrain, surfaceY: (x, z) => 1.0 + W.rise * heightAt(x, z) / 1000, relief: (alpha) => reliefMap(T, terrain.elev, W.rise, alpha) });
+    let heightAt;
+    W.take = (T) => { W.T = T; W.terrain = decodeTerrain(T); heightAt = heightReader(T, W.terrain.elev); };
+    W.take(base.soft ? window[early.name].terrain : window[early.name]);
+    return Object.assign(W, { surfaceY: (x, z) => 1.0 + W.rise * heightAt(x, z) / 1000, relief: (alpha) => reliefMap(W.T, W.terrain.elev, W.rise, alpha) });
   });
   W.heights.catch(() => {}); // the ground reports it
   W.ground = await Kapuluan.grounds[base.ground](W);
   if (base.soft) sharpen(W).catch(() => {});
   return W;
 }
-/* The map opened with soft data. Get the sharp data once the first picture shows, and put it in the same arrays, so that all that reads the heights is right. */
+/* The map opened with soft data. Get the sharp data once the first picture shows. surfaceY() then reads the sharp heights, and the ground makes its land again. */
 async function sharpen(W) {
   const { base } = W, sharp = [base.terrain, base.regions].filter(Boolean);
   await shown;
@@ -190,12 +196,11 @@ async function sharpen(W) {
     try { await Promise.all(sharp.map((f) => Kapuluan.loadScript(f.file))); break; } catch (e) { await new Promise((done) => setTimeout(done, Math.min(wait, 60000))); }
   }
   await idle();
-  const { elev, plane } = decodeTerrain(window[base.terrain.name]);
-  await idle();
-  W.terrain.elev.set(elev); W.terrain.plane.set(plane);
+  W.take(window[base.terrain.name]);
   await W.ground.sharpen(idle);
   for (const f of [base.soft, ...sharp]) delete window[f.name]; // the text is not needed again
   emit('sharp', { base: base.slug });
+  if (!saving()) for (const o of Kapuluan.overlaysOn(base.slug)) { await idle(); await loadOverlay(o).catch(() => {}); } // a change of topic is then immediate
 }
 
 /* ---------------- overlays: each one draws into its own group and label layer, so switching is show and hide ---------------- */

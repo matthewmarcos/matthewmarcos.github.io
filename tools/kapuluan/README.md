@@ -25,17 +25,33 @@ The work folder keeps the raw results. Delete a file there to make it again.
 7. Add the place to `bases` in the credits (`public/kapuluan/engine/data/credits.js`), and check the years.
 8. Run `npm test`.
 
-## Terrain file
+## Pack the ground for the browser
+
+```sh
+node tools/kapuluan/pack.mjs metro-manila /tmp/kapuluan
+```
+
+A map has its ground two times. The `soft` file is small and opens the map. The sharp files are more exact and take its
+place a moment later. `LEVELS` in `pack.mjs` says how exact each one is. The page reads them with `engine/unpack.js`.
+
+The tool reads the plain files of the work folder: `<slug>-terrain.js`, `<slug>-regions.js` (only if the map has regions)
+and `<slug>-soft.webp`, the wide picture at 1024 px.
+
+## Plain terrain file
 
 `data` is base64 of a zlib stream: the high bytes of all heights, the low bytes, then a second plane.
 Heights are in metres. Each value is a step from `left + up - corner`, and steps are folded: 0, -1, 1, -2, 2...
 are 0, 1, 2, 3, 4... The second plane is water (0 or 255) at full size for the `photo` ground, and sea depth at half size for
 the `regions` ground.
 
-## Region file
+## Plain region file
 
 `polys` has the rings of a region as `[x, z, x, z...]` in steps of 0.01 world units from the point before.
 The first point is a step from 0, 0.
 
-The scripts that made `engine/data/terrain.js` and `engine/data/regions.js` (the Philippines) are not in
-this repository. They write plain numbers, so pack their output as described above (`steps()` in `build_ground.py`).
+The scripts that made the plain files of the Philippines are not in this repository. The plain files are in the history of
+Git, at commit 50cd162: `engine/data/terrain.js` and `engine/data/regions.js`.
+
+## Measure the speed
+
+`node dev/kapuluan/speed.mjs` opens the built site in Chrome with a simulated slow connection. Its first lines say how.

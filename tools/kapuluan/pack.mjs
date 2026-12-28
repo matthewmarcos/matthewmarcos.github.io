@@ -20,10 +20,10 @@ const { number, blocks, field, mask, ring, reader, ZIGZAG, WAVE, LEARN, CONTEXTS
 /* How exact each file is. `step` is in metres. `grid` and `loose` are in units of the region file (0.01 km). */
 const LEVELS = {
   philippines: {
-    soft: { step: 100, sea: 40, grid: 20, loose: 40 },
+    soft: { half: true, step: 60, sea: 32, grid: 20, loose: 40 },
     sharp: { step: 10, sea: 8, grid: 5, loose: 4 },
   },
-  'metro-manila': { soft: { step: 70 }, sharp: { step: 10 } },
+  'metro-manila': { soft: { half: true, step: 70 }, sharp: { step: 10 } },
 };
 
 function writer() {
@@ -221,25 +221,38 @@ const NOTE = {
 }[slug];
 const base64 = (bytes) => Buffer.from(bytes).toString('base64');
 
-function terrain({ step, sea }) {
+/* a grid at half the width and height: each cell is the middle of four */
+function halve(src, w) {
+  const out = new src.constructor(src.length / 4);
+  for (let i = 0; i < out.length; i++) {
+    const at = 2 * (i % (w / 2)) + 2 * w * Math.floor(i / (w / 2));
+    out[i] = Math.round((src[at] + src[at + 1] + src[at + w] + src[at + w + 1]) / 4);
+  }
+  return out;
+}
+function terrain({ half, step, sea }) {
+  const size = half ? { w: T.w / 2, h: T.h / 2, cell: 2 * T.cell } : {};
+  const head = { ...T, ...size, step, ...(sea && { sea }) };
+  const land = half ? halve(elev, T.w) : elev;
+  const other = half ? halve(plane, sea ? T.w / 2 : T.w) : plane;
   const bit = writer();
-  writeField(bit, elev, T.w, T.h, step);
-  if (sea) writeField(bit, plane, T.w / 2, T.h / 2, sea, true);
+  writeField(bit, land, head.w, head.h, step);
+  if (sea) writeField(bit, other, head.w / 2, head.h / 2, sea, true);
   else
     mask(
       bit,
-      T.w,
-      plane.map((v) => (v ? 1 : 0)),
+      head.w,
+      other.map((v) => (v > 127 ? 1 : 0)),
     );
   const bytes = bit.end();
-  const got = field(reader(bytes), T.w, T.h, step, new Uint16Array(elev.length), T.maxLand);
+  const got = field(reader(bytes), head.w, head.h, step, new Uint16Array(land.length), T.maxLand);
   let sum = 0;
   let n = 0;
-  elev.forEach((v, i) => v && ((sum += (got[i] - v) ** 2), n++));
+  land.forEach((v, i) => v && ((sum += (got[i] - v) ** 2), n++));
   console.log(
     `  heights: ${(bytes.length / 1024).toFixed(0)} KB, typical error ${Math.sqrt(sum / n).toFixed(1)} m`,
   );
-  return { ...T, step, ...(sea && { sea }), data: base64(bytes) };
+  return { ...head, data: base64(bytes) };
 }
 function outlines({ grid, loose }) {
   const rings = thinRegions(regions, grid, loose);

@@ -53,6 +53,33 @@ function refine(P, tris, maxEdge, passes) {
   return done;
 }
 
+/* Turn the shared edge of two triangles where that makes them less thin (Delaunay). Thin triangles look like cracks on a steep slope.
+   Changes `tris` in place. The rim stays as it is, because each of its edges has only one triangle. */
+function evenOut(P, tris) {
+  const n = tris.length, twin = new Int32Array(n).fill(-1), open = new Map(), size = P.length / 2;
+  const next = (e) => (e % 3 === 2 ? e - 2 : e + 1), prev = (e) => (e % 3 === 0 ? e + 2 : e - 1); // edge e goes from corner e to the next corner
+  const pair = (e, f) => { twin[e] = f; if (f >= 0) twin[f] = e; };
+  for (let e = 0; e < n; e++) {
+    const a = tris[e], b = tris[next(e)], other = open.get(b * size + a);
+    if (other === undefined) open.set(a * size + b, e); else pair(e, other);
+  }
+  const todo = Array.from({ length: n }, (_, e) => e);
+  for (let most = 20 * n; todo.length && most; most--) {
+    const e = todo.pop(), f = twin[e]; if (f < 0) continue;
+    const a = tris[e], b = tris[next(e)], c = tris[prev(e)], d = tris[prev(f)];
+    const ax = P[2 * a] - P[2 * d], az = P[2 * a + 1] - P[2 * d + 1], bx = P[2 * b] - P[2 * d], bz = P[2 * b + 1] - P[2 * d + 1], cx = P[2 * c] - P[2 * d], cz = P[2 * c + 1] - P[2 * d + 1];
+    const turn = (bx - ax) * (cz - az) - (bz - az) * (cx - ax); // the sign is the way that the triangle goes round
+    const inside = (ax * ax + az * az) * (bx * cz - cx * bz) - (bx * bx + bz * bz) * (ax * cz - cx * az) + (cx * cx + cz * cz) * (ax * bz - bx * az);
+    if (inside * Math.sign(turn) <= 1e-7) continue; // d is outside the circle through a, b and c
+    const bc = next(e), ca = prev(e), ad = next(f), db = prev(f); // the new triangles are a, d, c and d, b, c
+    const tbc = twin[bc], tad = twin[ad];
+    tris[bc] = d; tris[next(f)] = c;
+    pair(e, tad); pair(f, tbc); pair(bc, ad);
+    todo.push(e, ca, f, db);
+  }
+  return tris;
+}
+
 /* the bytes of a base64 text */
 function bytesOf(base64) {
   const text = atob(base64), bytes = new Uint8Array(text.length);
@@ -138,6 +165,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, inside, bytesOf, decodeTerrain, decodeRegions, heightReader, layoutLabels, plain, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, evenOut, inside, bytesOf, decodeTerrain, decodeRegions, heightReader, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();
