@@ -9,7 +9,7 @@ PORT=37630 node dev/kapuluan/serve.mjs
 PORT=37631 node dev/kapuluan/serve.mjs --samples
 ```
 
-The second server adds invented overlays with the word SAMPLE in the name, and extra photos for four foods. Do each test at 360 x 740 and 390 x 844 with touch, and at 1280 x 800 with a mouse. Record: pass, or what you saw.
+The second server adds invented overlays with the word SAMPLE in the name, and sample photos for one food. Do each test at 360 x 740 and 390 x 844 with touch, and at 1280 x 800 with a mouse. Record: pass, or what you saw.
 
 ## The four maps (first server)
 
@@ -107,7 +107,7 @@ The second server adds invented overlays with the word SAMPLE in the name, and e
 
 ## The gallery and the full screen view (second server)
 
-First open `/kapuluan/samples/gallery-test.html` and press each "Test" button. All lines must say ok. Then do these by hand, because they need a finger or an eye. Uraro cookies has 4 photos, Bulalo 2, Balut 12, and one photo of Bicol express does not load. Sisig has 1. Mount Ragang in Mountains has none.
+First open `/kapuluan/samples/gallery-test.html` and press each "Test" button. All lines must say ok. Then do these by hand, because they need a finger or an eye. Uraro cookies and Bulalo have real extra photos. Balut has 12 photos that are samples, and its photo 2 does not load. Mount Ragang in Mountains has no photo.
 
 39. On a phone, open Uraro cookies and swipe the photo at half height and at full height. The photo follows the finger. A swipe up or down moves the panel, not the photo.
 40. Press a photo. It opens large. Swipe, tap two times to zoom, move the zoomed photo, spread two fingers, and pull down to close.

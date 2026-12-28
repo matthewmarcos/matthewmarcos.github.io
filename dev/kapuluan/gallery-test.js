@@ -83,8 +83,16 @@ window.show = async (what) => {
   }
   out.textContent = JSON.stringify(what);
 };
+/* The checks need places with exactly 1 and 4 photos, so they do not depend on the real photos of today. */
+function fixPhotos() {
+  const all = W.PH_PHOTOS;
+  const copy = (t) => ({ ...all[t], more: undefined, alt: `SAMPLE photo: this is ${t}` });
+  delete all.Sisig.more;
+  all.Uraro.more = ['Puto Calasiao', 'Piaya (food)', 'Binagol'].map(copy);
+}
 async function common(phone) {
   log(`-- ${W.innerWidth} x ${W.innerHeight}`);
+  fixPhotos();
   ok(
     'gallery files do not load at the start',
     !W.performance.getEntriesByType('resource').some((r) => /gallery/.test(r.name)),
@@ -241,7 +249,7 @@ async function common(phone) {
   ok('two taps zoom', !!$('.k-zoomed'));
   $('.k-view-close').click();
   await wait(400);
-  await open('bicol express');
+  await open('balut');
   await until(() => $('.k-gallery'));
   $('.k-next').click();
   await until(() => $$('.k-slide')[1].querySelector('.k-fail button'), 12000);
@@ -401,7 +409,7 @@ const views = {
   'PC side': [1280, 800, ['uraro']],
   'PC full': [1280, 800, ['uraro'], 'full'],
   'PC large': [1280, 800, ['uraro'], 'large'],
-  'PC one full': [1280, 800, ['sisig'], 'full'],
+  'PC one full': [1280, 800, ['tawilis'], 'full'],
   'Phone half': [390, 844, ['uraro']],
   'Phone sheet': [390, 844, ['uraro'], 'sheet'],
   'Phone large': [390, 844, ['uraro'], 'large'],
