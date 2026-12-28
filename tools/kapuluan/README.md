@@ -28,7 +28,7 @@ Laguna de Bay with the live picture first: in a sample, the lake was darker and 
 8. Run `npm test`.
 
 `sharpen` on a picture (0 to 1) makes edges sharper. `from` on the close picture is the camera distance, in world units,
-at which it loads. `camera.startPhone` is the first distance on a narrow screen. `camera.follow` keeps the camera above the mountains. Use it on a
+at which it loads. `camera.startPhone` is the first distance on a narrow screen, and `camera.homePhone` changes the first place there. `camera.follow` keeps the camera above the mountains. Use it on a
 map where a person can come nearer than about 10 km.
 
 ## Add a trail

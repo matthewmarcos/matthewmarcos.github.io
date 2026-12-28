@@ -7,7 +7,7 @@ Kapuluan.base({
   "area": { "west": 121.08, "south": 14.33021, "east": 121.56, "north": 14.875 },
   "margin": -5,
   "exaggeration": 1.7,
-  "camera": { "start": 31, "startPhone": 56, "min": 4.5, "max": 92, "closeUp": 1, "follow": true, "home": { "tx": 145, "tz": -205, "pitch": 0.72 } },
+  "camera": { "start": 31, "startPhone": 56, "min": 4.5, "max": 92, "closeUp": 1, "follow": true, "home": { "tx": 145, "tz": -205, "pitch": 0.72 }, "homePhone": { "tx": 180, "tz": -135 } },
   "ground": "photo",
   "terrain": { "file": "bases/rizal/terrain.js", "name": "RIZAL_TERRAIN", "w": 1536, "h": 1800 },
   "pictures": [

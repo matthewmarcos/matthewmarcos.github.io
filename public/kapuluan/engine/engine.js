@@ -171,7 +171,7 @@ async function createWorld(base) {
     THREE, scene, camera, renderer, canvas, base, sky, redraw, rise: base.exaggeration * u, BOUNDS, MAP_CENTER, lonX, latZ, unitsPerKm: u,
     closeUp: (base.camera.closeUp || 1) * u,   // an item's own viewing distance (km) to world units on this map
     MIN_D: base.camera.min * u, MAX_D: base.camera.max * u,
-    home: { tx: MAP_CENTER.x, tz: MAP_CENTER.y, heading: 0, pitch: 55 * DEG, dist: (innerWidth < 760 && base.camera.startPhone || base.camera.start) * u, ...base.camera.home },
+    home: { tx: MAP_CENTER.x, tz: MAP_CENTER.y, heading: 0, pitch: 55 * DEG, dist: (innerWidth < 760 && base.camera.startPhone || base.camera.start) * u, ...base.camera.home, ...(innerWidth < 760 && base.camera.homePhone) },
     contains: (lon, lat) => lon >= a.west && lon <= a.east && lat >= a.south && lat <= a.north,
     overlays: {},
   };

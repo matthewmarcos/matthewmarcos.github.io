@@ -106,7 +106,7 @@ function nameAt(s) {
 const mode = Kapuluan.modes.points({ ...K, ui,
   get time() { return K.time; },
   selected(item) { if (!item) openTrail(null); K.selected(item); },
-}, { ...cfg, points: { listHint: 'a line', solid: true, minLabels: 8, tip: (it) => `${esc(it.name)} &middot; ${esc(it.stat)}`, frameDist: (it) => (Math.max(it.sbox.w, it.sbox.h) / K.unitsPerKm * 1.35 + 3.6) * (innerWidth < 760 ? 1.5 : 1), ...cfg.points } });
+}, { ...cfg, points: { listHint: 'a line', solid: true, minLabels: 8, tip: (it) => `${esc(it.name)} &middot; ${esc(it.stat)}`, frameDist: (it) => (Math.max(it.sbox.w, it.sbox.h) / K.unitsPerKm * 1.35 + 3.6) * (innerWidth < 760 ? 1.7 : 1), ...cfg.points } });
 K.labelsEl.append(layer); layer.append(dot);
 
 return { ...mode,
