@@ -20,7 +20,8 @@ The page was opened in a real desktop browser (Chromium) on 2026-12-29: all 25 h
 - Changed by the second check: Pulag now names the year-end closure (Dec 31, 2026 to Jan 1, 2027). Sicapoo is now `unclear`: Calanasan suspended all tourism there on April 21, 2026, and no reopening notice was found. Mantalingajan is now `unclear`: its newest proof of a climb is from May 2025.
 - Ulap and Ugo reopened on May 1, 2026 after the April closure (Philstar, May 4, 2026), as the records say. Bakun has no reopening notice.
 - Fixed in the engine: the photo of a hike did not load (`panel.js` passed a string where a list was needed, and the browser asked for one letter at a time).
-- Not done: the iPhone test, and a look at PHIVOLCS on the day of the release for Kanlaon and Mayon.
+- Also checked on 2026-12-29: all 25 difficulty numbers appear on the cited Pinoy Mountaineer pages; the heights match known figures, with the Pinatubo viewpoint (960 m) and the Sicapoo range (2,354 or 2,361 m) stated in the text; all source links were opened (bot-blocked sites answered 403 or 406, two dead links were replaced with archive copies). PHIVOLCS on Dec 29: Kanlaon still Level 3, Mayon Level 2.
+- Not done: the iPhone test.
 
 ## What is left
 

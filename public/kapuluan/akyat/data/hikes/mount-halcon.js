@@ -95,7 +95,7 @@ Kapuluan.hike("mount-halcon", {
   },
   {
    "name": "Lantuag Outdoors",
-   "url": "https://www.pinoytrails.com/mount-halcon-sojourn-sialdang/",
+   "url": "https://web.archive.org/web/20170604074222/http://www.pinoytrails.com/mount-halcon-sojourn-sialdang/",
    "text": "It led a climb on the Bayanan trail in April 2017. We found no newer climb.",
    "source": 6
   },
@@ -174,7 +174,7 @@ Kapuluan.hike("mount-halcon", {
   },
   {
    "title": "Mount Halcon: Sojourn in Sialdang",
-   "url": "https://www.pinoytrails.com/mount-halcon-sojourn-sialdang/",
+   "url": "https://web.archive.org/web/20170604074222/http://www.pinoytrails.com/mount-halcon-sojourn-sialdang/",
    "publisher": "Pinoy Trails",
    "read": "2026-12-29"
   },

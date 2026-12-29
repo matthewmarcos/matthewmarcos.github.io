@@ -128,7 +128,7 @@ Kapuluan.hike("mount-mayon", {
   },
   {
    "title": "Probe underway on Mayon's summit backdoor climbers",
-   "url": "https://www.pna.gov.ph/articles/1223458",
+   "url": "https://web.archive.org/web/20240623073720/https://www.pna.gov.ph/articles/1223458",
    "publisher": "Philippine News Agency",
    "read": "2026-12-29"
   },
