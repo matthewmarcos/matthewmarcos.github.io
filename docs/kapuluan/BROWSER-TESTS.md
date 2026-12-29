@@ -9,7 +9,7 @@ PORT=37630 node dev/kapuluan/serve.mjs
 PORT=37631 node dev/kapuluan/serve.mjs --samples
 ```
 
-The second server adds invented overlays with the word SAMPLE in the name. Do each test at 360 x 740 and 390 x 844 with touch, and at 1280 x 800 with a mouse. Record: pass, or what you saw.
+The second server adds invented overlays with the word SAMPLE in the name, and sample photos for one food. Do each test at 360 x 740 and 390 x 844 with touch, and at 1280 x 800 with a mouse. Record: pass, or what you saw.
 
 ## The four maps (first server)
 
@@ -91,3 +91,27 @@ The second server adds invented overlays with the word SAMPLE in the name. Do ea
 52. Read "Before you go" and "About this line" on each trail. Press each source link.
 53. On a real iPhone, open Metro Manila, zoom in, then open Rizal and a trail. Record a crash or a reload. Rizal loads `ground.js` (3072 x 3600) after the first view, and `trails.js` (4096 x 3364) when you open a trail or zoom in. Then put the browser in the background for a minute and come back: the map, the lines and the pictures are there.
 54. Change to Metro Manila and to the Philippines, then back. The camera, the lines and the labels are correct each time.
+
+55. Open `#rizal/landas`. The map shows five lines: one orange, four light blue. There are no errors in the console. Record the time to the first picture. The first picture is a small one. A few seconds later the sharp one takes its place, with no flash and no change of colour.
+56. Open the picker. Rizal is in the list of base maps, with its outline. Trails is on Rizal only.
+57. Press the line of Daraitan and Tinipak. The panel opens, and the camera goes to the mountain. The whole trail is in the part of the map that you can see. Do the same for the other four trails. No name covers a different name. Mount Mapalad and Mount Batolusong share the path near San Andres, and a press there opens Mapalad: press Batolusong near its top.
+58. Move the slider below the height profile, with a finger and with the arrow keys. A red dot moves along the line. The text shows the distance and the height.
+59. Press a name in the list of stops. The slider and the dot go there.
+60. Turn the map around a mountain. The part of the line behind the mountain is thin and faint. The line does not flicker and does not go into the ground.
+61. Zoom in to the limit at Mount Irid, then tilt to the horizon. The camera stays above the ground. The picture is soft but not broken.
+62. Drag the map across high mountains and low valleys. The camera goes up and down smoothly. Then zoom in to the limit, tilt to the horizon and turn with Q and E: the camera must not shake.
+63. Look at the panel with no photo: the profile is at the top, and no empty frame shows. Look at the cards in the list: each one has a small profile.
+64. Read "Before you go" and "About this line" on each trail. Press each source link.
+65. On a real iPhone, open Metro Manila, zoom in, then open Rizal and a trail. Record a crash or a reload. Rizal loads `ground.js` (3072 x 3600) after the first view, and `trails.js` (4096 x 3364) when you open a trail or zoom in. Then put the browser in the background for a minute and come back: the map, the lines and the pictures are there.
+66. Change to Metro Manila and to the Philippines, then back. The camera, the lines and the labels are correct each time.
+
+## The gallery and the full screen view (second server)
+
+First open `/kapuluan/samples/gallery-test.html` and press each "Test" button. All lines must say ok. Then do these by hand, because they need a finger or an eye. Uraro cookies and Bulalo have real extra photos. Balut has 12 photos that are samples, and its photo 2 does not load. Mount Ragang in Mountains has no photo.
+
+39. On a phone, open Uraro cookies and swipe the photo at half height and at full height. The photo follows the finger. A swipe up or down moves the panel, not the photo.
+40. Press a photo. It opens large. Swipe, tap two times to zoom, move the zoomed photo, spread two fingers, and pull down to close.
+41. On a phone, use the Back button or the Back swipe with a large photo open. The photo closes and the page stays.
+42. On a computer, press Full screen. The photo stays in view while the text scrolls. Press Back to see the list in full screen, and open a card.
+43. Turn on VoiceOver or TalkBack. Each photo has its number and its caption.
+44. Set the network to offline and go to a photo that did not load yet. The message says that you are offline. Set it to online. The photo loads.

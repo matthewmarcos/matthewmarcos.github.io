@@ -103,10 +103,38 @@ describe('kapuluan photos', () => {
   it('each have an author, a licence and a page', () => {
     const box = sandbox();
     box.load('engine/data/photos.js');
-    const photos = Object.entries(box.win.PH_PHOTOS as Record<string, Record<string, string>>);
+    type Photo = Record<'by' | 'license' | 'page' | 'small' | 'big', string> & { more?: Photo[] };
+    const photos = Object.entries(box.win.PH_PHOTOS as Record<string, Photo>);
     expect(photos.length).toBeGreaterThan(0);
-    const bad = photos.filter(([, p]) => !(p.by && p.license && p.page && p.small && p.big));
+    const all = photos.flatMap(([title, p]) =>
+      [p, ...(p.more ?? [])].map((x) => ({ title, ...x })),
+    );
+    const bad = all.filter((p) => !(p.by && p.license && p.page && p.small && p.big));
+    expect(bad.map((p) => p.title)).toEqual([]);
+    // the same photo two times in one gallery is a mistake
+    expect(
+      photos
+        .filter(([, p]) => {
+          const pages = [p, ...(p.more ?? [])].map((x) => x.page);
+          return new Set(pages).size < pages.length;
+        })
+        .map(([title]) => title),
+    ).toEqual([]);
+  });
+  it('each say what they show when a place has more than one', () => {
+    const box = sandbox();
+    box.load('engine/data/photos.js');
+    type Photo = { more?: { alt?: string }[] };
+    const photos = Object.entries(box.win.PH_PHOTOS as Record<string, Photo>);
+    const bad = photos.filter(([, p]) => p.more?.some((x) => !x.alt));
+    expect(photos.some(([, p]) => p.more)).toBe(true);
     expect(bad.map(([title]) => title)).toEqual([]);
+  });
+  it('have a gallery that loads only when a place needs it', () => {
+    expect(scripts).not.toContain('ui/gallery.js');
+    expect(page).not.toContain('gallery.css');
+    for (const f of ['ui/gallery.js', 'ui/gallery.css'])
+      expect(existsSync(resolve(root, f))).toBe(true);
   });
 });
 

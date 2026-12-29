@@ -1301,6 +1301,7 @@ window.TOPIC_DATA = [
   "category": "mountain",
   "rank": 20,
   "hook": "Crash site of President Ramon Magsaysay's plane in 1957.",
+  "wiki": "Mt. Manunggal",
   "frame": 90,
   "about": "Mt. Manunggal is the third highest peak in Cebu, in Barangay Magsaysay, Balamban. It lies inside the Central Cebu Protected Landscape.",
   "facts": [
@@ -1827,6 +1828,7 @@ window.TOPIC_DATA = [
   "category": "dormant",
   "rank": 25,
   "hook": "Broad volcano range of northern Negros with a crater lake camp.",
+  "wiki": "Mt. Mandalagan",
   "frame": 140,
   "about": "Mandalagan is a large complex volcano in northern Negros, about 26 km across at its base. It has seven volcanic centres and at least five craters or calderas, some up to 2 km wide.",
   "facts": [
@@ -2249,6 +2251,7 @@ window.TOPIC_DATA = [
   "category": "dormant",
   "rank": 35,
   "hook": "A natural park with twin crater lakes, mudpots and hot springs.",
+  "wiki": "Mahagnao Volcano",
   "frame": 90,
   "about": "Mahagnao lies mainly in Burauen, Leyte. It has two crater lakes on its south flank, Danao and Malagsom, plus fumaroles, mudpots and hot springs.",
   "facts": [

@@ -106,6 +106,7 @@ ui.sheet = function sheet({ el, header, body, floor, ceiling, onSettle = () => {
     if (!touch.owner) {
       const dx = x - touch.x, dy = y - touch.y;
       if (!dx && !dy) return;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 5 && e.target.closest('.k-shots')) return;   // photos also move sideways: wait until the direction is clear
       touch.owner = Math.abs(dy) > Math.abs(dx) && (at !== 'full' || (body.scrollTop <= 0 && dy > 0)) ? 'sheet' : 'page';
       if (touch.owner === 'sheet') begin(touch.y);
     }
