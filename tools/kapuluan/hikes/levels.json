@@ -1,0 +1,58 @@
+{
+  "sources": [
+    {
+      "title": "PinoyMountaineer Difficulty Scale (2009)",
+      "url": "https://www.pinoymountaineer.com/2008/11/pinoymountaineer-difficulty-scale-2009.html",
+      "publisher": "Pinoy Mountaineer",
+      "date": "2008-11-25"
+    }
+  ],
+  "scaleIntro": "These are the criteria of the Pinoy Mountaineer scale, in our own words. The author says that any rating is partly a matter of opinion, and that the real effort depends on the weather, the season and the hiker. \"Trail class\" is a separate 1 to 6 scale from the same site, where a higher class means rougher and steeper ground. Rain, an unmarked trail, cold, animals and strong wind can each add 1 to the number.",
+  "scale": [
+    {
+      "text": "1, very easy: a walk of less than 30 minutes on a paved road or a clear path.",
+      "source": 0
+    },
+    { "text": "2, easy: one trail of less than 2 hours, no rougher than class 2.", "source": 0 },
+    {
+      "text": "3, mild: less than 2 hours with some parts above class 3, or 2 to 5 hours with nothing above class 2.",
+      "source": 0
+    },
+    {
+      "text": "4, average: 2 to 5 hours with parts of class 3 or more, or 5 to 9 hours with nothing above class 2.",
+      "source": 0
+    },
+    {
+      "text": "5, moderate: 5 to 9 hours with parts of class 3 or more, or any long trek with nothing above class 2.",
+      "source": 0
+    },
+    {
+      "text": "6, challenging: a mountain below class 5 with conditions that the trail class does not show.",
+      "source": 0
+    },
+    {
+      "text": "7, difficult: 5 to 9 hours with parts of class 4 or more in cold weather, or a trek of 3 days or more.",
+      "source": 0
+    },
+    {
+      "text": "8, strenuous: a trek of more than 3 days in varied and possibly dangerous ground, or class 5 to 6 for 2 hours.",
+      "source": 0
+    },
+    {
+      "text": "9, technical: class 5 to 6 for more than 8 hours, a very long trek of about 4 days, or an exploring trip where reaching the top is not sure.",
+      "source": 0
+    }
+  ],
+  "levelsIntro": "The experience levels are our own guide. The difficulty numbers are not ours: they come from Pinoy Mountaineer (see above). We did not find a published standard that ties experience to a number of hikes, so the counts below are a suggestion and not a rule. When you are unsure, pick the lower level and go with an accredited guide.",
+  "levels": [
+    {
+      "text": "Beginner, difficulty 1 to 3: you are new to hiking, or you have done fewer than 5 hikes. These hikes take under 5 hours or have little scrambling. Where the park asks for a guide, take one."
+    },
+    {
+      "text": "Intermediate, difficulty 4 to 6: you have done 5 or more hikes, some of them of 5 hours or more, and at least one overnight camp. Expect long days, scrambling, and cold or rain."
+    },
+    {
+      "text": "Experienced, difficulty 7 to 9: you have done about 10 hikes, including several overnight and multi-day trips, and you are at ease on steep, wet and exposed ground. These hikes need an organizer or a guide who knows the route, and some are closed now."
+    }
+  ]
+}

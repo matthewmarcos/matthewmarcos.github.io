@@ -22,7 +22,14 @@ type Hike = {
   category: string;
   trail?: { to: string };
 };
-type Want = { q: string; days: string[]; rating: string[]; status: string[] };
+type Want = {
+  q: string;
+  days: string[];
+  rating: string[];
+  level: string[];
+  status: string[];
+  sort: string;
+};
 type Finder = {
   find(w: Want): Hike[];
   counts(w: Want, key: string): Record<string, number>;
@@ -151,7 +158,9 @@ describe('hikes filters', () => {
       q: 'Peñablanca',
       days: ['1', '3'],
       rating: ['7', 'none'],
+      level: ['beginner'],
       status: ['open'],
+      sort: 'easy',
     };
     expect(F.read(F.write(want))).toEqual(want);
     expect(F.write(F.none())).toBe('');
@@ -204,5 +213,27 @@ describe('hikes data', () => {
     const { sections, sources } = window.Kapuluan!.hikeGuide;
     expect(sections.length).toBeGreaterThan(3);
     expect(sources.length).toBeGreaterThan(0);
+  });
+});
+
+describe('hikes level, trip length and sort', () => {
+  it('puts each rated hike in one level, from the difficulty number', () => {
+    expect(ranks({ level: ['beginner'] })).toEqual([2, 3]);
+    expect(ranks({ level: ['experienced'] })).toEqual([1]);
+    expect(ranks({ level: ['intermediate'] })).toEqual([]);
+    expect(ranks({ level: ['beginner', 'experienced'] })).toEqual([1, 2, 3]);
+  });
+  it('sorts by difficulty and by days, and puts unknown values last', () => {
+    expect(ranks({ sort: 'easy' })).toEqual([2, 3, 1, 4]);
+    expect(ranks({ sort: 'hard' })).toEqual([1, 2, 3, 4]);
+    expect(ranks({ sort: 'short' })).toEqual([2, 3, 1, 4]);
+    expect(ranks({ sort: 'long' })).toEqual([1, 2, 3, 4]);
+    expect(ranks({ sort: 'nonsense' })).toEqual([1, 2, 3, 4]);
+  });
+  it('keeps the sort and the level in the address, and ignores a wrong value', () => {
+    const want = { ...F.none(), level: ['beginner'], sort: 'hard' };
+    expect(F.write(want)).toBe('level=beginner&sort=hard');
+    expect(F.read('level=beginner&sort=hard')).toEqual(want);
+    expect(F.read('level=expert&sort=zzz')).toEqual(F.none());
   });
 });

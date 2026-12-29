@@ -24,6 +24,66 @@ Kapuluan.hikeGuide = {
    "text": "The number says how hard a hike is, from 1 (easy) to 9 (very hard). The page of each hike says who gave the number, with the source. The colours on the map show it in three groups: 1 to 3, 4 to 6, and 7 to 9.\n\nIf we found no published rating, the list says \"No rating\". We do not give a number of our own."
   },
   {
+   "title": "What the difficulty numbers mean",
+   "text": "These are the criteria of the Pinoy Mountaineer scale, in our own words. The author says that any rating is partly a matter of opinion, and that the real effort depends on the weather, the season and the hiker. \"Trail class\" is a separate 1 to 6 scale from the same site, where a higher class means rougher and steeper ground. Rain, an unmarked trail, cold, animals and strong wind can each add 1 to the number.",
+   "list": [
+    {
+     "text": "1, very easy: a walk of less than 30 minutes on a paved road or a clear path.",
+     "source": 0
+    },
+    {
+     "text": "2, easy: one trail of less than 2 hours, no rougher than class 2.",
+     "source": 0
+    },
+    {
+     "text": "3, mild: less than 2 hours with some parts above class 3, or 2 to 5 hours with nothing above class 2.",
+     "source": 0
+    },
+    {
+     "text": "4, average: 2 to 5 hours with parts of class 3 or more, or 5 to 9 hours with nothing above class 2.",
+     "source": 0
+    },
+    {
+     "text": "5, moderate: 5 to 9 hours with parts of class 3 or more, or any long trek with nothing above class 2.",
+     "source": 0
+    },
+    {
+     "text": "6, challenging: a mountain below class 5 with conditions that the trail class does not show.",
+     "source": 0
+    },
+    {
+     "text": "7, difficult: 5 to 9 hours with parts of class 4 or more in cold weather, or a trek of 3 days or more.",
+     "source": 0
+    },
+    {
+     "text": "8, strenuous: a trek of more than 3 days in varied and possibly dangerous ground, or class 5 to 6 for 2 hours.",
+     "source": 0
+    },
+    {
+     "text": "9, technical: class 5 to 6 for more than 8 hours, a very long trek of about 4 days, or an exploring trip where reaching the top is not sure.",
+     "source": 0
+    }
+   ]
+  },
+  {
+   "title": "What the experience levels mean",
+   "text": "The experience levels are our own guide. The difficulty numbers are not ours: they come from Pinoy Mountaineer (see above). We did not find a published standard that ties experience to a number of hikes, so the counts below are a suggestion and not a rule. When you are unsure, pick the lower level and go with an accredited guide.",
+   "list": [
+    {
+     "text": "Beginner, difficulty 1 to 3: you are new to hiking, or you have done fewer than 5 hikes. These hikes take under 5 hours or have little scrambling. Where the park asks for a guide, take one.",
+     "source": null
+    },
+    {
+     "text": "Intermediate, difficulty 4 to 6: you have done 5 or more hikes, some of them of 5 hours or more, and at least one overnight camp. Expect long days, scrambling, and cold or rain.",
+     "source": null
+    },
+    {
+     "text": "Experienced, difficulty 7 to 9: you have done about 10 hikes, including several overnight and multi-day trips, and you are at ease on steep, wet and exposed ground. These hikes need an organizer or a guide who knows the route, and some are closed now.",
+     "source": null
+    }
+   ]
+  },
+  {
    "title": "Who runs climbs",
    "text": "Groups that a page shows running hikes in the Philippines. Not a recommendation and not a full list.",
    "cards": [
@@ -34,10 +94,10 @@ Kapuluan.hikeGuide = {
       {
        "text": "This is the \"Take 5\" group. The company name on its app is Takefive Outdoors Travel and Adventure Inc. It sells places on group hikes. It also runs hikes for one group only. You can book in its app.",
        "sources": [
-        0,
         1,
         2,
-        3
+        3,
+        4
        ]
       },
       {
@@ -60,14 +120,14 @@ Kapuluan.hikeGuide = {
        "label": "Price",
        "text": "Kupapey, Fato and Sagada trip: 4,049 pesos for each person (July 2025)",
        "sources": [
-        0
+        1
        ]
       },
       {
        "label": "Price",
        "text": "Mount Pulag: from 4,299 pesos (Ambangeg trail) and from 5,299 pesos (Akiki trail). The page says that the prices are not recent (December 2023)",
        "sources": [
-        1
+        2
        ]
       }
      ],
@@ -82,10 +142,10 @@ Kapuluan.hikeGuide = {
       {
        "text": "A hiking tour company that started in October 2010. It has day hikes for beginners and longer climbs. It also makes private trips.",
        "sources": [
-        4,
         5,
         6,
-        7
+        7,
+        8
        ]
       },
       {
@@ -117,7 +177,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A travel group with a public calendar of hikes. It also does community projects.",
        "sources": [
-        8
+        9
        ]
       },
       {
@@ -152,7 +212,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A trekking outfitter for Mount Apo. It has routes from Santa Cruz, Kidapawan and Magpet. It also goes to other mountains in Mindanao.",
        "sources": [
-        9
+        10
        ]
       },
       {
@@ -185,7 +245,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "It runs small group climbs and private climbs of Mount Apo. A group has 6 to 8 climbers.",
        "sources": [
-        10
+        11
        ]
       },
       {
@@ -208,7 +268,7 @@ Kapuluan.hikeGuide = {
        "label": "Price",
        "text": "Group climb: 12,997 pesos for each person, 8 climbers or more (February 2024)",
        "sources": [
-        10
+        11
        ]
       }
      ],
@@ -223,7 +283,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A hiking and tour company. It says that its hike coordinators have certificates in the basic mountaineering course and in basic life support.",
        "sources": [
-        11
+        12
        ]
       },
       {
@@ -257,7 +317,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "It runs Pinatubo trips by the Capas trail and by the Inararo trail.",
        "sources": [
-        12
+        13
        ]
       },
       {
@@ -280,7 +340,7 @@ Kapuluan.hikeGuide = {
        "label": "Price",
        "text": "Capas trail: from 3,100 pesos. Inararo trail: from 3,750 pesos (December 2026)",
        "sources": [
-        12
+        13
        ]
       }
      ],
@@ -295,7 +355,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "It has Mount Pulag trips each weekend.",
        "sources": [
-        13
+        14
        ]
       },
       {
@@ -318,7 +378,7 @@ Kapuluan.hikeGuide = {
        "label": "Price",
        "text": "Mount Pulag: about 2,599 pesos for each person in a large group from Baguio (December 2026)",
        "sources": [
-        13
+        14
        ]
       }
      ],
@@ -333,7 +393,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A travel agency that sells a 2 day Mount Pulag trip.",
        "sources": [
-        14
+        15
        ]
       },
       {
@@ -352,7 +412,7 @@ Kapuluan.hikeGuide = {
        "label": "Price",
        "text": "Mount Pulag: 5,890 pesos for each person (December 2026)",
        "sources": [
-        14
+        15
        ]
       }
      ],
@@ -367,7 +427,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A new site where organizers list group hikes. You cannot book yet. It says that a \"Verified\" badge means that it checked the ID and the business permit of the organizer.",
        "sources": [
-        15
+        16
        ]
       },
       {
@@ -397,23 +457,23 @@ Kapuluan.hikeGuide = {
    "list": [
     {
      "text": "Ask for the DOT certificate. Tour operators must have DOT accreditation. It shows that they meet the minimum standards.",
-     "source": 16
+     "source": 17
     },
     {
      "text": "Look for the name on the list of accredited establishments on the DOT site. A screenshot is not proof, because a person can change it.",
-     "source": 17
+     "source": 18
     },
     {
      "text": "Read the end date. The accreditation of travel agencies ends on June 30.",
-     "source": 17
+     "source": 18
     },
     {
      "text": "Check that the business name is in the DTI or SEC register, and that it is the same as the name on the payment account.",
-     "source": 17
+     "source": 18
     },
     {
      "text": "Ask if the mountain guide has a DOT certificate and ID card. The DOT rule of 1999 asks for training, a health certificate, an NBI clearance and basic life support. The card was valid for one year. We did not find a newer rule.",
-     "source": 18
+     "source": 19
     },
     {
      "text": "Ask the park or town office if the trail is open and which guides it accepts. The office decides, not the organizer.",
@@ -440,7 +500,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "The group that joins many clubs. It gave the basic mountaineering course in Luzon, Visayas and Mindanao. (2008)",
        "sources": [
-        19
+        20
        ]
       },
       {
@@ -455,7 +515,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A club at UP Diliman. The page said that all people can apply. (2008)",
        "sources": [
-        19
+        20
        ]
       },
       {
@@ -470,7 +530,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A club with a yearly training that ends with a climb. (2008)",
        "sources": [
-        19
+        20
        ]
       },
       {
@@ -485,7 +545,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A club with a yearly course. (2008)",
        "sources": [
-        19
+        20
        ]
       },
       {
@@ -500,7 +560,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A club with a few courses each year. (2008)",
        "sources": [
-        19
+        20
        ]
       },
       {
@@ -522,8 +582,8 @@ Kapuluan.hikeGuide = {
       {
        "text": "An app from the Philippines. It is a log for the mountains that you climb, with photos, videos and achievements.",
        "sources": [
-        20,
-        21
+        21,
+        22
        ]
       },
       {
@@ -547,8 +607,8 @@ Kapuluan.hikeGuide = {
       {
        "text": "A site for Philippine hikers. You log your climbs with photos and a GPS track. Its guides show trails, start points, fees, weather and a difficulty from 1 to 9.",
        "sources": [
-        22,
-        23
+        23,
+        24
        ]
       },
       {
@@ -572,7 +632,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A web list of peaks. Mark the peaks that you climbed, earn a rank and make a card to share. Each peak has a difficulty from 1 to 9.",
        "sources": [
-        24
+        25
        ]
       },
       {
@@ -592,8 +652,8 @@ Kapuluan.hikeGuide = {
       {
        "text": "Trail pages with reviews, photos, length and a map.",
        "sources": [
-        25,
-        21
+        26,
+        22
        ]
       },
       {
@@ -617,7 +677,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "Trails that users recorded, with a height profile, photos and points on the way. You can record your own walk.",
        "sources": [
-        26
+        27
        ]
       },
       {
@@ -641,9 +701,9 @@ Kapuluan.hikeGuide = {
       {
        "text": "A route planner with voice navigation.",
        "sources": [
-        27,
         28,
-        29
+        29,
+        30
        ]
       },
       {
@@ -667,8 +727,8 @@ Kapuluan.hikeGuide = {
       {
        "text": "Topographic and satellite maps, and a track recorder.",
        "sources": [
-        30,
-        31
+        31,
+        32
        ]
       },
       {
@@ -692,7 +752,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "Maps from OpenStreetMap with paths, contour lines, heights and a track recorder. The trail lines of Kapuluan are also from OpenStreetMap.",
        "sources": [
-        32
+        33
        ]
       },
       {
@@ -716,8 +776,8 @@ Kapuluan.hikeGuide = {
       {
        "text": "Point the camera at a mountain and it shows the name. It also has 3D maps.",
        "sources": [
-        33,
-        34
+        34,
+        35
        ]
       },
       {
@@ -741,7 +801,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "Trail maps, reviews and lists of peaks to complete.",
        "sources": [
-        35
+        36
        ]
       },
       {
@@ -761,8 +821,8 @@ Kapuluan.hikeGuide = {
       {
        "text": "It records your walk and shows it to your friends. It also suggests routes.",
        "sources": [
-        21,
-        36
+        22,
+        37
        ]
       },
       {
@@ -786,7 +846,7 @@ Kapuluan.hikeGuide = {
       {
        "text": "A website from the Philippines. Pick a mountain and a date, and it shows rain, wind and how sure the forecast is.",
        "sources": [
-        37
+        38
        ]
       },
       {
@@ -824,6 +884,12 @@ Kapuluan.hikeGuide = {
   }
  ],
  "sources": [
+  {
+   "title": "PinoyMountaineer Difficulty Scale (2009)",
+   "url": "https://www.pinoymountaineer.com/2008/11/pinoymountaineer-difficulty-scale-2009.html",
+   "publisher": "Pinoy Mountaineer",
+   "date": "2008-11-25"
+  },
   {
    "title": "Hiking Mt. Kupapey, Mt. Fato and Maligcong Rice Terraces",
    "url": "https://graphicwanderlust.com/2025/01/04/hiking-mt-kupapey-mt-fato-maligcong-rice-terraces/",
