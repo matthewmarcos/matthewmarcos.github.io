@@ -51,10 +51,12 @@ const glowSel = makeGlow(), glowHov = makeGlow();
 /* ---------------- shapes: lines and areas that take their real form, draped on the terrain ---------------- */
 const SHAPE_COL = { casing: new THREE.Color(0x2a1809), gold: new THREE.Color(0xffc545), hot: new THREE.Color('#fff2c4') };
 const shapeRes = { value: new THREE.Vector2(1, 1) };
+/* The first ground is soft and lower than the sharp one. A line that hides behind mountains would sink into it, so solid lines ignore depth until settle() has put them on the sharp ground. */
+let grounded = false; const solidMats = [];
 /* With `solid`, a mountain hides the line behind it. The line is moved a little toward the camera, so that it does not sink into its own slope. */
 function ribbonMaterial(px, solid) {
-  return new THREE.ShaderMaterial({
-    transparent: true, depthTest: !!solid, depthWrite: false, fog: false, side: THREE.DoubleSide,
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthTest: !!solid && grounded, depthWrite: false, fog: false, side: THREE.DoubleSide,
     uniforms: { uRes: shapeRes, uHalf: { value: px / 2 }, uColor: { value: new THREE.Color() }, uAlpha: { value: 1 } },
     vertexShader: `attribute vec2 nrm; attribute vec2 sm; uniform vec2 uRes; uniform float uHalf;
       void main(){
@@ -73,6 +75,8 @@ function ribbonMaterial(px, solid) {
       #include <colorspace_fragment>
       }`
   });
+  if (solid) solidMats.push(mat);
+  return mat;
 }
 function fillMaterial() {
   return new THREE.ShaderMaterial({
@@ -177,6 +181,7 @@ items.forEach((it) => {
 });
 /* The sharp heights took the place of the soft ones: put everything on the ground again. */
 function settle() {
+  grounded = true; for (const m of solidMats) m.depthTest = true;
   for (const it of items) it.pos.y = it.y = surfaceY(it.x, it.z);
   for (const [p, up, drawn] of drapes) {
     for (let k = 0; k < p.length; k += 3) p[k + 1] = surfaceY(p[k], p[k + 2]) + up;

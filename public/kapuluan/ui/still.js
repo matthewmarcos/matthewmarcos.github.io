@@ -1,8 +1,12 @@
-/* The page starts with a still picture of the first map. When the address names a different one, take the picture of that map, or none. */
+/* The page starts with a still picture of the first map. The picture has no address in the page. This script reads the link and gives it the picture of the map the link names, or none, so that a wrong picture is never fetched or shown. */
 (function () {
 'use strict';
-const img = document.querySelector('#k-still'), other = /^#(metro-manila|kasaysayan)\b/.test(location.hash), known = /^#(philippines|lasa|bundok|katutubo|likha)?$/.test(location.hash);
-if (other) for (const el of [img.previousElementSibling, img]) { const at = el === img ? 'src' : 'srcset'; el.setAttribute(at, el.getAttribute(at).replace('philippines', 'metro-manila')); }
-else if (location.hash && !known) img.parentNode.remove();
-img.onerror = () => img.parentNode.remove();
+const img = document.querySelector('#k-still'), source = img.previousElementSibling, h = location.hash;
+const folder = !h || /^#(philippines|lasa|bundok|katutubo|likha)?$/.test(h) ? 'philippines' : /^#(metro-manila|kasaysayan)\b/.test(h) ? 'metro-manila' : '';
+if (!folder) img.parentNode.remove();
+else {
+  img.onerror = () => img.parentNode.remove();
+  source.srcset = `bases/${folder}/still-tall.webp`;
+  img.src = `bases/${folder}/still-wide.webp`;
+}
 })();

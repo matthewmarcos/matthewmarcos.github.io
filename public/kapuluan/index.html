@@ -21,10 +21,10 @@
 <div id="labels" aria-hidden="true"></div>
 <div id="tip" aria-hidden="true"></div>
 <div id="boot" role="status">
-  <!-- A picture of the first view, so that the map shows before the 3D engine is here. Its height is the height of the page, like the view itself. -->
+  <!-- A picture of the first view, so that the map shows before the 3D engine is here. Its height is the height of the page, like the view itself. It has no address here: ui/still.js picks the picture of the map in the link, so that no wrong picture is ever fetched. -->
   <picture>
-    <source media="(max-aspect-ratio: 3/4)" srcset="bases/philippines/still-tall.webp">
-    <img id="k-still" src="bases/philippines/still-wide.webp" alt="" fetchpriority="high">
+    <source media="(max-aspect-ratio: 3/4)">
+    <img id="k-still" alt="" fetchpriority="high">
   </picture>
   <script src="ui/still.js"></script>
   <div><p id="boot-text">Loading the map</p><button type="button" id="boot-again" class="k-action" hidden>Try again</button></div></div>
