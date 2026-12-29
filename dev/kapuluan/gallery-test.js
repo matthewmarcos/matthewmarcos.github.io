@@ -10,7 +10,9 @@ const until = async (fn, ms = 8000) => {
     try {
       const v = fn();
       if (v) return v;
-    } catch (e) {}
+    } catch {
+      // the frame may not be ready yet
+    }
     await wait(40);
   }
   return null;
@@ -90,7 +92,7 @@ function fixPhotos() {
   delete all.Sisig.more;
   all.Uraro.more = ['Puto Calasiao', 'Piaya (food)', 'Binagol'].map(copy);
 }
-async function common(phone) {
+async function common() {
   log(`-- ${W.innerWidth} x ${W.innerHeight}`);
   fixPhotos();
   ok(
@@ -149,7 +151,6 @@ async function common(phone) {
   ok('Next at the end stays', $('.k-count').textContent === '4 / 4');
   ok('one tab stop on the photos', $$('.k-shot').filter((x) => x.tabIndex === 0).length === 1);
   // large
-  const depth = W.history.length;
   $$('.k-shot')[3].click();
   await wait(500);
   ok(
