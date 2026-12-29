@@ -1,6 +1,7 @@
 /* Mode "points": one marker per item, or a real line or area shape draped on the ground (routes, bridges, islands, straits).
-   Used by Bundok (cones plus range outlines) and Likha (cones plus lines and polygons). Mode "trails" builds on it for Landas.
-   Items come from cfg.items (the file's TOPIC_DATA), the topic from cfg.topic (TOPIC). Hooks in cfg.points change wording only. */
+   Used by Bundok (cones plus range outlines) and Likha (cones plus lines and polygons). Modes "trails" (Landas) and "hikes" (Akyat) build on it.
+   Items come from cfg.items (the file's TOPIC_DATA), the topic from cfg.topic (TOPIC). Hooks in cfg.points change wording only,
+   except `shows(it)`, a filter of the mode that builds on this one, and `quiet(it)`, which gives a marker a grey colour. */
 (function () {
 'use strict';
 const { esc, clamp, refine, layoutLabels, plain, searchItems, onDate } = Kapuluan.kit;
@@ -12,6 +13,7 @@ const tipHTML = PC.tip || ((it) => esc(it.name) + ' &middot; ' + esc(it.stat || 
 const searchSub = PC.searchSub || ((it) => esc(it.cat.short || it.cat.label) + (it.regionName ? ' &middot; ' + esc(it.regionName) : ''));
 const frameDist = PC.frameDist || ((it) => (it.sbox ? Math.max(it.sbox.w, it.sbox.h) / unitsPerKm * 2.4 + 30 : 70)); // km
 const listHint = PC.listHint || 'a shape';
+const shows = PC.shows || (() => true), QUIET = new THREE.Color('#77705f');
 const _v = new THREE.Vector3();
 let hoverId = -1;
 
@@ -22,9 +24,9 @@ const items = cfg.items.map((d, i) => {
   return { ...d, i, x, z, y, pos: new THREE.Vector3(x, y, z), hover: 0, sel: 0, cat: catById[d.category] || TOPIC.categories[0],
     regionName: byId ? (byId[d.region] || {}).name || '' : d.province || '' };
 });
-const itemById = {}; items.forEach((it) => (itemById[it.id] = it));
+const itemById = Object.create(null); items.forEach((it) => (itemById[it.id] = it));
 let selected = -1, catFilter = null, dim = 0, date = null;
-const catOn = (it) => (!catFilter || it.category === catFilter) && onDate(it, date);
+const catOn = (it) => (!catFilter || it.category === catFilter) && onDate(it, date) && shows(it);
 
 const coneGeo = new THREE.ConeGeometry(0.5, 1, 14, 1).translate(0, 0.5, 0);
 const cones = new THREE.InstancedMesh(coneGeo, new THREE.MeshBasicMaterial({ fog: false, toneMapped: false }), items.length);
@@ -194,7 +196,7 @@ const labelsEl = K.labelsEl;
 const byRank = items.slice().sort((a, b) => a.rank - b.rank || a.i - b.i);
 byRank.forEach((it, k) => (it.order = k));
 items.forEach((it) => {
-  const el = document.createElement('div'); el.className = 'lbl'; el.textContent = it.name; labelsEl.appendChild(el);
+  const el = document.createElement('div'); el.className = 'lbl'; el.textContent = PC.label ? PC.label(it) : it.name; labelsEl.appendChild(el);
   it.el = el; it.lw = 0; it.lh = 0;
 });
 function measureLabels() { items.forEach((it) => { it.lw = it.el.offsetWidth; it.lh = it.el.offsetHeight; }); }
@@ -268,10 +270,11 @@ function selectItem(id) {
   K.selected(it);
 }
 function deselect() { selected = -1; inList = false; ui.close(); K.selected(null); }
-function hover(h) {
+function hover(h, silent) {   // silent: from a row of the list, so no text at the pointer
   if (h == null) h = -1;   // the engine passes null for "nothing"
   if (h === hoverId) return;
   hoverId = h;
+  if (silent) return;
   K.showTip(h >= 0 ? tipHTML(items[h]) : '');
 }
 function click(x, y) { const hit = pick(x, y); if (hit >= 0) selectItem(items[hit].id); else deselect(); }
@@ -287,6 +290,7 @@ function setFilter(id) {
 const catChip = (c) => `<span class="cat"><i style="background:${esc(c.color)}"></i>${esc(c.short || c.label)}</span>`;
 function showList() {
   inList = true;
+  if (selected >= 0) { selected = -1; K.selected(null); }   // the list has no open item
   ui.open();
   const list = byRank.filter(catOn); listed = new Set(list.map((it) => it.i));
   ui.show(`
@@ -345,7 +349,8 @@ function update(dt) {
     mObj.position.y -= 0.06 * w; mObj.scale.set(w * 1.26, w * 1.9 * 1.12, w * 1.26); mObj.updateMatrix();
     rims.setMatrixAt(it.i, mObj.matrix);
     if (it.outlineMat) it.outlineMat.opacity = (0.4 + 0.55 * Math.max(it.sel, it.hover)) * vis;
-    mCol.set(it.cat.color).lerp(HOTW, it.hover * 0.55).lerp(SELC, it.sel);
+    mCol.set(it.cat.color); if (PC.quiet && PC.quiet(it)) mCol.lerp(QUIET, 0.8);
+    mCol.lerp(HOTW, it.hover * 0.55).lerp(SELC, it.sel);
     mCol.multiplyScalar(1 - 0.38 * dim * (1 - it.sel));
     cones.setColorAt(it.i, mCol);
   }
@@ -371,6 +376,7 @@ function updateLabels(placed) {
 return {
   pick, hover, click, deselect, back: showList, showList, setFilter, continuousPick: true,
   select: selectItem, settle,
+  links: true, openItem: () => (selected >= 0 ? items[selected].id : null),   // the address names the open item
   /* While a timeline plays, draw the list again only when the visible items change, so that the scroll and the focus stay. */
   setTime(iso) {
     const was = byRank.filter(catOn).length; date = iso;

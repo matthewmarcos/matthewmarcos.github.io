@@ -14,17 +14,18 @@ Kapuluan.base = (def) => { Kapuluan.bases.push(def); };
 Kapuluan.overlay = (def) => { Kapuluan.overlays.push(def); };
 Kapuluan.overlaysOn = (slug) => Kapuluan.overlays.filter((o) => o.bases.includes(slug));
 
-/* "#lasa" is an overlay on its first base. "#metro-manila/likha" names both, and "#metro-manila" takes the first overlay there. */
+/* "#lasa" is an overlay on its first base. "#metro-manila/likha" names both, and "#metro-manila" takes the first overlay there.
+   After the overlay can come one item, and what its list shows: "#rizal/landas/irid", "#akyat/mount-pulag", "#akyat?days=1". */
 Kapuluan.parseHash = (hash) => {
-  const parts = String(hash || '').replace(/^#/, '').split('/');
+  const [path, ...rest] = String(hash || '').replace(/^#/, '').split('?'), parts = path.split('/'), query = rest.join('?');
   const named = Kapuluan.bases.find((b) => b.slug === parts[0]);
-  const wanted = Kapuluan.overlays.find((o) => o.slug === parts[named ? 1 : 0]);
+  const wanted = Kapuluan.overlays.find((o) => o.slug === parts[named ? 1 : 0]), item = wanted && parts[named ? 2 : 1];
   const base = named || Kapuluan.bases.find((b) => wanted && wanted.bases.includes(b.slug)) || Kapuluan.bases[0];
   const overlay = wanted && wanted.bases.includes(base.slug) ? wanted : Kapuluan.overlaysOn(base.slug)[0];
-  return { base: base.slug, overlay: overlay.slug };
+  return { base: base.slug, overlay: overlay.slug, ...(overlay === wanted && item && { item }), ...(overlay === wanted && query && { query }) };
 };
 /* The first base keeps the short links that people already have. */
-Kapuluan.hashFor = ({ base, overlay }) => (base === Kapuluan.bases[0].slug ? '#' + overlay : `#${base}/${overlay}`);
+Kapuluan.hashFor = ({ base, overlay, item, query }) => (base === Kapuluan.bases[0].slug ? '#' + overlay : `#${base}/${overlay}`) + (item ? '/' + item : '') + (query ? '?' + query : '');
 
 /* Plain script tags, not fetch, so that the page also works from file://. */
 const files = {};

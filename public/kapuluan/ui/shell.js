@@ -43,7 +43,7 @@ again.onclick = () => { hideNote(); Kapuluan.open(wanted).catch(() => {}); };
 const switcher = $('#k-switch'), pickerEl = $('#k-picker'), picker = ui.picker(pickerEl);
 switcher.onclick = () => { Kapuluan.warm(); picker.open(); switcher.setAttribute('aria-expanded', 'true'); };
 pickerEl.addEventListener('close', () => { switcher.setAttribute('aria-expanded', 'false'); switcher.focus({ preventScroll: true }); });
-on('change', ({ base, overlay }) => {
+on('change', ({ base, overlay, item }) => {
   const o = overlayOf(overlay), b = baseOf(base), alias = ui.overlayAlias(o);
   hideNote();
   $('#k-switch-icon').innerHTML = ui.icon(o.icon);
@@ -53,7 +53,10 @@ on('change', ({ base, overlay }) => {
   $('#credit span').innerHTML = Kapuluan.creditLine(base);   // the sources of this base map
   skyControl.show(b);
   endSearch(); search.placeholder = o.searchHint || 'Search this map';
+  document.body.classList.toggle('k-listsearch', !!Kapuluan.mode.openSearch);
+  $('#k-search-open span').textContent = Kapuluan.mode.openSearch ? 'Search the list' : 'Search';
   drawLegend(); mountTimeline(o); titlePanel(null);
+  if (o.listFirst && !sheet.phone && !item) Kapuluan.mode.showList();   // a ranked list is the start, if there is space for it
 });
 
 /* ---- search: a text box with a list of results. The open overlay supplies the matches. ---- */
@@ -102,7 +105,10 @@ results.addEventListener('click', (e) => { const li = e.target.closest('[data-i]
 $('#k-search-clear').onclick = () => { search.value = ''; runSearch(); search.focus(); };
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#k-search')) hideResults(); });
 /* on a phone the box takes the place of the switcher while you search */
-$('#k-search-open').onclick = () => { document.body.classList.add('k-searching'); search.focus(); };
+$('#k-search-open').onclick = () => {
+  if (Kapuluan.mode.openSearch) { opener = $('#k-search-open'); panel.inert = false; Kapuluan.mode.openSearch(); return; }   // this list has its own search box
+  document.body.classList.add('k-searching'); search.focus();
+};
 function leaveSearch() {
   const phone = document.body.classList.contains('k-searching');
   endSearch();
@@ -136,6 +142,7 @@ legend.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.id) { Kapuluan.mode.setFilter(b.dataset.id); syncLegend(); } else openList(b);
 });
+on('filter', syncLegend);   // the list has filters too
 
 /* ---- layers: the full screen view and the large photos. The browser's Back button closes the top layer and stays on the page.
    const done = ui.layer(close)   call done() when the layer closes in a different way, so that its step in the history goes too ---- */
@@ -223,13 +230,19 @@ new MutationObserver(() => {
   titleWatch.disconnect(); if (h) titleWatch.observe(h);
   const lost = document.activeElement === document.body || inPanel(document.activeElement);
   const card = wentBack && lastCard && [...panelBody.querySelectorAll('.card')].find((c) => c.dataset.id === lastCard);
-  if (card) { card.scrollIntoView({ block: 'center' }); card.focus({ preventScroll: true }); } else if (isOpen && lost) focusPanel();
+  if (card) {
+    const c = card.getBoundingClientRect(), b = panelBody.getBoundingClientRect();
+    const fixed = panelBody.querySelector('[data-sticky]'), top = b.top + (fixed ? fixed.offsetHeight : 0);
+    if (c.top < top || c.bottom > b.bottom) card.scrollIntoView({ block: 'center' });   // the list can be back at its old place already
+    card.focus({ preventScroll: true });
+  } else if (isOpen && lost && !panelBody.querySelector('input:focus')) focusPanel();
   wentBack = false;
 }).observe(panelBody, { childList: true });
 /* the header shows the name only when the heading of the page is out of view */
 const titleWatch = new IntersectionObserver((list) => panel.classList.toggle('k-titled', !list.at(-1).isIntersecting), { root: panelBody });
 panelBody.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) lastCard = c.dataset.id; }, true);
 $('#sb-back').addEventListener('click', () => { wentBack = true; });
+on('back', () => { wentBack = true; });   // the Back button of the browser
 panelHead.addEventListener('click', (e) => {
   if (!sheet.phone || e.target.closest('#sb-back, #sb-close')) return;
   if (!isOpen) openList(grip); else if (e.target.closest('#k-grip')) sheet.cycle(); else if (sheet.at === 'low') sheet.go('half');
@@ -239,7 +252,9 @@ grip.addEventListener('keydown', (e) => {
   e.preventDefault(); e.stopPropagation();
   if (!isOpen && e.key === 'ArrowUp') openList(grip); else sheet.step(e.key === 'ArrowUp' ? 1 : -1);
 });
+on('panel', (at) => { if (sheet.phone) sheet.go(at); });   // a page can ask for more space
 panelBody.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });   // arrows and Space scroll the page, not the map
+on('select', (d) => { const o = overlayOf(Kapuluan.state.overlay); if (o) document.title = d ? `${d.name}: ${o.title}` : `${o.title}: ${o.subtitle}`; });
 on('select', (d) => { if (d && document.activeElement === $('#view')) found.textContent = `${d.name}. Details are open.`; });
 
 /* ---- timeline ---- */

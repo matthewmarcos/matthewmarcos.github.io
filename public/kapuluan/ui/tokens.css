@@ -15,6 +15,7 @@
   --color-accent-soft: #f3e2bd;
   --color-accent-ink: #7a4d12;
   --color-bad: #a3341c;
+  --color-bad-soft: #f8dfd3;
   /* wood */
   --color-wood: #38230f;
   --color-wood-raised: #4d331a;
@@ -48,7 +49,7 @@
   --type-size-xs: 0.75rem;
   --type-size-sm: 0.8125rem;
   --type-size-base: 0.9375rem;
-  --type-size-input: 1rem;
+  --type-size-input: max(1rem, 16px); /* below 16 px an iPhone zooms in. 1rem is 15 px here. */
   --type-size-md: 1.0625rem;
   --type-size-lg: 1.25rem;
   --type-size-xl: 1.75rem;
@@ -63,8 +64,8 @@
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --size-target: 2.75rem;
-  --size-target-lg: 3rem;
+  --size-target: max(2.75rem, 44px);
+  --size-target-lg: max(3rem, 48px);
 
   /* engine.css uses these two names. The old values are too light for text (4.1:1 and 3.1:1). */
   --muted: var(--color-ink-muted);

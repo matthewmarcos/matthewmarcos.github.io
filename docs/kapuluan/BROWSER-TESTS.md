@@ -115,3 +115,20 @@ First open `/kapuluan/samples/gallery-test.html` and press each "Test" button. A
 42. On a computer, press Full screen. The photo stays in view while the text scrolls. Press Back to see the list in full screen, and open a card.
 43. Turn on VoiceOver or TalkBack. Each photo has its number and its caption.
 44. Set the network to offline and go to a photo that did not load yet. The message says that you are offline. Set it to online. The photo loads.
+
+## The hikes (first server)
+
+67. Open `#akyat`. At 1280 x 800 the list is open on the right, with all hikes in the order of their rank. On a phone the drawer is at the bottom and says "List: Hikes". There are no errors in the console.
+68. Type a name, a province and a region in the search box. The list and the markers change with each letter. The numbers of the ranks stay the same. Type a name with one wrong letter: the hike is there.
+69. On a phone, press the search button on the map. The drawer goes up, the keyboard opens, and the search box is in view. The title moves up and the filters go away while you type, so that results show above the keyboard. No press goes to the wrong row.
+70. Press each filter. The dialog opens at that filter. On a phone it comes from the bottom. Press "7" and "8" in the difficulty bars, then "Show". The list, the count and the colour key on the map agree.
+71. Make a mix that no hike fits, for example difficulty 9 and 1 day. The page says which filter to remove, and one press removes it.
+72. Move the filters row sideways with a finger, with the drawer at half height and at full height. The drawer does not move.
+73. Open a hike in the middle of the list. The marker is in the part of the map that you can see. Press Back in the panel. The list is at the same place, and the focus is on the same row. Do it again with the Back button of the browser.
+74. Read one open, one limited and one closed hike. The status box, the difficulty marks, the rules, the fees, the organizers and the sources show. Each small number opens its source in a new tab.
+75. Copy the address of a hike, and of a list with filters. Open each one in a new tab. The same page opens.
+76. Go offline and open a hike that you did not open before. The name and the facts show, and a message says why the rest is not there. Go online. The rest loads without a press.
+77. Move the mouse over a row: its marker grows. Move the mouse over a marker: its row gets a colour.
+78. Scroll the list with a finger at full height. The search box and the filters stay at the top. It is smooth.
+79. Open a hike with a trail line, and press "See the trail on the Rizal map". The Rizal map opens with that trail.
+80. Text size 200%, then keyboard only: Tab goes from the search box to the filters and the rows. Up and Down move between rows. Escape goes from a hike to the list, then to the map.

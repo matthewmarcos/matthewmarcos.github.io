@@ -95,10 +95,15 @@ Kapuluan.createPanel = function () {
     $('#credit-line').innerHTML = 'Photo: ' + Kapuluan.photoCredit(p);
     if (p.more && p.more.length) addGallery(body.querySelector('.k-place'), [p, ...p.more], d.name);
   }
-  return {
+  const panel = {
     body, show, showItem, cardsHTML, photoHTML, sourcesHTML,
-    open() { document.body.classList.add('sb-open'); $('#sidebar').classList.add('open'); },
+    /* the photo of an item in a frame that photoHTML made */
+    fillPhoto(el, d) { const p = PHOTOS[d.wiki]; fillPhoto(el, [p.small, p.big], d.name); },
+    photoOf: (d) => PHOTOS[d.wiki],
+    wasShut: true,   // before the last open()
+    open() { panel.wasShut = !document.body.classList.contains('sb-open'); document.body.classList.add('sb-open'); $('#sidebar').classList.add('open'); },
     close() { $('#sidebar').classList.remove('open'); document.body.classList.remove('sb-open'); },
   };
+  return panel;   // a mode can copy it, so open() does not use "this"
 };
 })();

@@ -50,6 +50,22 @@ python3 tools/kapuluan/build_trails.py
 
 Do not edit `landas/data/landas.js`. It comes from this tool and is under the Open Database License.
 
+## Change the hikes
+
+```sh
+node tools/kapuluan/build_hikes.mjs
+```
+
+`hikes/` has the research: `hikes.json` (one record for each hike, with its rank and its sources), `organizers.json`, `apps.json` and `ranking.json`.
+Change these files, then run the tool. It checks each record and stops at a fault, for example a source number that does not exist. It makes three things in
+`public/kapuluan/akyat/data/`: `akyat.js` (the short list, which loads with the overlay), `hikes/<id>.js` (the text of one hike, which loads
+when a person opens it) and `guide.js` (the ranking, the organizers and the apps). Do not edit those.
+
+- `difficulty.pinoyMountaineer` is a published number from 1 to 9, or `null`. Do not put your own number there.
+- The tool finds a photo by the name of the mountain in `engine/data/photos.js`, and a trail line by the name in `landas/data/landas.js`.
+  Run it again after you add a trail.
+- `--from DIR --out DIR` reads other data and writes to another copy of the site, for a preview.
+
 ## Pack the ground for the browser
 
 ```sh

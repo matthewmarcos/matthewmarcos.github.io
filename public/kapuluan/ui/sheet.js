@@ -50,6 +50,7 @@ ui.sheet = function sheet({ el, header, body, floor, ceiling, onSettle = () => {
   function go(name) {
     at = name;
     if (!phone.matches) return;
+    if (name !== 'low') body.inert = false;   // so that a search box on the page can get the focus now
     const to = heights()[name];
     if (to > h) body.style.height = to - header.offsetHeight + 'px';   // the page is there while the sheet rises
     moveTo(to);

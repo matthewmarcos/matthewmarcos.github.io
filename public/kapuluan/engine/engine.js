@@ -5,8 +5,8 @@
    What the page can use:
      Kapuluan.bases, Kapuluan.overlays      the definitions (engine/registry.js)
      Kapuluan.start()                       opens what the address names
-     Kapuluan.open({ base, overlay })       changes one or both, returns a promise
-     Kapuluan.state                         { base, overlay } that are open now
+     Kapuluan.open({ base, overlay, item, query })   changes one or more, returns a promise
+     Kapuluan.state                         { base, overlay, item, query } that are open now. The address holds the same.
      Kapuluan.mode                          the open overlay: search(q), showList(), legend(), setFilter(id), setTime(iso), deselect(), back()
      Kapuluan.view                          zoomBy(factor), resetView(), resetNorth(), heading, pitch, atMin, atMax
      Kapuluan.setPadding({ top, right, bottom, left })   px that the interface covers while the panel is open
@@ -24,7 +24,7 @@ const MIN_P = 25 * DEG, MAX_P = 80 * DEG;
 const emit = (name, detail) => document.dispatchEvent(new CustomEvent('kapuluan:' + name, { detail }));
 const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)'), calm = () => reduced && reduced.matches;
 
-Kapuluan.state = { base: null, overlay: null };
+Kapuluan.state = { base: null, overlay: null, item: null, query: '' };
 Kapuluan.mode = null;
 
 /* the files that a base map needs before it can open, and those of an overlay */
@@ -229,7 +229,8 @@ async function createOverlay(W, cfg) {
     ...W, ...W.ground, ...own, ui, cur, goal, flyTo, frame, distToFit, onScreen, unitsPerPx, damp, DEG,
     loadText: () => shown.then(() => loadOverlay(cfg)), get time() { return time; },
     showTip(html) { canvas.style.cursor = html ? 'pointer' : 'default'; tip.innerHTML = html; tip.style.opacity = html ? 1 : 0; },
-    selected(item) { emit('select', item ? { id: item.id, name: item.name } : null); },
+    selected(item) { emit('select', item ? { id: item.id, name: item.name } : null); setItem(item ? item.id : null); },
+    setQuery(query) { Kapuluan.state = { ...Kapuluan.state, query }; if (!arriving) showHash(); },   // what the list shows
   };
   return { cfg, ...own, mode: Kapuluan.modes[cfg.mode](K, local) };
 }
@@ -237,23 +238,54 @@ function showLayer(o, on) { o.scene.visible = on; o.labelsEl.hidden = !on; }
 
 /* Keep the address equal to what is open, also after a link that failed, so that the same link works again. */
 function showHash() {
-  const hash = Kapuluan.hashFor(Kapuluan.state);
-  if (location.hash && location.hash !== hash) history.replaceState(null, '', hash);
+  const { item, query } = Kapuluan.state, hash = Kapuluan.hashFor(Kapuluan.state);
+  if ((location.hash || item || query || Kapuluan.state.overlay !== Kapuluan.parseHash('').overlay) && location.hash !== hash) history.replaceState(history.state, '', hash);
+}
+/* A mode with `links` puts its open item in the address. An item that opens from the list or the map is a new step, so the Back
+   button of the browser goes to what was there before: the list, or only the map. From one item to the next is not a new step. */
+let arriving = false, leaving = false, switching = false;   // while the address changes the page, the page does not change the address
+const UNKNOWN = { hash: null, shut: false };
+let before = UNKNOWN;   // the address when the open item opened, and if the panel was shut. The history entry of the item keeps it.
+function setItem(id) {
+  const had = Kapuluan.state.item;
+  if (arriving || !mode || !mode.links || had === id) return;
+  Kapuluan.state = { ...Kapuluan.state, item: id };
+  if (leaving) return;   // popstate writes the address
+  if (id && !had && !switching) { before = { hash: location.hash, shut: ui.wasShut }; history.pushState({ item: true, before }, '', Kapuluan.hashFor(Kapuluan.state)); }
+  else if (!id && history.state && history.state.item) { leaving = true; history.back(); }
+  else showHash();
+}
+addEventListener('popstate', () => {
+  if (!leaving) return;
+  leaving = false;
+  if (Kapuluan.state.item) history.pushState({ item: true, before }, '', Kapuluan.hashFor(Kapuluan.state)); else showHash();
+});
+/* open the rest of what the address names: what the list shows, and one item */
+function arrive({ item = null, query = '' }) {
+  if (!mode.links) return;
+  arriving = true;
+  if (item) before = (history.state && history.state.before) || UNKNOWN;
+  try {
+    if (mode.setQuery && query !== Kapuluan.state.query) mode.setQuery(query);
+    if (item !== Kapuluan.state.item) { if (item) mode.select(item); else if (before.shut) mode.deselect(); else { emit('back'); mode.showList(); } }
+    Kapuluan.state = { ...Kapuluan.state, item: mode.openItem() };
+  } finally { arriving = false; }
 }
 let opening = Promise.resolve();
 Kapuluan.open = (want) => (opening = opening.catch(() => {}).then(() => openNow(want)));
-async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.overlay }) {
+async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.overlay, item, query }) {
   const baseDef = Kapuluan.bases.find((b) => b.slug === base) || Kapuluan.bases[0], here = Kapuluan.overlaysOn(baseDef.slug);
   const cfg = here.find((o) => o.slug === overlay) || here[0];
-  if (world && world.base === baseDef && active && active.cfg === cfg) return showHash();
-  emit('loading', { base: baseDef.slug, overlay: cfg.slug });
+  if (world && world.base === baseDef && active && active.cfg === cfg) { arrive({ item, query }); return showHash(); }
+  emit('loading', { base: baseDef.slug, overlay: cfg.slug, item, query });
   let W, next;
+  switching = true;
   try {
     W = worlds[baseDef.slug] = worlds[baseDef.slug] || await createWorld(baseDef);
     next = W.overlays[cfg.slug] = W.overlays[cfg.slug] || await createOverlay(W, cfg);
-  } catch (e) { emit('error', { message: e.message }); if (active) showHash(); throw e; }
+  } catch (e) { emit('error', { message: e.message }); if (active) showHash(); throw e; } finally { switching = false; }
   if (active) {
-    mode.hover(null); mode.deselect();
+    arriving = true; mode.hover(null); mode.deselect(); arriving = false;
     showLayer(active, false);
     document.body.classList.remove('m-' + active.cfg.mode);
   }
@@ -265,16 +297,22 @@ async function openNow({ base = Kapuluan.state.base, overlay = Kapuluan.state.ov
   if (mode.resize) mode.resize(innerWidth, innerHeight);
   mode.measureLabels();
   needPick = true;
-  Kapuluan.state = { base: baseDef.slug, overlay: cfg.slug };
-  showHash();
+  Kapuluan.state = { base: baseDef.slug, overlay: cfg.slug, item: null, query: mode.query ? mode.query() : '' };
   /* small hook for testing and debugging: window.kapuluan */
   window.kapuluan = Object.assign({ slug: cfg.slug, renderer, cur, goal, regions: W.ground.regions, resetView, camera, world: W }, mode.api);
-  emit('change', { ...Kapuluan.state });
+  emit('change', { ...Kapuluan.state, item: item || null });
+  arrive({ item, query });
+  showHash();
 }
 Kapuluan.setSky = (want) => world.sky.set(want);
 $('#sb-close').onclick = () => mode.deselect();
 $('#sb-back').onclick = () => mode.back();
-addEventListener('hashchange', () => { if (active) Kapuluan.open(Kapuluan.parseHash(location.hash)).catch(() => {}); }); // the error event tells the page
+addEventListener('hashchange', () => {
+  if (!active || location.hash === Kapuluan.hashFor(Kapuluan.state)) return;
+  const want = Kapuluan.parseHash(location.hash);
+  if (Kapuluan.state.item && location.hash === before.hash) want.query = Kapuluan.state.query;   // Back keeps a filter that changed while the item was open
+  Kapuluan.open(want).catch(() => {});
+}); // the error event tells the page
 
 await Kapuluan.open(Kapuluan.parseHash(location.hash));
 

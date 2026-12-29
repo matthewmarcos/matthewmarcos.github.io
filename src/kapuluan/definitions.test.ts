@@ -44,7 +44,7 @@ const K = win.Kapuluan as {
   bases: Base[];
   overlays: Overlay[];
   parseHash: (h: string) => object;
-  hashFor: (s: { base: string; overlay: string }) => string;
+  hashFor: (s: { base: string; overlay: string; item?: string; query?: string }) => string;
   CREDITS: { items: Credit[] }[];
   kit: { plain: (s: string) => string };
 };
@@ -148,6 +148,15 @@ describe('kapuluan links and search', () => {
     });
     expect(K.parseHash('')).toEqual({ base: 'philippines', overlay: 'lasa' });
     expect(K.hashFor({ base: 'philippines', overlay: 'lasa' })).toBe('#lasa');
+  });
+  it('reads and writes the open item and the filters of a list', () => {
+    const rizal = { base: 'rizal', overlay: 'landas', item: 'irid' };
+    const list = { base: 'philippines', overlay: 'akyat', query: 'days=1&q=a%3Fb' };
+    expect(K.parseHash('#rizal/landas/irid')).toEqual(rizal);
+    expect(K.hashFor(rizal)).toBe('#rizal/landas/irid');
+    expect(K.parseHash('#akyat?days=1&q=a%3Fb')).toEqual(list);
+    expect(K.hashFor(list)).toBe('#akyat?days=1&q=a%3Fb');
+    expect(K.parseHash('#nothing/irid')).toEqual({ base: 'philippines', overlay: 'lasa' });
   });
   it('ignores accents', () => {
     expect(K.kit.plain('Dasmariñas')).toBe('dasmarinas');
