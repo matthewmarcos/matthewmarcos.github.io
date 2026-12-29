@@ -21,7 +21,9 @@ function rangeText(list) {
   n.forEach((v, i) => { if (i && n[i - 1] === v - 1) parts.at(-1)[1] = v; else parts.push([v, v]); });
   return [...parts.map(([a, b]) => (a === b ? a : `${a} to ${b}`)), ...(list.includes('none') ? ['no rating'] : [])].join(', ');
 }
-const daysValue = (list) => (list.length === 3 ? 'Any number of days' : list.join() === '1,2' ? '1 or 2 days' : list.join() === '2,3' ? '2 days or more' : list.map((v) => (v === '3' ? '3 days or more' : v === '1' ? '1 day' : '2 days')).join(', '));
+const DAY_WORD = { 1: 'Day hike', 2: 'Overnight', 3: 'Multi-day' };
+const daysValue = (list) => (list.length === 3 ? 'Any length' : list.map((v) => DAY_WORD[v]).join(', '));
+const LEVEL_WORD = Object.fromEntries(F.LEVELS.map((l) => [l.id, l.label]));
 
 const icon = (name) => Kapuluan.ui.icon(name);   // the interface loads after the modes
 const badge = (s) => `<span class="h-badge ${esc(s)}">${icon(STATUS_ICON[s])}${esc(STATUS_WORD[s])}</span>`;
@@ -61,7 +63,8 @@ const countText = () => (hits.length === total ? many(total, 'hike', 'hikes') : 
 /* ---------------- the filters: their names, and their values as text ---------------- */
 const FILTERS = {
   rating: { title: 'Difficulty', value: () => 'Difficulty ' + rangeText(want.rating) },
-  days: { title: 'Days', value: () => daysValue(want.days) },
+  days: { title: 'Trip length', value: () => daysValue(want.days) },
+  level: { title: 'Level', value: () => want.level.map((l) => LEVEL_WORD[l]).join(', ') },
   status: { title: 'Status', value: () => want.status.map((s) => STATUS_WORD[s]).join(', ') },
 };
 
@@ -97,10 +100,11 @@ function drawList() {
         <button type="button" class="h-clear" aria-label="Clear the search text" hidden>${icon('close')}</button></div>
       <div class="h-chips" role="group" aria-label="Filters">${CHIPS.map((k) => `<button type="button" class="h-chip" data-filter="${k}" aria-haspopup="dialog"><span></span>${icon('chevron-down')}</button>`).join('')}
         <button type="button" class="h-chip h-reset" hidden>Clear filters</button></div></div>
-    <p class="h-count" aria-hidden="true"></p>
+    <div class="h-sortline"><p class="h-count" aria-hidden="true"></p>
+      <label class="h-sort">Sort <select aria-label="Sort the hikes">${F.SORTS.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label></div>
     <ol class="h-rows"></ol><div class="h-none" hidden></div></div>`);
   const $ = (s) => body.querySelector(s);
-  list = { field: $('.h-search input'), clear: $('.h-clear'), chips: $('.h-chips'), reset: $('.h-reset'), count: $('.h-count'), rows: $('.h-rows'), none: $('.h-none') };
+  list = { sort: $('.h-sort select'), field: $('.h-search input'), clear: $('.h-clear'), chips: $('.h-chips'), reset: $('.h-reset'), count: $('.h-count'), rows: $('.h-rows'), none: $('.h-none') };
   list.field.value = want.q;
   drawResults();
   wireList();
@@ -108,7 +112,7 @@ function drawList() {
 let drawn = '';
 function drawResults() {
   const ws = F.words(want.q);
-  list.clear.hidden = !want.q;
+  list.clear.hidden = !want.q; list.sort.value = want.sort;
   for (const b of list.chips.querySelectorAll('[data-filter]')) {
     const key = b.dataset.filter, on = want[key].length > 0, { title, value } = FILTERS[key];
     b.classList.toggle('on', on); b.firstElementChild.textContent = on ? value() : title;
@@ -147,8 +151,9 @@ function wireList() {
     else if (e.key === 'Enter') { e.preventDefault(); const row = field.value && list.rows.querySelector('a'); if (row) row.focus(); else field.blur(); }
     else if (e.key === 'ArrowDown') { const row = list.rows.querySelector('a'); if (row) { e.preventDefault(); row.focus(); } }
   });
+  list.sort.addEventListener('change', () => change({ sort: list.sort.value }));
   list.clear.addEventListener('click', () => { set(''); field.focus(); });
-  list.chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b === list.reset) { change({ ...F.none(), q: want.q }); list.chips.scrollLeft = 0; list.chips.querySelector('button').focus(); } else filters.show(b.dataset.filter); });
+  list.chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b === list.reset) { change({ ...F.none(), q: want.q, sort: want.sort }); list.chips.scrollLeft = 0; list.chips.querySelector('button').focus(); } else filters.show(b.dataset.filter); });
   list.none.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const { try: name, loosen } = b.dataset;
@@ -193,7 +198,10 @@ const filters = (() => {
         <div class="h-bands">${F.BANDS.slice(0, 3).map((b) => `<button type="button" class="h-chip" data-band="${b.id}" aria-pressed="false"><i style="background:${b.color}"></i>${esc(b.short)}</button>`).join('')}</div>
         <div class="h-bars">${F.RATINGS.slice(0, 9).map((r) => `<label><input type="checkbox" name="rating" value="${r}" aria-label="Difficulty ${r}"><i></i><b>${r}</b></label>`).join('')}</div>
         ${option('rating', 'none', 'No published rating')}</fieldset>
-      <fieldset data-key="days"><legend>Days</legend>${F.DAYS.map(([v, t]) => option('days', v, t)).join('')}</fieldset>
+      <fieldset data-key="days"><legend>Trip length</legend>${F.DAYS.map(([v, t]) => option('days', v, t)).join('')}</fieldset>
+      <fieldset data-key="level"><legend>Your experience</legend>
+        ${F.LEVELS.map((l) => `${option('level', l.id, l.label)}<p class="h-help">${esc(l.short)}</p>`).join('')}
+        <p class="h-help h-own">This is our own guide, not a published standard. <a href="${esc(Kapuluan.hashFor({ ...Kapuluan.state, item: GUIDE, query: '' }))}" data-guide-link>What the levels mean</a></p></fieldset>
       <fieldset data-key="status"><legend>Status, from the sources of each hike</legend>${F.STATUS.map(([v, t]) => option('status', v, t, icon(STATUS_ICON[v]))).join('')}</fieldset>
     </div>
     <div class="h-dialog-foot"><button type="button" class="h-plain" data-reset>Clear filters</button><button type="button" class="k-action" data-done></button><p role="status"></p></div>`;
@@ -205,11 +213,13 @@ const filters = (() => {
       sync();
     });
     d.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-guide-link]');
+      if (g && plainClick(e)) { e.preventDefault(); d.close(); showGuide(); return; }
       const b = e.target.closest('button');
       if (e.target === d || b && (b.matches('.k-close') || 'done' in b.dataset && hits.length)) d.close();
       else if (b && b.dataset.band) { toggleBand(b.dataset.band); sync(); }
       else if (b && 'done' in b.dataset) { const l = finder.loosen(want); if (l) change({ [l.key]: [] }); else { clearAll(); if (list && page === 'list') list.field.value = ''; } sync(); }
-      else if (b && 'reset' in b.dataset) { change({ ...F.none(), q: want.q }); sync(); }
+      else if (b && 'reset' in b.dataset) { change({ ...F.none(), q: want.q, sort: want.sort }); sync(); }
     });
   }
   function sync() {

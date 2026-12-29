@@ -176,3 +176,10 @@
   .h-meter i.on, .h-bars i { background: CanvasText; forced-color-adjust: none; }
   .h-chip.on, .h-chip[aria-pressed="true"], .h-bars label:has(:checked) { outline: 2px solid Highlight; }
 }
+
+/* sort line, and the text under the experience levels */
+.h-sortline { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.h-sort { display: flex; align-items: center; gap: var(--space-2); font-size: var(--type-size-sm); color: var(--color-ink-muted); }
+.h-sort select { min-height: var(--size-target); max-width: 11rem; padding: 0 var(--space-2); font: inherit; color: var(--color-ink); background: var(--color-surface, #fff); border: 1px solid var(--color-line, #d9cdb4); border-radius: var(--radius-sm); }
+.h-help { margin: calc(var(--space-1) * -1) 0 var(--space-2) calc(1.25rem + var(--space-3)); font-size: var(--type-size-sm); color: var(--color-ink-muted); }
+.h-own { font-style: italic; }

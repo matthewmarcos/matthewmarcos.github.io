@@ -138,8 +138,8 @@ function check(r, i) {
     }
 }
 
-const { hikes, organizers, apps, ranking } = Object.fromEntries(
-  ['hikes', 'organizers', 'apps', 'ranking'].map((n) => [n, read(n + '.json')]),
+const { hikes, organizers, apps, ranking, levels } = Object.fromEntries(
+  ['hikes', 'organizers', 'apps', 'ranking', 'levels'].map((n) => [n, read(n + '.json')]),
 );
 for (const [name, f, rows] of [
   ['organizers', organizers, organizers.organizers],
@@ -331,6 +331,16 @@ function guide() {
       {
         title: 'The difficulty rating',
         text: 'The number says how hard a hike is, from 1 (easy) to 9 (very hard). The page of each hike says who gave the number, with the source. The colours on the map show it in three groups: 1 to 3, 4 to 6, and 7 to 9.\n\nIf we found no published rating, the list says "No rating". We do not give a number of our own.',
+      },
+      {
+        title: 'What the difficulty numbers mean',
+        text: levels.scaleIntro,
+        list: levels.scale.map((r) => ({ text: r.text, source: add(levels.sources, r.source) })),
+      },
+      {
+        title: 'What the experience levels mean',
+        text: levels.levelsIntro,
+        list: levels.levels.map((r) => ({ text: r.text, source: null })),
       },
       {
         title: 'Who runs climbs',

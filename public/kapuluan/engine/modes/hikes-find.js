@@ -7,14 +7,22 @@
      F.nearest(q)            a name that is close to the text, or null
      Kapuluan.hikeFinder.read(query), .write(want)   the part of the address after "?"
 
-   want = { q: 'text', days: ['1'], rating: ['7'], status: ['open'] }
+   want = { q: 'text', days: ['1'], rating: ['7'], level: ['beginner'], status: ['open'], sort: 'rank' }
    Values of one filter add up (1 day or 2 days). Different filters must all fit. An empty filter lets all hikes pass. */
 (function () {
 'use strict';
 const Kapuluan = window.Kapuluan = window.Kapuluan || {};
 const { plain } = Kapuluan.kit;
 
-const DAYS = [['1', '1 day'], ['2', '2 days'], ['3', '3 days or more']];
+/* a hike fits "day hike" if it can be done in 1 day, "overnight" if it can be done in 2, "multi-day" if it can take 3 or more */
+const DAYS = [['1', 'Day hike (1 day)'], ['2', 'Overnight (2 days)'], ['3', 'Multi-day (3 days or more)']];
+/* The levels are our own guide. They follow the groups of the Pinoy Mountaineer difficulty number. */
+const LEVELS = [
+  { id: 'beginner', label: 'Beginner', ratings: ['1', '2', '3'], short: 'Difficulty 1 to 3. New to hiking, or fewer than 5 hikes so far.' },
+  { id: 'intermediate', label: 'Intermediate', ratings: ['4', '5', '6'], short: 'Difficulty 4 to 6. Five or more hikes, with some of 5 hours or more and one overnight.' },
+  { id: 'experienced', label: 'Experienced', ratings: ['7', '8', '9'], short: 'Difficulty 7 to 9. About ten hikes, with several overnight and multi-day trips.' },
+];
+const SORTS = [['rank', 'Our ranking'], ['easy', 'Easiest first'], ['hard', 'Hardest first'], ['short', 'Fewest days first'], ['long', 'Most days first']];
 const RATINGS = [...Array.from({ length: 9 }, (_, i) => String(i + 1)), 'none'];
 /* the bands are the three thirds of the 1 to 9 scale. They are the colours of the map. */
 const BANDS = [
@@ -24,8 +32,9 @@ const BANDS = [
   { id: 'none', label: 'No published difficulty rating', short: 'No rating', ratings: ['none'], color: '#8fb7c9' },
 ];
 const STATUS = [['open', 'Open'], ['limited', 'Limited'], ['unclear', 'Ask first'], ['closed', 'Closed']];
-const LISTS = { days: DAYS.map(([v]) => v), rating: RATINGS, status: STATUS.map(([v]) => v) };
+const LISTS = { days: DAYS.map(([v]) => v), rating: RATINGS, level: LEVELS.map((l) => l.id), status: STATUS.map(([v]) => v) };
 
+const levelOf = (h) => (LEVELS.find((l) => l.ratings.includes(ratingOf(h))) || {}).id;
 const ratingOf = (h) => (h.rating == null ? 'none' : String(h.rating));
 const daysOf = (h) => DAYS.map(([v]) => v).filter((v) => h.days && (v === '3' ? h.days[1] >= 3 : h.days[0] <= +v && h.days[1] >= +v));
 
@@ -71,14 +80,16 @@ function hikeFinder(items) {
   }
   const passes = (h, want, skip) => (skip === 'days' || !want.days.length || daysOf(h).some((d) => want.days.includes(d)))
     && (skip === 'rating' || !want.rating.length || want.rating.includes(ratingOf(h)))
+    && (skip === 'level' || !want.level.length || want.level.includes(levelOf(h)))
     && (skip === 'status' || !want.status.length || want.status.includes(h.status));
 
   function find(want, skip) {   // skip: a filter that does not count
     const hits = text(want.q);
     const list = items.filter((h) => (!hits || hits.has(h)) && passes(h, want, skip));
-    return hits ? list.sort((a, b) => hits.get(a) - hits.get(b) || a.rank - b.rank) : list.sort((a, b) => a.rank - b.rank);
+    const order = SORT[want.sort] || SORT.rank;
+    return hits ? list.sort((a, b) => hits.get(a) - hits.get(b) || order(a, b) || a.rank - b.rank) : list.sort((a, b) => order(a, b) || a.rank - b.rank);
   }
-  const VALUES = { days: daysOf, rating: (h) => [ratingOf(h)], status: (h) => [h.status] };
+  const VALUES = { days: daysOf, rating: (h) => [ratingOf(h)], level: (h) => [levelOf(h)].filter(Boolean), status: (h) => [h.status] };
   return {
     find: (want) => find(want),
     counts(want, key) {
@@ -101,23 +112,30 @@ function hikeFinder(items) {
     },
   };
 }
-const active = (want) => ['days', 'rating', 'status'].filter((k) => want[k].length);
+const active = (want) => ['days', 'rating', 'level', 'status'].filter((k) => want[k].length);
+/* a hike with no rating or no days goes last, in both directions */
+const by = (get, up) => (a, b) => { const x = get(a), y = get(b); return x == null || y == null ? (x == null) - (y == null) : up ? x - y : y - x; };
+const SORT = { rank: () => 0, easy: by((h) => h.rating, true), hard: by((h) => h.rating, false),
+  short: (a, b) => by((h) => h.days && h.days[0], true)(a, b) || by((h) => h.days && h.days[1], true)(a, b),
+  long: (a, b) => by((h) => h.days && h.days[1], false)(a, b) || by((h) => h.days && h.days[0], false)(a, b) };
 
 Kapuluan.hikeFinder = Object.assign(hikeFinder, {
-  DAYS, RATINGS, BANDS, STATUS, words, active,
-  none: () => ({ q: '', days: [], rating: [], status: [] }),
+  DAYS, RATINGS, BANDS, STATUS, LEVELS, SORTS, words, active,
+  none: () => ({ q: '', days: [], rating: [], level: [], status: [], sort: 'rank' }),
   /* the values of each filter in their own order, so that the text on a button does not depend on the order of the presses */
   tidy: (want) => ({ ...want, ...Object.fromEntries(Object.keys(LISTS).map((k) => [k, LISTS[k].filter((v) => want[k].includes(v))])) }),
   read(query) {
     const p = new URLSearchParams(query), want = this.none();
     want.q = (p.get('q') || '').slice(0, 80);
+    want.sort = SORTS.some(([v]) => v === p.get('sort')) ? p.get('sort') : 'rank';
     for (const k of Object.keys(LISTS)) { const got = (p.get(k) || '').split('.'); want[k] = LISTS[k].filter((v) => got.includes(v)); }   // only values that exist
     return want;
   },
   write(want) {
     const p = new URLSearchParams();
     if (want.q.trim()) p.set('q', want.q.trim());
-    for (const k of Object.keys(LISTS)) if (want[k].length) p.set(k, want[k].join('.'));
+    for (const k of Object.keys(LISTS)) if (want[k] && want[k].length) p.set(k, want[k].join('.'));
+    if (want.sort && want.sort !== 'rank') p.set('sort', want.sort);
     return p.toString();
   },
 });

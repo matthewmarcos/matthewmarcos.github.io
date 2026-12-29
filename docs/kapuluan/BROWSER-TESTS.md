@@ -132,3 +132,6 @@ First open `/kapuluan/samples/gallery-test.html` and press each "Test" button. A
 78. Scroll the list with a finger at full height. The search box and the filters stay at the top. It is smooth.
 79. Open a hike with a trail line, and press "See the trail on the Rizal map". The Rizal map opens with that trail.
 80. Text size 200%, then keyboard only: Tab goes from the search box to the filters and the rows. Up and Down move between rows. Escape goes from a hike to the list, then to the map.
+81. On a phone, open the hikes list and use "Sort". Choose "Easiest first" and "Hardest first": the order changes, and the address gets `sort=`. A search keeps its own order of hits.
+82. Open the filter "Level", press "Beginner". 5 hikes show, all difficulty 1 to 3. Press the link "What the levels mean": the guide opens at the explanation, with the note that the levels are our own guide.
+83. Open "Trip length". Day hike, Overnight and Multi-day add up with each other and join with Level and Difficulty. Copy the address and open it in a new tab: the same list shows.
