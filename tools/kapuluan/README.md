@@ -32,6 +32,14 @@ The tool evens out the colour of open water, and where few dates are clear it fi
 at which it loads. `camera.startPhone` is the first distance on a narrow screen, and `camera.homePhone` changes the first place there. `camera.follow` keeps the camera above the mountains. Use it on a
 map where a person can come nearer than about 10 km.
 
+`keepWater` (in `build`) is for reef maps: it skips the smoothing of open water and instead makes open sea one dark colour, keeping cyan shallow water.
+`partial` is for a place on the edge of the satellite's track (Siargao): a date counts with the tiles that it has. See `docs/kapuluan/ISLANDS-STATUS.md`.
+
+## Add the places of the islands
+
+`python3 tools/kapuluan/build_pulo.py` makes `pulo/data/pulo.js` from `docs/kapuluan/islands/*.json`. Moved points and reworded texts are tables at its top.
+For a photo, add the item to `tools/kapuluan/pulo-photos.json` (look at the picture first, and read the credit on its Commons page), then run `add_photos.py` and `build_pulo.py`.
+
 ## Add a trail
 
 ```sh

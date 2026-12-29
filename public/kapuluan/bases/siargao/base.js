@@ -7,7 +7,7 @@ Kapuluan.base({
   "area": {"west": 125.85, "south": 9.55, "east": 126.2, "north": 10.1},
   "margin": -2,
   "exaggeration": 3.5,
-  "camera": {"start": 68, "startPhone": 95, "min": 3.5, "max": 125, "closeUp": 1, "follow": true},
+  "camera": {"start": 68, "startPhone": 95, "min": 3.5, "max": 125, "closeUp": 1, "follow": true, "home": {"tx": 30, "tz": -30}},
   "ground": "photo",
   "soft": {"file": "bases/siargao/soft.js", "name": "SIARGAO_SOFT", "picture": {"w": 1024, "h": 1632, "quality": 45}},
   "terrain": {"file": "bases/siargao/heights.js", "name": "SIARGAO_HEIGHTS", "w": 1280, "h": 2040},
