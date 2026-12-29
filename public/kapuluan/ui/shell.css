@@ -13,6 +13,10 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
 
 #boot .k-action { margin: 0; padding: 0 var(--space-5); border-radius: var(--radius-md); }
 #boot p { margin: 0 0 var(--space-4); }
+#boot { overflow: hidden; }
+#boot picture { position: absolute; inset: 0; z-index: -1; }
+#boot img { position: absolute; top: 0; left: 50%; height: 100%; min-width: 100%; transform: translateX(-50%); object-fit: fill; }
+#boot #boot-text { padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--color-wood); }
 .k-action { min-height: var(--size-target); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--type-weight-semibold); font-size: var(--type-size-base); cursor: pointer; }
 
 /* ---------------- top left: switcher, search, filters ---------------- */
@@ -143,7 +147,8 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
 #sb-bar #sb-back[hidden] { display: none; }
 #k-panel-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--type-weight-semibold); opacity: 0; transition: opacity var(--motion-fast); }
 #sidebar.k-titled #k-panel-title { opacity: 1; }
-#sb-close { color: var(--color-ink-muted) !important; }
+#sb-bar #k-wide { flex: none; font-size: var(--type-size-sm); white-space: nowrap; }
+#sb-close { color: var(--color-ink-muted) !important; margin-left: 0; }
 #sb-bar #k-grip, .k-up { display: none; }
 #sb-body { overscroll-behavior: contain; padding-bottom: calc(var(--space-6) + var(--k-safe-b)); }
 @media (hover: none) { .card:hover { transform: none; box-shadow: none; } }
@@ -152,6 +157,24 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
   body.sb-open #k-controls { transform: translateX(calc(-1 * var(--k-panel))); }
   body.sb-open #k-dock { right: calc(var(--k-panel) + 2 * var(--k-edge) + var(--size-target)); }
   body.sb-open #credit { right: calc(var(--k-panel) + var(--k-edge)); max-width: calc(100vw - var(--k-panel) - 2 * var(--k-edge)); }
+
+  /* full screen: the same page, set out for the width. The photos stay in view on the left while the text scrolls. */
+  #sidebar.k-wide { width: 100%; animation: k-widen var(--motion-slow) var(--motion-ease-out); }
+  .k-wide #sb-bar { padding-inline: var(--space-4); }
+  .k-wide #sb-body { padding: var(--space-5) max(var(--space-5), (100vw - 1200px) / 2) var(--space-6); }
+  .k-wide .k-place { max-width: 46rem; margin: 0 auto; }
+  .k-wide .k-place .big { aspect-ratio: 3 / 2; max-height: calc(100dvh - 11rem); }
+  .k-wide .k-place-text { font-size: var(--type-size-md); line-height: 1.6; }
+  .k-wide h1.dname { font-size: 2.5rem; margin-top: var(--space-4); }
+  .k-wide .k-no-photo .k-place-photo { display: none; }     /* no photo: the text has the page */
+  .k-wide .grid { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-4); }
+  .k-wide .intro, .k-wide .note { max-width: 46rem; }
+}
+@keyframes k-widen { from { clip-path: inset(0 0 0 calc(100% - var(--k-panel))); } to { clip-path: inset(0); } }
+@media (min-width: 1000px) {
+  .k-wide .k-place:not(.k-no-photo) { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; max-width: none; }
+  .k-wide .k-place-photo { position: sticky; top: 0; }
+  .k-wide .k-place-text h1.dname { margin-top: 0; }
 }
 /* with enough width the filters go beside the switcher, so that many of them do not cover the map */
 @media (min-width: 1100px) {
@@ -212,6 +235,7 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
   #sidebar:not(.open) #sb-close, #sidebar:not(.open) #sb-back { display: none; }
   #k-panel-title { padding-inline-start: var(--space-3); }
   #sidebar:not(.open) #k-panel-title, #sidebar[data-at="low"] #k-panel-title { opacity: 1; }
+  #sb-bar #k-wide { display: none; }   /* the sheet already goes to full height */
   #sb-body { flex: none; touch-action: none; }
   #sidebar[data-at="full"] #sb-body { touch-action: pan-y; }
 }
@@ -271,6 +295,7 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
 @media (prefers-reduced-motion: reduce) {
   #k-controls, #k-dock, #k-north, #sidebar, .card, .k-dialog, #credit, #k-panel-title, #boot { transition: none !important; }
   .card:hover { transform: none; }
+  #sidebar.k-wide { animation: none; }
 }
 @media (forced-colors: active) {
   #k-switch, #k-quiz, .k-sky-open, #k-sky-box, .k-chip, .k-stack, #k-north, .k-row, .k-dialog, #k-search { border: 1px solid ButtonText; }

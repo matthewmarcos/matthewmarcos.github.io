@@ -14,12 +14,27 @@ function phStyle(name) {
   const h = hue(name), a = 18 + (h % 24), b = a + 14 + (h % 9);
   return `background:linear-gradient(135deg,hsl(${a} 62% 52%),hsl(${b} 66% 38%))`;
 }
-/* put a photo in its frame and fade it in over the coloured stand-in */
-function fillPhoto(el, src, alt) {
-  const img = new Image(); img.alt = alt; img.decoding = 'async';
-  img.onload = () => { el.appendChild(img); requestAnimationFrame(() => img.classList.add('in')); const f = el.querySelector('.fallback'); if (f) setTimeout(() => f.remove(), 400); };
-  img.src = src;
+/* Put a photo in its frame and fade it in over the coloured stand-in. `srcs` goes from the smallest file to the largest:
+   the small one shows until the large one is here. `soon` is false for a photo that is still outside the view. */
+function fillPhoto(el, srcs, alt, soon = true) {
+  let shown = -1;
+  [...new Set(srcs)].forEach((src, i) => {
+    const img = new Image(); img.alt = alt; img.decoding = 'async';
+    img.fetchPriority = soon && i === 0 ? 'high' : 'low';
+    img.onload = () => {
+      if (i < shown) return; // the larger one came first
+      shown = i;
+      const before = [...el.children];
+      el.appendChild(img);
+      requestAnimationFrame(() => img.classList.add('in'));
+      setTimeout(() => before.forEach((b) => b.remove()), 400);
+    };
+    img.src = src;
+  });
 }
+
+/* the gallery comes only when a place has two or more photos. Without it (offline) the first photo stays. */
+const addGallery = (place, photos, name) => Kapuluan.loadScript('ui/gallery.js').then(() => { if (place.isConnected) return Kapuluan.ui.gallery(place, photos, name); }).catch(() => {});
 
 Kapuluan.createPanel = function () {
   const PHOTOS = window.PH_PHOTOS; // keyed by Wikipedia article title. No entry means no photo.
@@ -28,9 +43,10 @@ Kapuluan.createPanel = function () {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
       io.unobserve(en.target);
-      fillPhoto(en.target, PHOTOS[en.target.dataset.wiki].small, en.target.dataset.alt || '');
+      const inView = en.boundingClientRect.top < body.getBoundingClientRect().bottom;
+      fillPhoto(en.target, [PHOTOS[en.target.dataset.wiki].small], en.target.dataset.alt || '', inView);
     });
-  }, { root: body, rootMargin: '200px' });
+  }, { root: body, rootMargin: '100% 0px' }); // one more screen, so that a scroll finds its photos ready
 
   const photoHTML = (d, cls) =>
     `<div class="ph ${cls}" style="${phStyle(d.name)}" ${PHOTOS[d.wiki] ? `data-wiki="${esc(d.wiki)}" data-alt="${esc(d.name)}"` : ''}><div class="fallback">${esc(d.name)}</div></div>`;
@@ -64,19 +80,20 @@ Kapuluan.createPanel = function () {
         <div class="ct"><div class="nm">${esc(d.name)}</div><div class="hk">${esc(d.hook)}</div>${chip(d)}</div></button>`).join('')}</div>`;
   /* the page of one item. `meta` is the HTML of its chips. */
   function showItem(d, { meta, sections, placeholderNote = PLACEHOLDER_NOTE }) {
-    show(`
+    const p = PHOTOS[d.wiki];
+    show(`<article class="k-place${p ? '' : ' k-no-photo'}"><div class="k-place-photo">
     ${photoHTML(d, 'big')}
-    <div class="credit" id="credit-line"></div>
+    <div class="credit" id="credit-line"></div></div><div class="k-place-text">
     ${d.placeholder ? `<div class="ph-note">${esc(placeholderNote)}</div>` : ''}
     <h1 class="dname">${esc(d.name)}</h1>
     ${d.local ? `<p class="local">${esc(d.local)}</p>` : ''}
     <div class="meta">${meta}</div>
     ${sections.map((s) => sectionHTML(s, d)).join('')}
-    ${sourcesHTML(d.sources)}`, { canGoBack: true });
-    const p = PHOTOS[d.wiki];
+    ${sourcesHTML(d.sources)}</div></article>`, { canGoBack: true });
     if (!p) return;
-    fillPhoto(body.querySelector('.big'), p.big, d.name);
+    fillPhoto(body.querySelector('.big'), [p.small, p.big], d.name);
     $('#credit-line').innerHTML = 'Photo: ' + Kapuluan.photoCredit(p);
+    if (p.more && p.more.length) addGallery(body.querySelector('.k-place'), [p, ...p.more], d.name);
   }
   const panel = {
     body, show, showItem, cardsHTML, photoHTML, sourcesHTML,

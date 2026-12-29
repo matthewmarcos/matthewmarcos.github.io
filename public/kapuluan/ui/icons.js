@@ -10,6 +10,10 @@ const LINES = {
   /* controls */
   'chevron-down': '<path d="M6 9l6 6 6-6"/>',
   'chevron-up': '<path d="M6 15l6-6 6 6"/>',
+  'chevron-left': '<path d="M15 6l-6 6 6 6"/>',
+  'chevron-right': '<path d="M9 6l6 6-6 6"/>',
+  expand: '<path d="M14 4.5h5.5V10M19.5 4.5L13 11M10 19.5H4.5V14M4.5 19.5L11 13"/>',
+  shrink: '<path d="M19 10.5h-5.5V5M13.5 10.5L20 4M5 13.5h5.5V19M10.5 13.5L4 20"/>',
   back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   forward: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   warning: '<path d="M12 4.5L3.5 19h17zM12 10v4M12 16.500h.01"/>',

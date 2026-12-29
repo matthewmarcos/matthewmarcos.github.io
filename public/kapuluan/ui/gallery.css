@@ -1,0 +1,86 @@
+/* Kapuluan gallery: the strip of photos in the panel, and the large photos. ui/gallery.js loads this file. Values come from tokens.css. */
+.k-shots { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.k-shots::-webkit-scrollbar { display: none; }
+.k-slide { position: relative; flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.k-fail { position: absolute; z-index: 1; inset: auto var(--space-3) var(--space-3); margin: 0; padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); background: var(--color-wood); color: var(--color-on-wood); font: var(--type-size-sm) / 1.4 var(--type-font-sans); text-align: center; }
+.k-fail[hidden] { display: none; }
+.k-fail button { min-height: var(--size-target); padding: 0 var(--space-2); border: 0; background: none; color: var(--color-focus-wood); font: inherit; font-weight: var(--type-weight-semibold); text-decoration: underline; cursor: pointer; }
+
+/* ---------------- in the panel ---------------- */
+.k-gallery { position: relative; overflow: hidden; background: var(--color-surface-raised); }
+.k-gallery .k-shots { touch-action: pan-x pan-y; }
+.k-shot { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; }
+.k-shot .ph { width: 100%; height: 100%; }
+.k-gallery .k-btn { position: absolute; top: calc(50% - var(--size-target) / 2); border: var(--border-width) solid var(--color-wood-line); border-radius: var(--radius-full); background: var(--color-wood); box-shadow: var(--shadow-sm); }
+.k-gallery .k-prev { left: var(--space-2); }
+.k-gallery .k-next { right: var(--space-2); }
+.k-gallery .k-btn[aria-disabled="true"] { opacity: 0; }
+.k-gallery .k-btn[aria-disabled="true"]:focus-visible { opacity: 0.7; }
+.k-count { position: absolute; right: var(--space-3); bottom: var(--space-3); padding: 2px var(--space-2); border-radius: var(--radius-full); background: var(--color-wood); color: var(--color-on-wood); font: var(--type-weight-semibold) var(--type-size-sm) / 1.4 var(--type-font-sans); font-variant-numeric: tabular-nums; pointer-events: none; }
+#sidebar .k-shot:focus-visible { outline: 3px solid var(--color-focus-wood); outline-offset: -5px; border-radius: 16px; box-shadow: inset 0 0 0 2px var(--color-wood); }
+#sidebar .k-gallery .k-btn:focus-visible { outline-color: var(--color-focus-wood); outline-offset: -4px; }
+.k-credit { min-height: 2lh; }        /* two lines, so that the text below does not move */
+/* a finger swipes. A press opens the large photos, which have the buttons. */
+@media (hover: none) and (pointer: coarse) { .k-gallery .k-btn { display: none; } }
+
+/* ---------------- large ---------------- */
+.k-viewer { --k-pull: 0; box-sizing: border-box; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; overflow: clip; background: rgb(from var(--color-wood) r g b / calc(1 - 0.7 * var(--k-pull))); color: var(--color-on-wood); font: var(--type-size-base) / 1.4 var(--type-font-sans);
+  opacity: 0; transform: scale(0.97); transition: opacity var(--motion-fast), transform var(--motion-fast) var(--motion-ease-out), overlay var(--motion-fast) allow-discrete, display var(--motion-fast) allow-discrete; }
+.k-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); opacity: 1; transform: none; transition-duration: var(--motion-base); }
+@starting-style { .k-viewer[open] { opacity: 0; transform: scale(0.97); } }
+.k-viewer::backdrop { background: none; }
+.k-viewer button { font-family: inherit; touch-action: manipulation; }
+.k-viewer :focus-visible { outline: 2px solid var(--color-focus-wood); outline-offset: 2px; }
+.k-viewer .k-shots:focus-visible { outline-offset: -4px; }
+.k-view-head { display: flex; align-items: center; gap: var(--space-1); padding: calc(var(--space-1) + var(--k-safe-t)) calc(var(--space-2) + var(--k-safe-r)) var(--space-1) calc(var(--space-4) + var(--k-safe-l)); }
+.k-view-head p { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--space-2); margin: 0; }
+.k-view-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-weight-bold) var(--type-size-md) / 1.3 var(--type-font-serif); }
+.k-view-count { flex: none; color: var(--color-on-wood-muted); font-size: var(--type-size-sm); font-variant-numeric: tabular-nums; }
+.k-viewer .k-shots { touch-action: pan-x pinch-zoom; transition: transform var(--motion-base) var(--motion-ease-out); }
+.k-viewer.k-pulled .k-shots { transition: none; }
+.k-viewer.k-pulled :is(.k-view-head, .k-view-foot) { opacity: calc(1 - 2 * var(--k-pull)); }
+.k-pic { position: relative; width: 100%; height: 100%; cursor: zoom-in; }
+.k-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity var(--motion-base); -webkit-user-select: none; user-select: none; }
+.k-pic img.in { opacity: 1; }
+.k-shots.k-locked { overflow: hidden; }
+.k-slide.k-zoomed { overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y pinch-zoom; scrollbar-width: none; }
+.k-slide.k-zoomed::-webkit-scrollbar { display: none; }
+.k-zoomed .k-pic { width: 250%; height: 250%; cursor: zoom-out; }
+
+.k-view-foot { padding: var(--space-2) calc(var(--space-3) + var(--k-safe-r)) calc(var(--space-3) + var(--k-safe-b)) calc(var(--space-3) + var(--k-safe-l)); text-align: center; }
+.k-view-foot p { max-width: 60ch; margin: 0 auto; }
+.k-caption:empty { display: none; }
+.k-view-credit { min-height: 2lh; font-size: var(--type-size-xs); color: var(--color-on-wood-muted); }
+.k-view-credit a { color: inherit; }
+.k-view-nav { display: flex; align-items: center; gap: var(--space-2); }
+.k-view-nav .k-btn { width: var(--size-target-lg); height: var(--size-target-lg); border: var(--border-width) solid var(--color-wood-line-strong); border-radius: var(--radius-full); background: var(--color-wood); }
+.k-thumbs { position: relative; flex: 1; min-width: 0; display: flex; gap: var(--space-2); overflow-x: auto; overscroll-behavior-x: contain; padding: var(--space-1); scrollbar-width: none; }
+.k-thumbs::-webkit-scrollbar { display: none; }
+.k-thumbs button { flex: none; width: var(--size-target-lg); height: var(--size-target-lg); padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--color-wood-raised); opacity: 0.65; cursor: pointer; transition: opacity var(--motion-press); }
+.k-thumbs button:first-child { margin-inline-start: auto; }
+.k-thumbs button:last-child { margin-inline-end: auto; }
+.k-thumbs button[aria-current] { opacity: 1; outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.k-thumbs button:focus-visible { opacity: 1; outline: 3px solid var(--color-focus-wood); }
+.k-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) { .k-thumbs button:hover { opacity: 1; } }
+/* with enough width the two buttons go beside the photo */
+@media (min-width: 760px) {
+  .k-view-nav .k-btn { position: absolute; top: calc(50% - var(--size-target-lg)); }
+  .k-view-nav .k-prev { left: calc(var(--space-4) + var(--k-safe-l)); }
+  .k-view-nav .k-next { right: calc(var(--space-4) + var(--k-safe-r)); }
+}
+/* a phone on its side: the photo gets the height */
+@media (max-height: 460px) {
+  .k-view-credit { min-height: 0; }
+  .k-caption, .k-thumbs { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-viewer, .k-viewer[open] { transform: none; transition: opacity var(--motion-press); }
+  @starting-style { .k-viewer[open] { transform: none; } }
+  .k-viewer .k-shots, .k-pic img, .k-thumbs button { transition: none; }
+}
+@media (forced-colors: active) {
+  .k-gallery .k-btn, .k-view-nav .k-btn, .k-count, .k-fail { border: 1px solid ButtonText; }
+  .k-thumbs button[aria-current] { outline-color: Highlight; }
+}

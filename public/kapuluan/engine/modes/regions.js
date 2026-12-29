@@ -7,7 +7,8 @@ const { esc, clamp, layoutLabels, plain, searchItems, inside } = Kapuluan.kit;
 Kapuluan.modes.regions = function (K, cfg) {
 const { THREE, regions, byId, camera, T, rise, surfaceY, damp, MAX_D, cur, frame, distToFit, ui } = K;
 const RC = cfg.regions;
-const DATA = window[RC.data] || {};
+let DATA = {}, filling = null, filled = false;   // the pages: they come after the map
+const withData = (show) => { if (filled) show(); else fill().then(show, () => ui.show('<p class="intro">This page did not load. Check your connection.</p>')); };
 const TAGS = RC.tags || {};
 const tagHTML = (t) => `<span class="tag ${TAGS[t] || RC.defaultTag || ''}">${esc(t)}</span>`;
 const data = (r) => DATA[r.id] || { provinces: [], intro: '', items: [], sources: [] };
@@ -46,7 +47,7 @@ function selectRegion(id, opts = {}) {
   selected = r.i;
   frame(r.frame.cx, r.frame.cz, clamp(distToFit(r.frame.w, r.frame.h), 60, 2200));
   ui.open();
-  if (opts.item) showItem(r, opts.item); else if (!again) showRegion(r);
+  withData(() => { if (selected !== r.i) return; if (opts.item) showItem(r, opts.item); else if (!again) showRegion(r); });
 }
 function deselect() { selected = -1; page = null; fromList = false; ui.close(); K.selected(null); }
 function hover(h) {
@@ -62,6 +63,9 @@ let page = null, fromList = false;   // fromList: Back on a region page returns 
 function showList() {
   selected = -1; page = 'list';
   ui.open();
+  withData(() => { if (page === 'list') drawList(); });
+}
+function drawList() {
   ui.show(`
     <div class="eyebrow">${esc(cfg.title)}</div>
     <h1 class="rname">All regions</h1>
@@ -90,7 +94,11 @@ function showItem(r, id) {
 
 /* ---- search ---- */
 const index = [];
-regions.forEach((r) => itemsOf(r).forEach((d) => index.push({ r, d, hay: plain([d.name, d.local, d.origin, d.hook, (d.ingredients || []).join(' ')].join(' ')) })));
+const fill = () => filling = filling || K.loadText().then(() => {
+  DATA = window[RC.data] || {}; filled = true;
+  regions.forEach((r) => itemsOf(r).forEach((d) => index.push({ r, d, hay: plain([d.name, d.local, d.origin, d.hook, (d.ingredients || []).join(' ')].join(' ')) })));
+}).catch((e) => { filling = null; throw e; });
+fill().catch(() => {});
 const search = (q) => searchItems(index, q, (e) => e.d.name)
   .map((e) => ({ name: e.d.name, sub: `${esc(e.r.name)}${e.d.origin ? ' &middot; ' + esc(e.d.origin) : ''}`, choose: () => { fromList = false; selectRegion(e.r.id, { item: e.d.id }); } }));
 

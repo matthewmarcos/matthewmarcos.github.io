@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kapuluan gallery test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ddd;
+        color: #111;
+        font: 14px/1.4 system-ui;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px;
+      }
+      button {
+        min-height: 36px;
+        font: inherit;
+      }
+      #w {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      iframe {
+        border: 0;
+        background: #0f3f45;
+        flex: none;
+      }
+      pre {
+        margin: 0;
+        padding: 6px;
+        background: #fff;
+        font-size: 12px;
+        white-space: pre-wrap;
+        flex: 1;
+        min-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="n"></nav>
+    <div id="w">
+      <iframe id="f" title="page"></iframe>
+      <pre id="out" role="status">ready</pre>
+    </div>
+    <script src="gallery-test.js"></script>
+  </body>
+</html>

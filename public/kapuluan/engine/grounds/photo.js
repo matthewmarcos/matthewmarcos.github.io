@@ -5,7 +5,7 @@
 (function () {
 'use strict';
 const { WAVES_GLSL, RELIEF_NORMAL_GLSL, bytesOf } = Kapuluan.kit;
-const CHUNKS = 8, CELLS = 128;   // the grid is 8 x 8 meshes, so the camera draws only those in view
+const CHUNKS = 8, CELLS = 128, SOFT_CELLS = 32;   // the grid is 8 x 8 meshes, so the camera draws only those in view
 const FADE = 110;                // world units from the edge of the map to full haze
 
 const PRE = `
@@ -31,25 +31,31 @@ const NORMAL = `
 
 Kapuluan.grounds.photo = async function ({ THREE, scene, camera, base, sky, heights, redraw, renderer, lonX, latZ, MAP_CENTER }) {
 const [first, wide, close] = base.pictures;
-const firstPicture = loadPicture(first);
+const blobs = {};   // the pictures that are here, by file
+const firstPicture = loadPicture(base.soft ? { ...base.soft, part: 'picture' } : first);
 firstPicture.catch(() => {}); // reported below
-const { T, terrain, surfaceY, relief } = await heights;
+const W = await heights, { T, surfaceY, relief } = W;
 const width = T.w * T.cell, depth = T.h * T.cell;
 const boxOf = (a) => new THREE.Vector4(lonX(a.west), latZ(a.north), lonX(a.east) - lonX(a.west), latZ(a.south) - latZ(a.north));
 const blank = new THREE.DataTexture(new Uint8Array([90, 100, 80, 255]), 1, 1); blank.needsUpdate = true;
 const own = {
-  uRelief: { value: relief(terrain.plane) },
+  uRelief: { value: relief(W.terrain.plane) },
   uWide: { value: blank }, uClose: { value: blank }, uCloseOn: { value: 0 },
   uGrid: { value: new THREE.Vector4(T.x0, T.z0, width, depth) }, uCloseBox: { value: close ? boxOf(close.area) : new THREE.Vector4(0, 0, 1, 1) },
 };
 /* A bitmap decodes outside the main thread. The GPU then has the only copy, because the bitmap of a large picture is 64 MB. */
 async function loadPicture(spec) {
   await Kapuluan.loadScript(spec.file);
-  if (typeof window[spec.name] === 'string') window[spec.name] = new Blob([bytesOf(window[spec.name].split(',')[1])], { type: 'image/webp' }); // smaller than the text
+  if (!blobs[spec.file]) {
+    const [, type, text] = (spec.part ? window[spec.name][spec.part] : window[spec.name]).split(/[:;,]/).filter((p) => p !== 'base64');
+    blobs[spec.file] = new Blob([bytesOf(text)], { type });
+    if (!spec.part) delete window[spec.name]; // the picture is smaller than its text
+  }
+  const blob = blobs[spec.file];
   const t = new THREE.Texture();
   t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   t.onUpdate = () => t.image.close();
-  const decode = async () => { t.image = null; t.image = await createImageBitmap(window[spec.name]); t.needsUpdate = true; renderer.initTexture(t); }; // now, because a hidden map is not drawn
+  const decode = async () => { t.image = null; t.image = await createImageBitmap(blob); t.needsUpdate = true; renderer.initTexture(t); }; // now, because a hidden map is not drawn
   const again = () => decode().catch(() => setTimeout(() => redraw.has(again) && again(), 3000));
   await decode(); redraw.add(again);
   t.addEventListener('dispose', () => redraw.delete(again));
@@ -77,24 +83,30 @@ const hazeEdge = (mat, fade) => { // runs after the fog, in the same colour spac
 const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 });
 sky.patch(mat, COLOR, PRE, NORMAL, own);
 hazeEdge(mat, 'edgeFade(vWp.xz)');
-const n = CELLS + 1, up = new Int8Array(n * n * 4), idx = new Uint16Array(CELLS * CELLS * 6);   // all chunks share these
-for (let v = 0; v < n * n; v++) up[4 * v + 1] = 127;
-for (let j = 0, k = 0; j < CELLS; j++) for (let i = 0; i < CELLS; i++) {
-  const a = j * n + i, b = a + 1, c = a + n, d = c + 1;
-  idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d;
-}
-const normals = new THREE.BufferAttribute(up, 4, true), index = new THREE.BufferAttribute(idx, 1);
-for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
-  const pos = new Float32Array(n * n * 3);
-  for (let j = 0, v = 0; j < n; j++) for (let i = 0; i < n; i++, v += 3) {
-    const x = T.x0 + (cx + i / CELLS) * width / CHUNKS, z = T.z0 + (cz + j / CELLS) * depth / CHUNKS;
-    pos[v] = x; pos[v + 1] = surfaceY(x, z); pos[v + 2] = z;
+/* the shape of one mesh of the grid, for a grid of `cells` by `cells` */
+function shapes(cells) {
+  const n = cells + 1, up = new Int8Array(n * n * 4), idx = new Uint16Array(cells * cells * 6);   // all meshes share these
+  for (let v = 0; v < n * n; v++) up[4 * v + 1] = 127;
+  for (let j = 0, k = 0; j < cells; j++) for (let i = 0; i < cells; i++) {
+    const a = j * n + i, b = a + 1, c = a + n, d = c + 1;
+    idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d;
   }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', normals); geo.setIndex(index);
-  const mesh = new THREE.Mesh(geo, mat);
+  const normals = new THREE.BufferAttribute(up, 4, true), index = new THREE.BufferAttribute(idx, 1);
+  return (cx, cz) => {
+    const pos = new Float32Array(n * n * 3), geo = new THREE.BufferGeometry();
+    for (let j = 0, v = 0; j < n; j++) for (let i = 0; i < n; i++, v += 3) {
+      const x = T.x0 + (cx + i / cells) * width / CHUNKS, z = T.z0 + (cz + j / cells) * depth / CHUNKS;
+      pos[v] = x; pos[v + 1] = surfaceY(x, z); pos[v + 2] = z;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', normals); geo.setIndex(index);
+    return geo;
+  };
+}
+const chunks = [], shape = shapes(base.soft ? SOFT_CELLS : CELLS);
+for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
+  const mesh = new THREE.Mesh(shape(cx, cz), mat);
   mesh.castShadow = mesh.receiveShadow = true;
-  scene.add(mesh);
+  scene.add(mesh); chunks.push(mesh);
 }
 { // haze outside the map
   const m = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -107,18 +119,36 @@ for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
 renderer.compile(scene, camera); // the graphics driver makes the shaders while the picture still loads
 sky.still(); // the land does not move, so one shadow picture for each position of the sun is enough
 own.uWide.value = await firstPicture;
-const sharpen = later(wide, (t) => { own.uWide.value.dispose(); own.uWide.value = t; });
-const addClose = close && later(close, (t) => { own.uClose.value = t; own.uCloseOn.value = 1; });
+let widest = base.soft ? 0 : first.w; // of the pictures of the whole map that are here
+const better = (spec) => later(spec, (t) => { if (spec.w < widest) { t.dispose(); return; } widest = spec.w; own.uWide.value.dispose(); own.uWide.value = t; });
+const addFirst = base.soft ? better(first) : () => {}, addWide = better(wide);
+let spare = false, closeUp = !close;   // the sharper picture is here, or there is none
+const addClose = close && later(close, (t) => { own.uClose.value = t; own.uCloseOn.value = 1; closeUp = true; });
+const box = own.uCloseBox.value, overClose = (x, z) => close && x > box.x && x < box.x + box.z && z > box.y && z < box.y + box.w;
 return {
-  update(cur) {
-    sharpen();
-    if (close && cur.dist < (close.from || 1100)) addClose(); // a person who stays far away never downloads it
+  /* The sharp heights are in place. */
+  async sharpen(idle) {
+    own.uRelief.value.release(); own.uRelief.value = relief(W.terrain.plane);
+    const sharp = shapes(CELLS), old = chunks.map((m) => m.geometry);
+    for (let i = 0; i < chunks.length; i++) { if (i % 4 === 0) await idle(); chunks[i].geometry = sharp(i % CHUNKS, Math.floor(i / CHUNKS)); }
+    for (const g of old) g.dispose();
+    sky.still();
   },
   /* Another base map opens. A phone has not enough memory for the sharp pictures of two maps. This one comes back from its Blob, with no download. */
   leave() {
     if (!own.uCloseOn.value) return;
-    own.uCloseOn.value = 0; own.uClose.value.dispose(); own.uClose.value = blank; addClose.reset();
+    own.uCloseOn.value = 0; own.uClose.value.dispose(); own.uClose.value = blank; closeUp = false; addClose.reset();
   },
+  update(cur) {
+    addFirst();
+    if (!base.soft) addWide(); // from the start distance of the others, the first picture is as sharp as the screen
+    // near the ground, get the picture of the place in view before the one of the whole map
+    const cityFirst = overClose(cur.tx, cur.tz) && cur.dist < (close.from || 1100);
+    if (cityFirst) addClose();
+    if ((spare || cur.dist < 0.8 * base.camera.start * base.unitsPerKm) && (closeUp || !cityFirst)) addWide();
+  },
+  /* Everything else is here, so there is time for the large picture too. */
+  rest() { spare = true; },
 };
 };
 })();

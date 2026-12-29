@@ -41,7 +41,7 @@ again.onclick = () => { hideNote(); Kapuluan.open(wanted).catch(() => {}); };
 
 /* ---- switcher ---- */
 const switcher = $('#k-switch'), pickerEl = $('#k-picker'), picker = ui.picker(pickerEl);
-switcher.onclick = () => { picker.open(); switcher.setAttribute('aria-expanded', 'true'); };
+switcher.onclick = () => { Kapuluan.warm(); picker.open(); switcher.setAttribute('aria-expanded', 'true'); };
 pickerEl.addEventListener('close', () => { switcher.setAttribute('aria-expanded', 'false'); switcher.focus({ preventScroll: true }); });
 on('change', ({ base, overlay, item }) => {
   const o = overlayOf(overlay), b = baseOf(base), alias = ui.overlayAlias(o);
@@ -144,6 +144,23 @@ legend.addEventListener('click', (e) => {
 });
 on('filter', syncLegend);   // the list has filters too
 
+/* ---- layers: the full screen view and the large photos. The browser's Back button closes the top layer and stays on the page.
+   const done = ui.layer(close)   call done() when the layer closes in a different way, so that its step in the history goes too ---- */
+const layers = [];
+const depthNow = () => (history.state && history.state.kLayer) || 0;
+ui.layer = function layer(close) {
+  const l = { depth: depthNow() + 1, close };
+  layers.push(l);
+  history.pushState({ kLayer: l.depth }, '');
+  return () => {
+    const i = layers.indexOf(l);
+    if (i < 0) return;
+    layers.splice(i, 1);
+    if (depthNow() === l.depth) history.back();
+  };
+};
+addEventListener('popstate', () => { while (layers.length && layers.at(-1).depth > depthNow()) layers.pop().close(); });
+
 /* ---- panel: a side panel on a wide screen, a sheet on a phone ---- */
 const panel = $('#sidebar'), panelHead = $('#sb-bar'), panelBody = $('#sb-body'), panelTitle = $('#k-panel-title'), grip = $('#k-grip');
 const dock = $('#k-dock');
@@ -163,6 +180,29 @@ function focusPanel() {
   const h = panelBody.querySelector('h1');
   if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
 }
+/* full screen: the panel takes the whole window, and its page uses the space (shell.css). A phone does not have it, because the sheet already goes to full height. */
+const wideButton = $('#k-wide'), roomy = matchMedia('(min-width: 760px)');
+let isWide = false, wideDone = null;
+function labelWide() {
+  const text = isWide ? 'Exit full screen' : 'Full screen';
+  wideButton.innerHTML = ui.icon(isWide ? 'shrink' : 'expand') + text; wideButton.setAttribute('aria-label', text);
+}
+function setWide(on) {
+  if (on === isWide) return;
+  isWide = on;
+  panel.classList.toggle('k-wide', on); panelBody.scrollTop = 0; labelWide();
+  document.querySelectorAll('#view, #k-top, #k-controls, #k-dock, #credit').forEach((el) => { el.inert = on; });   // they are below the panel now
+  if (on) wideDone = ui.layer(() => setWide(false)); else wideDone();
+}
+labelWide();
+wideButton.onclick = () => setWide(!isWide);
+roomy.addEventListener('change', () => setWide(false));
+/* one Escape leaves full screen, the next one closes the panel. The other keys must not move the map that you cannot see. */
+document.addEventListener('keydown', (e) => {
+  if (!isWide || document.querySelector('dialog[open]')) return;
+  e.stopPropagation();
+  if (e.key === 'Escape') setWide(false);
+});
 function openList(from) { opener = from; Kapuluan.mode.showList(); focusPanel(); }
 /* The engine opens and closes the panel with the class "open". */
 new MutationObserver(() => {
@@ -175,7 +215,7 @@ new MutationObserver(() => {
     if (!opener && focus !== document.body && !inPanel(focus)) opener = focus;
     if (sheet.at === 'low') sheet.go('half');
   } else {
-    sheet.go('low'); titlePanel(null);
+    setWide(false); sheet.go('low'); titlePanel(null);
     if (inPanel(focus) || focus === document.body) (opener && opener.isConnected ? opener : $('#view')).focus({ preventScroll: true });
     opener = null;
   }

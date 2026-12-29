@@ -4,12 +4,12 @@
     python3 tools/kapuluan/build_ground.py metro-manila --work /tmp/kapuluan
 
 Reads the area from public/kapuluan/bases/<slug>/base.js, the same file that the browser reads, and
-writes the terrain and picture files that the definition names. All sources are open and need no account:
+writes the picture files that the definition names. The heights go to the work folder: pack.mjs packs them. All sources are open and need no account:
 
   heights, water   Copernicus DEM GLO-30        s3://copernicus-dem-30m
   picture          Sentinel-2 L2A (Element 84)  s3://sentinel-cogs
 
-Needs: rasterio numpy scipy pillow
+Needs: rasterio numpy scipy pillow (11.3 or newer, for AVIF)
 """
 import argparse, base64, io, json, math, re, urllib.request, zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -209,8 +209,8 @@ def finish_picture(rgb, sharpen=0):
     return Image.fromarray((out * 255).round().astype(np.uint8).transpose(1, 2, 0))
 
 
-def write_js(base, spec, note, value):
-    path = ROOT / spec["file"]
+def write_js(base, spec, note, value, path=None):
+    path = path or ROOT / spec["file"]
     path.write_text(f"// {note}\n// Made by tools/kapuluan/build_ground.py {base['slug']}. Do not edit.\nwindow.{spec['name']} = {value};\n")
     raw = path.stat().st_size
     print(f"{path.name}: {raw / 1e6:.2f} MB, {len(zlib.compress(path.read_bytes(), 6)) / 1e6:.2f} MB as sent (gzip)")
@@ -218,9 +218,11 @@ def write_js(base, spec, note, value):
 
 def write_picture(base, pic, image):
     out, years = io.BytesIO(), base["build"]["years"]
-    image.save(out, "webp", quality=pic["quality"], method=6)
+    kind = pic.get("format", "avif")
+    how = dict(method=6) if kind == "webp" else dict(speed=4, subsampling="4:4:4")  # with less colour detail, the green land turns brown
+    image.save(out, kind, quality=pic["quality"], **how)
     write_js(base, pic, f"Contains modified Copernicus Sentinel data {min(years)}-{max(years)}. Sentinel-2 L2A, several dates, clouds removed.",
-             json.dumps("data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()))
+             json.dumps(f"data:image/{kind};base64," + base64.b64encode(out.getvalue()).decode()))
 
 
 def steps(plane, bits):
@@ -231,8 +233,8 @@ def steps(plane, bits):
     return np.where(step < 0, -2 * step - 1, 2 * step).ravel()
 
 
-def write_terrain(base, elev, water):
-    """The format that engine/kit.js decodes: heights in metres (high bytes, low bytes), then water at full size."""
+def write_terrain(base, elev, water, work):
+    """The plain format that pack.mjs reads (see README.md): heights in metres (high bytes, low bytes), then water at full size."""
     spec, a, u = base["terrain"], base["area"], base["unitsPerKm"]
     per_lon = round(KM_LAT * math.cos(math.radians(base["origin"]["lat"])), 4) * u
     x0, x1 = ((a[k] - base["origin"]["lon"]) * per_lon for k in ("west", "east"))
@@ -243,7 +245,7 @@ def write_terrain(base, elev, water):
     head = dict(w=spec["w"], h=spec["h"], x0=round(x0, 3), z0=round(z0, 3), cell=round((x1 - x0) / spec["w"], 6),
                 maxLand=int(np.round(elev).max()), data=base64.b64encode(data).decode())
     write_js(base, spec, "Copernicus DEM GLO-30, resampled. (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, "
-             "provided under COPERNICUS by the European Union and ESA; all rights reserved.", json.dumps(head))
+             "provided under COPERNICUS by the European Union and ESA; all rights reserved.", json.dumps(head), work / f"{base['slug']}-terrain.js")
 
 
 if __name__ == "__main__":
@@ -262,7 +264,7 @@ if __name__ == "__main__":
         np.savez(saved, elev=elev, water=water)
     d = np.load(saved)
     print(f"heights: {d['elev'].min():.0f} to {d['elev'].max():.0f} m, water {d['water'].mean():.0%}")
-    write_terrain(base, d["elev"], d["water"])
+    write_terrain(base, d["elev"], d["water"], work)
 
     scenes = None
     small, *pictures = base["pictures"]
@@ -280,3 +282,6 @@ if __name__ == "__main__":
         write_picture(base, pic, image)
         if i == 0:  # the first view shows a small copy of the wide picture
             write_picture(base, small, image.resize((small["w"], small["h"]), Image.LANCZOS))
+            soft = base["soft"]["picture"]
+            image.resize((soft["w"], soft["h"]), Image.LANCZOS).save(work / f"{args.slug}-soft.webp", "webp", quality=soft["quality"], method=6)
+    print(f"Now run: node tools/kapuluan/pack.mjs {args.slug} {work}")

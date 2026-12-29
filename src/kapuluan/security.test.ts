@@ -61,9 +61,12 @@ describe('links and photos', () => {
   });
 
   it('takes photos only from the hosts in the policy', () => {
-    const window: { PH_PHOTOS?: Record<string, { small: string; big: string }> } = {};
+    type Photo = { small: string; big: string; more?: Photo[] };
+    const window: { PH_PHOTOS?: Record<string, Photo> } = {};
     runInNewContext(read('engine/data/photos.js'), { window });
-    const urls = Object.values(window.PH_PHOTOS ?? {}).flatMap((p) => [p.small, p.big]);
+    const urls = Object.values(window.PH_PHOTOS ?? {})
+      .flatMap((p) => [p, ...(p.more ?? [])])
+      .flatMap((p) => [p.small, p.big]);
     expect(urls.length).toBeGreaterThan(0);
     expect(urls.filter((u) => !PHOTO_HOSTS.includes(new URL(u).origin))).toEqual([]);
   });
