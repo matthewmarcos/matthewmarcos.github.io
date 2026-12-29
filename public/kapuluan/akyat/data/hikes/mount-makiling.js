@@ -13,7 +13,7 @@ Kapuluan.hike("mount-makiling", {
  "statsText": "Hours, as the sources give them: 7 to 8.",
  "length_km": 19,
  "status": {
-  "text": "The UPLB trail is open in good weather. A guide site shows a climb in November 2026. The traverse from Santo Tomas is not open: the park office said on 28 January 2026 that it was not ready. On 6 April 2026 the office told people to wait for an official opening. We found no later notice.",
+  "text": "The UPLB trail is open in good weather. A guide site shows a climb in November 2026. The traverse from Santo Tomas is not open: the park office said on 28 January 2026 that it was not ready. On 6 April 2026 the office told people to wait for an official opening. We found no later notice. We could not open this source again on December 29, 2026, so this was not re-checked.",
   "asOf": "2026-04-06",
   "source": 4
  },
@@ -107,7 +107,7 @@ Kapuluan.hike("mount-makiling", {
   {
    "name": "Makiling Center for Mountain Ecosystems, Make It Makiling",
    "url": "https://makiling.center/",
-   "text": "The park office runs a Holy Week hiking program. In 2026 it ran from 29 March to 5 April and served more than 5,000 visitors.",
+   "text": "The park office runs a Holy Week hiking program. In 2026 it ran from 29 March to 5 April and served more than 5,000 visitors. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 5
   },
   {

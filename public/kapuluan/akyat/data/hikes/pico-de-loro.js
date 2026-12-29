@@ -35,7 +35,7 @@ Kapuluan.hike("pico-de-loro", {
   },
   {
    "text": "Only 90 people can climb each day, from Wednesday to Saturday.",
-   "source": 4
+   "source": 2
   },
   {
    "text": "Take an accredited park guide. One guide can take up to 5 hikers.",

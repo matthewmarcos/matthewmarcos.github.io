@@ -71,11 +71,6 @@ Kapuluan.hike("mount-mayon", {
    "text": "Lignon Hill: free or up to 25 pesos. The guide gives both.",
    "asOf": "2026-09-23",
    "source": 3
-  },
-  {
-   "text": "Sumlang Lake: 100 pesos.",
-   "asOf": "2026-09-23",
-   "source": 3
   }
  ],
  "contact": {

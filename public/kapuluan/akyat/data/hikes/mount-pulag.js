@@ -180,7 +180,7 @@ Kapuluan.hike("mount-pulag", {
   {
    "name": "Klook (operator not named)",
    "url": "https://www.klook.com/en-PH/activity/84001-mt-pulag-hiking-tour-baguio/",
-   "text": "A 2-day private tour from Baguio with a guide. The page showed 6,550 pesos for a package on Nov 30, 2026.",
+   "text": "A 2-day private tour from Baguio with a guide. The page showed 6,550 pesos for a package on Nov 30, 2026. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 20
   },
   {
@@ -198,7 +198,7 @@ Kapuluan.hike("mount-pulag", {
   {
    "name": "e-Philippines Adventure Travel",
    "url": "https://www.e-philippines.com.ph/philippines-travel-package/mount-pulag-summit-adventure-package/",
-   "text": "A 2 days and 1 night private van tour from Metro Manila. In July 2022 it cost 6,925 to 18,500 pesos a person, by group size.",
+   "text": "A 2 days and 1 night private van tour from Metro Manila. In July 2022 it cost 6,925 to 18,500 pesos a person, by group size. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 22
   },
   {

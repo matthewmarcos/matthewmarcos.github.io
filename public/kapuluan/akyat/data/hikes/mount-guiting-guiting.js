@@ -110,7 +110,7 @@ Kapuluan.hike("mount-guiting-guiting", {
   {
    "name": "Klook listing, seen on Pana.ph",
    "url": "https://pana.ph/tours/sibuyan-island-mount-guiting-guiting-climb",
-   "text": "A 4 day climb for 12,000 for each person. The page does not name the operator or the currency. It has no date.",
+   "text": "A 4 day climb for 12,000 for each person. The page does not name the operator or the currency. It has no date. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 11
   }
  ],

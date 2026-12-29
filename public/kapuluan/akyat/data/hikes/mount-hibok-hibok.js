@@ -10,9 +10,6 @@ Kapuluan.hike("mount-hibok-hibok", {
  "difficultySources": [
   0
  ],
- "length_km": 11,
- "climb_m": 1191,
- "hours": 6.9,
  "bestMonths": "February to May, by a resort guide on the island (source 7).",
  "status": {
   "text": "You can climb only with a permit and a guide, and on dates that the province opens. A travel guide of 29 July 2026 says that the tourism office announced the mountain open for March 2026. It says to confirm each date. PHIVOLCS gave Alert Level 0 on 17 April 2026, with no volcanic activity.",
@@ -116,7 +113,8 @@ Kapuluan.hike("mount-hibok-hibok", {
   "An official fee list",
   "The open dates after March 2026",
   "The PHIVOLCS alert level after April 2026",
-  "If the Ardent trail is still closed"
+  "If the Ardent trail is still closed",
+  "Length, climb and hours of the hike (the only source that gave them could not be opened again)"
  ],
  "sources": [
   {

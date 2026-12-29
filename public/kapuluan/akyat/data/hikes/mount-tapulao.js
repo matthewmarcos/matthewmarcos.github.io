@@ -35,7 +35,7 @@ Kapuluan.hike("mount-tapulao", {
  ],
  "rules": [
   {
-   "text": "Take your trash down. Bring your own garbage bags. Leave a deposit of 500 pesos and a valid ID. You get them back when you show your trash.",
+   "text": "Take your trash down. Bring your own garbage bags. Leave a deposit of 500 pesos and a valid ID. You get them back when you show your trash. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 0
   },
   {
@@ -53,7 +53,7 @@ Kapuluan.hike("mount-tapulao", {
  ],
  "fees": [
   {
-   "text": "Trash deposit: 500 pesos, which you get back.",
+   "text": "Trash deposit: 500 pesos, which you get back. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "asOf": "2026-02-28",
    "source": 0
   },

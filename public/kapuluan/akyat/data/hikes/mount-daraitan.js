@@ -75,7 +75,7 @@ Kapuluan.hike("mount-daraitan", {
    "source": 4
   },
   {
-   "text": "The guide of 2026 found no town rule on age and no rule on a medical certificate. Organizers have their own rules. The Klook tour does not take children of 10 years or younger.",
+   "text": "The guide of 2026 found no town rule on age and no rule on a medical certificate. Organizers have their own rules. The Klook tour does not take children of 10 years or younger. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 6
   }
  ],
@@ -121,7 +121,7 @@ Kapuluan.hike("mount-daraitan", {
   {
    "name": "Tanawin Travel and Tours (on Klook)",
    "url": "https://www.klook.com/en-PH/activity/87885-mount-daraitan-join-in-day-hike/",
-   "text": "It sells a day trip from Manila for groups of 1 to 14. The price was 2,013 pesos for dates in January 2027.",
+   "text": "It sells a day trip from Manila for groups of 1 to 14. The price was 2,013 pesos for dates in January 2027. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 6
   },
   {

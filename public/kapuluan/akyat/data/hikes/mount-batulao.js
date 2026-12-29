@@ -86,7 +86,7 @@ Kapuluan.hike("mount-batulao", {
   {
    "name": "Klook",
    "url": "https://www.klook.com/en-PH/activity/11225-mount-batulao-day-hike-from-manila/?aid=2004",
-   "text": "Lists a guided day hike from Quezon City for P1,869. The page does not name the operator, and it showed no open dates when we looked.",
+   "text": "Lists a guided day hike from Quezon City for P1,869. The page does not name the operator, and it showed no open dates when we looked. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 5
   }
  ],

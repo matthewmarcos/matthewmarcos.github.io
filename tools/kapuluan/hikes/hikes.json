@@ -199,7 +199,7 @@
       {
         "name": "Klook (operator not named)",
         "url": "https://www.klook.com/en-PH/activity/84001-mt-pulag-hiking-tour-baguio/",
-        "text": "A 2-day private tour from Baguio with a guide. The page showed 6,550 pesos for a package on Nov 30, 2026.",
+        "text": "A 2-day private tour from Baguio with a guide. The page showed 6,550 pesos for a package on Nov 30, 2026. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 20
       },
       {
@@ -217,7 +217,7 @@
       {
         "name": "e-Philippines Adventure Travel",
         "url": "https://www.e-philippines.com.ph/philippines-travel-package/mount-pulag-summit-adventure-package/",
-        "text": "A 2 days and 1 night private van tour from Metro Manila. In July 2022 it cost 6,925 to 18,500 pesos a person, by group size.",
+        "text": "A 2 days and 1 night private van tour from Metro Manila. In July 2022 it cost 6,925 to 18,500 pesos a person, by group size. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 22
       }
     ],
@@ -525,7 +525,7 @@
         "source": 10
       },
       {
-        "text": "The park board limits each trail to 50 trekkers a day for each town. The source is a study from 2020.",
+        "text": "The park board limits each trail to 50 trekkers a day for each town. The source is a study from 2020. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 12
       },
       {
@@ -599,11 +599,6 @@
         "source": 19
       },
       {
-        "text": "Whole park, set by the park board in 2017: 2,000 pesos for each person, 2,500 pesos in peak season, and an exit fee of 1,000 to 1,500 pesos.",
-        "asOf": "2017-04-19",
-        "source": 28
-      },
-      {
         "text": "Guide: 1,000 to 1,500 pesos a day.",
         "asOf": "2026-11-24",
         "source": 10
@@ -619,7 +614,7 @@
         "source": 15
       },
       {
-        "text": "Private 3-day climb, Santa Cruz to Bansalan: 13,500 to 16,000 pesos for each person in a group, and 23,500 pesos for one person. The page has no date.",
+        "text": "Private 3-day climb, Santa Cruz to Bansalan: 13,500 to 16,000 pesos for each person in a group, and 23,500 pesos for one person. The page has no date. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "asOf": "2026-12-29",
         "source": 14
       }
@@ -632,7 +627,7 @@
       {
         "name": "Mt Apo Adventures",
         "url": "https://www.mtapoadventures.com/atour-packages-2/mac-11-mt-apo-summit-via-sta-cruz-traverse-bansalan-trail-3d2n/",
-        "text": "It sells 11 Apo routes from Davao City, on the Santa Cruz, Kidapawan, Magpet and Bansalan trails.",
+        "text": "It sells 11 Apo routes from Davao City, on the Santa Cruz, Kidapawan, Magpet and Bansalan trails. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 14
       },
       {
@@ -1274,7 +1269,7 @@
       {
         "name": "Klook listing, seen on Pana.ph",
         "url": "https://pana.ph/tours/sibuyan-island-mount-guiting-guiting-climb",
-        "text": "A 4 day climb for 12,000 for each person. The page does not name the operator or the currency. It has no date.",
+        "text": "A 4 day climb for 12,000 for each person. The page does not name the operator or the currency. It has no date. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 11
       }
     ],
@@ -1444,7 +1439,7 @@
     "status": {
       "state": "limited",
       "asOf": "2026-04-06",
-      "text": "The UPLB trail is open in good weather. A guide site shows a climb in November 2026. The traverse from Santo Tomas is not open: the park office said on 28 January 2026 that it was not ready. On 6 April 2026 the office told people to wait for an official opening. We found no later notice.",
+      "text": "The UPLB trail is open in good weather. A guide site shows a climb in November 2026. The traverse from Santo Tomas is not open: the park office said on 28 January 2026 that it was not ready. On 6 April 2026 the office told people to wait for an official opening. We found no later notice. We could not open this source again on December 29, 2026, so this was not re-checked.",
       "source": 4
     },
     "rules": [
@@ -1523,7 +1518,7 @@
       {
         "name": "Makiling Center for Mountain Ecosystems, Make It Makiling",
         "url": "https://makiling.center/",
-        "text": "The park office runs a Holy Week hiking program. In 2026 it ran from 29 March to 5 April and served more than 5,000 visitors.",
+        "text": "The park office runs a Holy Week hiking program. In 2026 it ran from 29 March to 5 April and served more than 5,000 visitors. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 5
       },
       {
@@ -1962,11 +1957,6 @@
         "text": "Lignon Hill: free or up to 25 pesos. The guide gives both.",
         "asOf": "2026-09-23",
         "source": 3
-      },
-      {
-        "text": "Sumlang Lake: 100 pesos.",
-        "asOf": "2026-09-23",
-        "source": 3
       }
     ],
     "contact": {
@@ -2081,9 +2071,9 @@
       "by": "Pinoy Mountaineer",
       "source": 0
     },
-    "length_km": 11,
-    "climb_m": 1191,
-    "hours": 6.9,
+    "length_km": null,
+    "climb_m": null,
+    "hours": null,
     "trails": [
       {
         "name": "Itum trail",
@@ -2281,7 +2271,8 @@
       "An official fee list",
       "The open dates after March 2026",
       "The PHIVOLCS alert level after April 2026",
-      "If the Ardent trail is still closed"
+      "If the Ardent trail is still closed",
+      "Length, climb and hours of the hike (the only source that gave them could not be opened again)"
     ],
     "checks": {
       "level": "research only",
@@ -2781,7 +2772,7 @@
       },
       {
         "text": "Only 90 people can climb each day, from Wednesday to Saturday.",
-        "source": 4
+        "source": 2
       },
       {
         "text": "Take an accredited park guide. One guide can take up to 5 hikers.",
@@ -3035,7 +3026,7 @@
       {
         "name": "Klook",
         "url": "https://www.klook.com/en-PH/activity/11225-mount-batulao-day-hike-from-manila/?aid=2004",
-        "text": "Lists a guided day hike from Quezon City for P1,869. The page does not name the operator, and it showed no open dates when we looked.",
+        "text": "Lists a guided day hike from Quezon City for P1,869. The page does not name the operator, and it showed no open dates when we looked. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 5
       }
     ],
@@ -3203,7 +3194,7 @@
         "source": 4
       },
       {
-        "text": "The guide of 2026 found no town rule on age and no rule on a medical certificate. Organizers have their own rules. The Klook tour does not take children of 10 years or younger.",
+        "text": "The guide of 2026 found no town rule on age and no rule on a medical certificate. Organizers have their own rules. The Klook tour does not take children of 10 years or younger. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 6
       }
     ],
@@ -3253,7 +3244,7 @@
       {
         "name": "Tanawin Travel and Tours (on Klook)",
         "url": "https://www.klook.com/en-PH/activity/87885-mount-daraitan-join-in-day-hike/",
-        "text": "It sells a day trip from Manila for groups of 1 to 14. The price was 2,013 pesos for dates in January 2027.",
+        "text": "It sells a day trip from Manila for groups of 1 to 14. The price was 2,013 pesos for dates in January 2027. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 6
       },
       {
@@ -3750,7 +3741,7 @@
       {
         "name": "Northwinds Outdoors",
         "url": "https://happeningnext.com/event/mt-kabunian-day-hike-eid3a0dffpe30",
-        "text": "Listed a Mount Kabunian day hike for March 21, 2026, at PHP 2,199.",
+        "text": "Listed a Mount Kabunian day hike for March 21, 2026, at PHP 2,199. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 12
       },
       {
@@ -4049,7 +4040,7 @@
       {
         "name": "The Northern Nomads",
         "url": "https://allevents.in/baguio/mt-ulap-overnight-camping/200030154599012",
-        "text": "An overnight camp from Baguio on Aug 27 to 28, 2026, for 2,300 pesos. This has transport, tent, two meals and fees.",
+        "text": "An overnight camp from Baguio on Aug 27 to 28, 2026, for 2,300 pesos. This has transport, tent, two meals and fees. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 6
       },
       {
@@ -5105,7 +5096,7 @@
     },
     "rules": [
       {
-        "text": "Take your trash down. Bring your own garbage bags. Leave a deposit of 500 pesos and a valid ID. You get them back when you show your trash.",
+        "text": "Take your trash down. Bring your own garbage bags. Leave a deposit of 500 pesos and a valid ID. You get them back when you show your trash. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 0
       },
       {
@@ -5123,7 +5114,7 @@
     ],
     "fees": [
       {
-        "text": "Trash deposit: 500 pesos, which you get back.",
+        "text": "Trash deposit: 500 pesos, which you get back. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "asOf": "2026-02-28",
         "source": 0
       },
@@ -5448,11 +5439,11 @@
       "text": "Pinoy Mountaineer gives 6/9 for the loop of three peaks and 5/9 for the short loop. The climb from the river is long, the ridges are narrow and the last slope of Tagpew is unsafe for careless steps."
     },
     "difficultySources": [0, 2],
-    "length_km": 27.5,
-    "climb_m": 2470,
-    "hours": 24.5,
-    "statsText": "Length and climb are from AllTrails for the loop. A reader on Pinoy Mountaineer measured 23.5 km, and a guide site says 28 km with 1,800 m of climb. The hours are the sum of the three days in the Pinoy Mountaineer plan, with rests. The height is that of Mount Tagpew. The map point is Mount Tagpaya.",
-    "statsSources": [0, 2, 3, 4, 10],
+    "length_km": 28,
+    "climb_m": 1800,
+    "hours": null,
+    "statsText": "A guide site gives 28 km, 1,800 m of climb and 3 days for the loop. A reader on Pinoy Mountaineer measured 23.5 km. AllTrails gives other figures, but we could not open it again. The height is that of Mount Tagpew. The map point is Mount Tagpaya.",
+    "statsSources": [2, 4],
     "trails": [
       {
         "name": "Short loop: Tanap, Tagpaya, Lungsad Falls, Tanap",
@@ -5477,7 +5468,7 @@
     "status": {
       "state": "unclear",
       "asOf": "2025-11-08",
-      "text": "We found no closure notice. The newest proof of use is an event listing for November 8 and 9, 2025, which is more than 12 months old. No office page says that the circuit is open. In August 2026 landslides left one lane on parts of the road to Kibungan. Ask the municipal tourism office first.",
+      "text": "We found no closure notice. The newest proof of use is an event listing for November 8 and 9, 2025, which is more than 12 months old. No office page says that the circuit is open. In August 2026 landslides left one lane on parts of the road to Kibungan. Ask the municipal tourism office first. We could not open this source again on December 29, 2026, so this was not re-checked.",
       "source": 7
     },
     "rules": [
@@ -5496,14 +5487,9 @@
     ],
     "fees": [
       {
-        "text": "Environmental fee: PHP 50 for each person. This amount is old.",
+        "text": "Guide: PHP 500 a day, from Pinoy Mountaineer in 2011. This amount is old, so expect more.",
         "asOf": "2014-05-25",
-        "source": 11
-      },
-      {
-        "text": "Guide: PHP 500 a day. This amount is old, so expect more.",
-        "asOf": "2014-05-25",
-        "source": 11
+        "source": 0
       },
       {
         "text": "An older page says PHP 30 for the environmental fee.",
@@ -5537,19 +5523,19 @@
       {
         "name": "Shorin Travel and Tours",
         "url": "https://happeningnext.com/event/kibungan-cross-country-eid3a0co271cm",
-        "text": "Listed the longer Kibungan Cross Country for September 25 to 27, 2025, at PHP 6,500.",
+        "text": "Listed the longer Kibungan Cross Country for September 25 to 27, 2025, at PHP 6,500. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 8
       },
       {
         "name": "Buhay Bundok",
         "url": "https://outdoorislife.com/event/kibungan-cross-country/",
-        "text": "A listing of the Kibungan Cross Country from PHP 3,500. The page gives no year and shows the event as unavailable.",
+        "text": "A listing of the Kibungan Cross Country from PHP 3,500. The page gives no year and shows the event as unavailable. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 6
       }
     ],
     "warnings": [
       {
-        "text": "Paths go beside ravines more than 100 m deep.",
+        "text": "Paths go beside ravines more than 100 m deep. We could not open this source again on December 29, 2026, so this was not re-checked.",
         "source": 12
       },
       {
@@ -5721,7 +5707,7 @@
     },
     "difficultySources": [0, 1],
     "length_km": 49,
-    "climb_m": 2440,
+    "climb_m": null,
     "hours": 28,
     "statsText": "Solsona traverse by the Gasgas River, down over Timarid and Simagaysay. The One Degree group measured 49 km. Other sites say 39 km or 44 km. The climb is a hiker figure of about 8,000 feet. The hours are the sum of a fast 3-day trip in 2012. No length was found for the Calanasan trail.",
     "statsSources": [1, 3, 10, 11, 13],
