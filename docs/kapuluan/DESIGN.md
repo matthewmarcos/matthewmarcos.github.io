@@ -39,6 +39,7 @@ Platform: web, phone first. One look, one mode.
 - 2026-12-28: On a computer, one button makes the panel full screen: photos on the left, text on the right. A phone does not have the button, because the sheet already goes to full height. On a phone you swipe the photos, and a press opens them large.
 - 2026-12-28: The large photos lie on wood, because they are above the map and are not a page that you read.
 - 2026-12-28: The browser's Back button closes the large photos, then the full screen view. It does not leave the page.
+- 2026-12-29: The islands (Siargao, Boracay, Corregidor) are base maps with one overlay, Pulo, and not a page of their own. A base loads its files only when it opens. Each island has a "Before you go" place for the facts of the whole island, each with its source.
 
 ## Known gaps
 

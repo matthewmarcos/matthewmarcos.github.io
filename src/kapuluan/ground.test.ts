@@ -54,6 +54,18 @@ const SEA: Record<string, [number, number][]> = {
     [121.2, 14.35],
     [121.28, 14.4],
   ], // Laguna de Bay, west and east of Talim Island
+  siargao: [
+    [125.88, 9.95],
+    [126.19, 9.95],
+  ], // the sea west and east of the island
+  boracay: [
+    [121.89, 12.0],
+    [121.97, 11.96],
+  ], // the sea west and east of Boracay
+  corregidor: [
+    [120.6, 14.4],
+    [120.57, 14.355],
+  ], // the bay inside the tail and the sea to the south
 };
 const LAND: Record<string, [number, number][]> = {
   philippines: [
@@ -68,6 +80,18 @@ const LAND: Record<string, [number, number][]> = {
     [121.3, 14.7],
     [121.45, 14.6],
   ], // the Sierra Madre
+  siargao: [
+    [126.06, 9.92],
+    [126.1, 9.82],
+  ], // the middle of the island
+  boracay: [
+    [121.9295, 11.962],
+    [121.915, 11.975],
+  ], // Balabag and the north
+  corregidor: [
+    [120.575, 14.38],
+    [120.585, 14.385],
+  ], // Topside
 };
 
 describe.each(K.bases)('ground of $slug', (base) => {

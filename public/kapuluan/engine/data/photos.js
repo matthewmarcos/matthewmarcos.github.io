@@ -3301,5 +3301,225 @@ window.PH_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:Zapote_Bridge_(Bacoor,_Cavite;_09-19-2021).jpg",
   "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg/330px-Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg",
   "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg/960px-Zapote_Bridge_%28Bacoor%2C_Cavite%3B_09-19-2021%29.jpg"
+ },
+ "pulo:white-beach": {
+  "file": "Boracay 4K HD drone shot.jpg",
+  "by": "SkyVista Drone",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_4K_HD_drone_shot.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Boracay_4K_HD_drone_shot.jpg/330px-Boracay_4K_HD_drone_shot.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Boracay_4K_HD_drone_shot.jpg/960px-Boracay_4K_HD_drone_shot.jpg",
+  "alt": "A drone view of White Beach, with a paraw boat in the shallow water and the resorts behind the palms."
+ },
+ "pulo:puka-shell-beach": {
+  "file": "Puka Beach Boracay Philippines.jpg",
+  "by": "Paolobon140",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puka_Beach_Boracay_Philippines.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Puka_Beach_Boracay_Philippines.jpg/330px-Puka_Beach_Boracay_Philippines.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Puka_Beach_Boracay_Philippines.jpg/960px-Puka_Beach_Boracay_Philippines.jpg",
+  "alt": "Golden sand at Puka Beach, with the word PUKA made of driftwood."
+ },
+ "pulo:bulabog-beach": {
+  "file": "Boracay kitesurfing.jpg",
+  "by": "Anastasia Zhebyuk (Dandaka)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_kitesurfing.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Boracay_kitesurfing.jpg/330px-Boracay_kitesurfing.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Boracay_kitesurfing.jpg/960px-Boracay_kitesurfing.jpg",
+  "alt": "Kitesurfers on the water at Bulabog Beach."
+ },
+ "pulo:willys-rock": {
+  "file": "Boracay Willy's Rock with trees (Malay, Aklan; 04-06-2024).jpg",
+  "by": "Patrickroque01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_Willy's_Rock_with_trees_(Malay,_Aklan;_04-06-2024).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Boracay_Willy%27s_Rock_with_trees_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg/330px-Boracay_Willy%27s_Rock_with_trees_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Boracay_Willy%27s_Rock_with_trees_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg/960px-Boracay_Willy%27s_Rock_with_trees_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg",
+  "alt": "Willy's Rock, a small outcrop in the sea at White Beach, seen between palm trees."
+ },
+ "pulo:d-mall-station-2": {
+  "file": "Boracay White Beach Station 2 7 (Malay, Aklan; 04-06-2024).jpg",
+  "by": "Patrickroque01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_White_Beach_Station_2_7_(Malay,_Aklan;_04-06-2024).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Boracay_White_Beach_Station_2_7_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg/330px-Boracay_White_Beach_Station_2_7_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Boracay_White_Beach_Station_2_7_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg/960px-Boracay_White_Beach_Station_2_7_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg",
+  "alt": "The soft white sand and palm trees of White Beach at Station 2."
+ },
+ "pulo:station-1": {
+  "file": "Boracay White Beach Station 1 3 (Malay, Aklan; 04-06-2024).jpg",
+  "by": "Patrickroque01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_White_Beach_Station_1_3_(Malay,_Aklan;_04-06-2024).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Boracay_White_Beach_Station_1_3_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg/330px-Boracay_White_Beach_Station_1_3_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Boracay_White_Beach_Station_1_3_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg/960px-Boracay_White_Beach_Station_1_3_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg",
+  "alt": "The wide beach and the shallow water at White Beach, Station 1."
+ },
+ "pulo:diniwid-beach": {
+  "file": "Sunset at Diniwid Beach, Boracay Island.jpg",
+  "by": "Christopher Punzalan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Diniwid_Beach,_Boracay_Island.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sunset_at_Diniwid_Beach%2C_Boracay_Island.jpg/330px-Sunset_at_Diniwid_Beach%2C_Boracay_Island.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sunset_at_Diniwid_Beach%2C_Boracay_Island.jpg/960px-Sunset_at_Diniwid_Beach%2C_Boracay_Island.jpg",
+  "alt": "The sun going down over the sea at Diniwid Beach, with a branch in front."
+ },
+ "pulo:crystal-cove": {
+  "file": "Boracay Crystal Cove Island.jpg",
+  "by": "Sepiorosario/Lakwatserong Frog",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_Crystal_Cove_Island.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Boracay_Crystal_Cove_Island.jpg/330px-Boracay_Crystal_Cove_Island.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Boracay_Crystal_Cove_Island.jpg/960px-Boracay_Crystal_Cove_Island.jpg",
+  "alt": "A thatched hut on the rocks at Crystal Cove Island."
+ },
+ "pulo:ilig-iligan-beach": {
+  "file": "Illg-Illgan Beach.jpg",
+  "by": "Wallpaperhd.io",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Illg-Illgan_Beach.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Illg-Illgan_Beach.jpg/330px-Illg-Illgan_Beach.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Illg-Illgan_Beach.jpg/960px-Illg-Illgan_Beach.jpg",
+  "alt": "Ilig-Iligan Beach, with surf on the sand and a green headland."
+ },
+ "pulo:station-3": {
+  "file": "Boracay panorama 2.jpg",
+  "by": "Michael E. Peligro",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_panorama_2.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Boracay_panorama_2.jpg/330px-Boracay_panorama_2.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Boracay_panorama_2.jpg/960px-Boracay_panorama_2.jpg",
+  "alt": "Outrigger boats on the white sand at Station 3, under leaning palms."
+ },
+ "pulo:punta-bunga-banyugan": {
+  "file": "Punta Bunga Cove, Boracay, Philippines (52568926928).jpg",
+  "by": ". Ray in Manila",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Punta_Bunga_Cove,_Boracay,_Philippines_(52568926928).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Punta_Bunga_Cove%2C_Boracay%2C_Philippines_%2852568926928%29.jpg/330px-Punta_Bunga_Cove%2C_Boracay%2C_Philippines_%2852568926928%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Punta_Bunga_Cove%2C_Boracay%2C_Philippines_%2852568926928%29.jpg/960px-Punta_Bunga_Cove%2C_Boracay%2C_Philippines_%2852568926928%29.jpg",
+  "alt": "Palm trees on the sand at Punta Bunga Cove."
+ },
+ "pulo:balinghai-beach": {
+  "file": "Balinghai Beach.jpg",
+  "by": "Wallpaperhd.io",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Balinghai_Beach.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Balinghai_Beach.jpg/330px-Balinghai_Beach.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Balinghai_Beach.jpg/960px-Balinghai_Beach.jpg",
+  "alt": "Balinghai Beach seen from above, with a narrow strip of sand and rocks in the water."
+ },
+ "pulo:closure-2018": {
+  "file": "Boracay algal bloom April 2018.jpg",
+  "by": "Rom Dulo, Philippine News Agency",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Boracay_algal_bloom_April_2018.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Boracay_algal_bloom_April_2018.jpg/330px-Boracay_algal_bloom_April_2018.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Boracay_algal_bloom_April_2018.jpg/960px-Boracay_algal_bloom_April_2018.jpg",
+  "alt": "Green algae along the sand of the shore, before the closure of Boracay in April 2018."
+ },
+ "pulo:caticlan-jetty-port": {
+  "file": "Ferry from Caticlan to Boracay (52260887734).jpg",
+  "by": "Dinesh Valke",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ferry_from_Caticlan_to_Boracay_(52260887734).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Ferry_from_Caticlan_to_Boracay_%2852260887734%29.jpg/330px-Ferry_from_Caticlan_to_Boracay_%2852260887734%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Ferry_from_Caticlan_to_Boracay_%2852260887734%29.jpg/960px-Ferry_from_Caticlan_to_Boracay_%2852260887734%29.jpg",
+  "alt": "The wake of a ferry on the way from Caticlan to Boracay, with the shore ahead."
+ },
+ "pulo:caticlan-airport": {
+  "file": "Godofredo P. Ramos Airport (MPH - Caticlan, Malay, Aklan) 2022-06-25.jpg",
+  "by": "LMP 2001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Godofredo_P._Ramos_Airport_(MPH_-_Caticlan,_Malay,_Aklan)_2022-06-25.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Godofredo_P._Ramos_Airport_%28MPH_-_Caticlan%2C_Malay%2C_Aklan%29_2022-06-25.jpg/330px-Godofredo_P._Ramos_Airport_%28MPH_-_Caticlan%2C_Malay%2C_Aklan%29_2022-06-25.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Godofredo_P._Ramos_Airport_%28MPH_-_Caticlan%2C_Malay%2C_Aklan%29_2022-06-25.jpg/960px-Godofredo_P._Ramos_Airport_%28MPH_-_Caticlan%2C_Malay%2C_Aklan%29_2022-06-25.jpg",
+  "alt": "The apron of the airport of Caticlan, with a passenger jet beside it."
+ },
+ "pulo:cloud-9": {
+  "file": "Cloud 9 Boardwalk, Siargao.jpg",
+  "by": "JupitReyes",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cloud_9_Boardwalk,_Siargao.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Cloud_9_Boardwalk%2C_Siargao.jpg/330px-Cloud_9_Boardwalk%2C_Siargao.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Cloud_9_Boardwalk%2C_Siargao.jpg/960px-Cloud_9_Boardwalk%2C_Siargao.jpg",
+  "alt": "The Cloud 9 boardwalk and its tower over the sea at dusk."
+ },
+ "pulo:sugba-lagoon": {
+  "file": "SUGBA LAGOON (MAY 2019).jpg",
+  "by": "Lucky Ambago Purok Otso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SUGBA_LAGOON_(MAY_2019).jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/SUGBA_LAGOON_%28MAY_2019%29.jpg/330px-SUGBA_LAGOON_%28MAY_2019%29.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/SUGBA_LAGOON_%28MAY_2019%29.jpg/960px-SUGBA_LAGOON_%28MAY_2019%29.jpg",
+  "alt": "Green water in Sugba Lagoon, with a wooden platform and diving board and forested cliffs behind."
+ },
+ "pulo:magpupungko": {
+  "file": "Magpupungko Beach high tide.jpg",
+  "by": "Wolfgang Hägele",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Magpupungko_Beach_high_tide.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Magpupungko_Beach_high_tide.jpg/330px-Magpupungko_Beach_high_tide.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Magpupungko_Beach_high_tide.jpg/960px-Magpupungko_Beach_high_tide.jpg",
+  "alt": "Magpupungko Beach at high tide, with palms on the headland and waves on the sand."
+ },
+ "pulo:guyam-island": {
+  "file": "Picturesque Guyam Island, Siargao.jpg",
+  "by": "Michael Angelo Luna",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Picturesque_Guyam_Island,_Siargao.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Picturesque_Guyam_Island%2C_Siargao.jpg/330px-Picturesque_Guyam_Island%2C_Siargao.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Picturesque_Guyam_Island%2C_Siargao.jpg/960px-Picturesque_Guyam_Island%2C_Siargao.jpg",
+  "alt": "Guyam Island from above: a white sandbar with boats in turquoise water, and palms on the shore."
+ },
+ "pulo:malinta-tunnel": {
+  "file": "Malinta Tunnel 2019.jpg",
+  "by": "Lawrence Ruiz (Epi Fabonan III)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Malinta_Tunnel_2019.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Malinta_Tunnel_2019.jpg/330px-Malinta_Tunnel_2019.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Malinta_Tunnel_2019.jpg/960px-Malinta_Tunnel_2019.jpg",
+  "alt": "The inside of Malinta Tunnel, with lamps along the roof and the old hospital side tunnel on the right."
+ },
+ "pulo:corregidor-lighthouse": {
+  "file": "Corregidor Island LIghthouse.jpg",
+  "by": "CIA World Factbook",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Corregidor_Island_LIghthouse.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Corregidor_Island_LIghthouse.jpg/330px-Corregidor_Island_LIghthouse.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Corregidor_Island_LIghthouse.jpg/960px-Corregidor_Island_LIghthouse.jpg",
+  "alt": "The white tower of the lighthouse on Corregidor, with a paved yard in front."
+ },
+ "pulo:battery-way": {
+  "file": "Battery Way.jpg",
+  "by": "S. Crypt at en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Battery_Way.jpg",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Battery_Way.jpg/330px-Battery_Way.jpg",
+  "big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Battery_Way.jpg/960px-Battery_Way.jpg",
+  "alt": "The mortar pits of Battery Way, with large mortars and visitors."
  }
 };
