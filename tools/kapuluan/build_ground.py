@@ -84,8 +84,10 @@ def build_heights(grid, urban_radius):
     return elev, (water > 0)
 
 
-def list_scenes(tiles, months, limit):
-    """The clearest dates on which every tile is complete, so that one date gives one even picture."""
+def list_scenes(tiles, months, limit, partial=False):
+    """The clearest dates on which every tile is complete, so that one date gives one even picture.
+    With `partial`, a tile may be cut by the edge of the satellite's track (Siargao is on one). Then a date counts with whatever
+    tiles it has, and the score adds the missing share to the cloud, so that dates with a full view come first."""
     get = lambda u: urllib.request.urlopen(u, timeout=60).read()
     def children(p):
         return re.findall(r"<Prefix>([^<]*/)</Prefix>", get(f"{S2}?list-type=2&delimiter=/&prefix={p}").decode())
@@ -99,12 +101,28 @@ def list_scenes(tiles, months, limit):
         found = [p for r in ex.map(children, roots) for p in r if p.count("/") > 6]
         by = {}
         for tile, date, cloud, nodata, p in ex.map(meta, found):
-            if nodata <= 5:
+            if nodata <= (95 if partial else 5):
+                score = min(100, cloud + nodata) if partial else cloud
                 old = by.setdefault(date, {}).get(tile)
-                if old is None or cloud < old[0]:
-                    by[date][tile] = (cloud, p)
-    full = sorted((sum(c for c, _ in v.values()) / len(tiles), d) for d, v in by.items() if len(v) == len(tiles))
-    return [(d, {t: p for t, (_, p) in by[d].items()}) for _, d in full[:limit]]
+                if old is None or score < old[0]:
+                    by[date][tile] = (score, p)
+    if partial:
+        full = sorted((sum(by[d][t][0] if t in by[d] else 100 for t in tiles) / len(tiles), d) for d in by)
+        return [(d, {t: by[d][t][1] for t in tiles if t in by[d]}) for _, d in full[:limit]]
+    # Tiles of two UTM zones are not taken on the same days. Each zone gets its own clearest dates.
+    zones = {}
+    for t in tiles:
+        zones.setdefault(t[:2], []).append(t)
+    picked = []
+    for group in zones.values():
+        full = sorted((sum(c for c, _ in (by[d][t] for t in group)) / len(group), d) for d in by if all(t in by[d] for t in group))
+        picked.append([(d, {t: by[d][t][1] for t in group}) for _, d in full[:limit]])
+    order = []  # take the clearest of each zone in turn, so that any cut of the list covers both
+    for k in range(limit):
+        for group in picked:
+            if k < len(group):
+                order.append(group[k])
+    return order
 
 
 def match(new, old, both):
@@ -209,6 +227,28 @@ def finish_picture(rgb, sharpen=0):
     return Image.fromarray((out * 255).round().astype(np.uint8).transpose(1, 2, 0))
 
 
+def deep_water(image, water, target=(40, 51, 64)):
+    """For a map of reefs: open water gets one smooth dark sea colour, and shallow water (cyan: reefs, lagoons, sandbars) stays as it is.
+    Sun glint, thin cloud and haze make the open sea grey and blotchy on many dates. They are grey, and shallow water is cyan, so the colour tells them apart."""
+    a = np.asarray(image).astype(np.float32)
+    w = water.astype(bool)
+    far = ndimage.distance_transform_edt(w) > 60
+    ref = np.median(a[far], axis=0) if far.sum() > 1000 else np.median(a[w], axis=0)
+    cyan = (a[..., 1] + a[..., 2]) / 2 - a[..., 0]
+    reef = np.clip((ndimage.gaussian_filter(cyan, 1.5) - 21) / 19, 0, 1)
+    reef = np.maximum(reef, np.clip((ndimage.gaussian_filter(a.mean(2), 1.5) - 190) / 30, 0, 1))  # sandbars are bright
+    deep = (1 - reef) * w
+    q = 4  # the broad colour needs no fine grid
+    d4 = deep[::q, ::q]
+    norm = np.maximum(ndimage.gaussian_filter(d4, 12), 1e-4)
+    flat = np.empty_like(a)
+    for i in range(3):
+        broad = ndimage.gaussian_filter(a[::q, ::q, i] * d4, 12) / norm
+        flat[..., i] = target[i] + (ndimage.zoom(broad, (a.shape[0] / broad.shape[0], a.shape[1] / broad.shape[1]), order=1)[:a.shape[0], :a.shape[1]] - ref[i]) * 0.5
+    mix = ndimage.gaussian_filter(deep, 1.5)[..., None]
+    return Image.fromarray(np.clip(a + (flat - a) * mix, 0, 255).round().astype(np.uint8))
+
+
 def write_js(base, spec, note, value, path=None):
     path = path or ROOT / spec["file"]
     path.write_text(f"// {note}\n// Made by tools/kapuluan/build_ground.py {base['slug']}. Do not edit.\nwindow.{spec['name']} = {value};\n")
@@ -271,14 +311,19 @@ if __name__ == "__main__":
     for i, pic in enumerate(pictures):
         saved = work / f"{args.slug}-picture{i}.npy"
         if not saved.exists():
-            scenes = scenes or list_scenes(todo["tiles"], [(y, m) for y in todo["years"] for m in todo["months"]], max(p.get("dates", todo["dates"]) for p in pictures))
+            scenes = scenes or list_scenes(todo["tiles"], [(y, m) for y in todo["years"] for m in todo["months"]], max(p.get("dates", todo["dates"]) for p in pictures), todo.get("partial", False))
             print("dates:", ", ".join(sorted(date for date, _ in scenes)))
             np.save(saved, build_picture(Grid(pic.get("area", base["area"]), pic["w"], pic["h"]), scenes[:pic.get("dates", todo["dates"])])[0])
         area, part = base["area"], pic.get("area", base["area"])
         # the row and column of the heights grid below each pixel of the picture
         row = ((area["north"] - part["north"] + (np.arange(pic["h"]) + 0.5) / pic["h"] * (part["north"] - part["south"])) / (area["north"] - area["south"]) * spec["h"]).astype(int)
         col = ((part["west"] - area["west"] + (np.arange(pic["w"]) + 0.5) / pic["w"] * (part["east"] - part["west"])) / (area["east"] - area["west"]) * spec["w"]).astype(int)
-        image = finish_picture(even_water(np.load(saved), d["water"][row][:, col]), pic.get("sharpen", 0))
+        raw, reefs = np.load(saved), todo.get("keepWater")  # reefs and sandbars are small shapes in open water: even_water would wipe them out
+        if not reefs:
+            raw = even_water(raw, d["water"][row][:, col])
+        image = finish_picture(raw, pic.get("sharpen", 0))
+        if reefs:
+            image = deep_water(image, d["water"][row][:, col])
         write_picture(base, pic, image)
         if i == 0:  # the first view shows a small copy of the wide picture
             write_picture(base, small, image.resize((small["w"], small["h"]), Image.LANCZOS))

@@ -25,6 +25,10 @@ const LEVELS = {
   },
   'metro-manila': { soft: { half: true, step: 70 }, sharp: { step: 10 } },
   rizal: { soft: { half: true, step: 70 }, sharp: { step: 6 } },
+  // low islands: a step of 70 m would flatten them, so the soft file keeps metres
+  siargao: { soft: { half: true, step: 12 }, sharp: { step: 2 } },
+  boracay: { soft: { half: true, step: 8 }, sharp: { step: 1 } },
+  corregidor: { soft: { half: true, step: 8 }, sharp: { step: 1 } },
 };
 
 function writer() {
@@ -221,6 +225,9 @@ const NOTE = {
   philippines: 'Heights and sea depth on the same km plane as the regions.',
   'metro-manila': COPERNICUS,
   rizal: COPERNICUS,
+  siargao: COPERNICUS,
+  boracay: COPERNICUS,
+  corregidor: COPERNICUS,
 }[slug];
 const base64 = (bytes) => Buffer.from(bytes).toString('base64');
 

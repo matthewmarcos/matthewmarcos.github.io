@@ -43,6 +43,17 @@ Kapuluan.CREDITS = [
       notice: 'produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.',
       changes: 'Resampled from 30 m to 34 m. Heights are drawn 1.7 times higher than they are. The length and climb of each trail come from the real heights.' },
   ] },
+  { title: 'Map data: the islands', items: [
+    { name: 'Satellite picture: Sentinel-2', by: 'European Union, Copernicus programme', bases: ['siargao', 'boracay', 'corregidor'], line: { text: 'Contains modified Copernicus Sentinel data 2024-2026' },
+      url: 'https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2', license: 'Free, full and open Copernicus Sentinel licence', licenseUrl: 'https://ads.atmosphere.copernicus.eu/licences/ec-sentinel',
+      notice: 'Contains modified Copernicus Sentinel data 2024-2026',
+      changes: 'Pictures from up to 30 dates are combined to remove clouds and haze. Colours are adjusted and edges are made sharper. The open sea is made one even dark colour, and reefs and shallow water keep their own colour. The files come from the Sentinel-2 COG archive of Element 84 on AWS.' },
+    { name: 'Heights and lakes: Copernicus DEM GLO-30', by: 'DLR e.V. and Airbus Defence and Space GmbH, for the European Union and ESA', bases: ['siargao', 'boracay', 'corregidor'],
+      line: { text: 'Copernicus DEM \u00a9 DLR, Airbus' },
+      url: 'https://registry.opendata.aws/copernicus-dem/', license: 'Copernicus DEM licence for GLO-30', licenseUrl: 'https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf',
+      notice: 'produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.',
+      changes: 'Resampled to about 17 to 30 m. Heights are drawn 3 to 3.5 times higher than they are.' },
+  ] },
   { title: 'Software in the page', items: [
     { name: 'Three.js', by: '\u00a9 2010-2026 three.js authors', url: 'https://threejs.org', license: 'MIT License', licenseUrl: 'https://github.com/mrdoob/three.js/blob/dev/LICENSE', changes: 'Draws all 3D. Version 0.187.0, made into one file for this site.' },
     { name: 'GitHub Pages', by: 'GitHub', url: 'https://pages.github.com', changes: 'Hosts this site.' },
