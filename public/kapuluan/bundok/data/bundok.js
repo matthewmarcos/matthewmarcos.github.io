@@ -451,17 +451,29 @@ window.TOPIC_DATA = [
    },
    {
     "label": "PHIVOLCS status",
-    "value": "Active"
+    "value": "Active. Alert Level 3 since 22 December 2026"
    }
   ],
   "why": "A 1996 eruption killed three climbers, and eruptions in June and December 2024 displaced tens of thousands of people, about 87,000 evacuated after the December event. It is among the most closely monitored volcanoes in the country. The park was established in 1934.",
   "visit": [
-   "PHIVOLCS keeps a 4 km permanent danger zone around the crater. Summit treks are not allowed inside it.",
-   "Park trails traditionally start at Guintubdan, Canlaon City.",
-   "Park access is run by the DENR protected area office and the Canlaon City LGU."
+   "Status as of 29 December 2026: Alert Level 3 (magmatic unrest), raised on 22 December. PHIVOLCS advises everyone within 6 km of the summit crater to evacuate, and says Alert Level 4 is possible. Do not plan a climb.",
+   "Guintubdan, the traditional start of the park trails in Canlaon City, lies on the volcano's slopes. When Alert Level 3 was last in force (December 2024 to July 2025), Guintubdan Spring and other nearby sites were closed. No reopening has been announced, so treat all trails as closed.",
+   "Park access is run by the DENR protected area office and the Canlaon City LGU. Check their advisories and the PHIVOLCS bulletin before going anywhere near the mountain."
   ],
   "legends": "The name comes from Laon, a pre-colonial Visayan goddess of creation, agriculture and justice, so Kanlaon is read as the place of Laon. The Spanish chronicler Miguel de Loarca recorded her in 1582.",
   "sources": [
+   {
+    "title": "Daily Tribune: Kanlaon Volcano raised to Alert Level 3; evacuation urged within 6km zone (22 Dec 2026)",
+    "url": "https://tribune.net.ph/2026/12/22/kanlaon-volcano-raised-to-alert-level-3-evacuation-urged-within-6km-zone"
+   },
+   {
+    "title": "Manila Bulletin: Kanlaon's status may be raised to Alert Level 4 if unrest intensifies (28 Dec 2026)",
+    "url": "https://mb.com.ph/2026/12/28/kanlaons-status-may-be-raised-to-alert-level-4-if-volcanic-unrest-intensifies-phivolcs"
+   },
+   {
+    "title": "Panay News: Tourist activities near Kanlaon suspended following eruption (Dec 2024)",
+    "url": "https://www.panaynews.net/tourist-activities-near-kanlaon-suspended-following-eruption/"
+   },
    {
     "title": "PHIVOLCS: Kanlaon Volcano activity reports",
     "url": "https://www.phivolcs.dost.gov.ph/volcanic-activity-report-kanlaon-volcano-negros-island-04-june-2024/"
