@@ -1,0 +1,423 @@
+{
+  "about": "Groups that a page shows running hikes in the Philippines. Not a recommendation and not a full list.",
+  "madeOn": "2026-12-29",
+  "howToCheck": {
+    "title": "How to check a group before you pay",
+    "intro": "Kapuluan does not say that a group is safe. A group in this list is a group that we found on a page. It is not a recommendation.",
+    "steps": [
+      {
+        "text": "Ask for the DOT certificate. Tour operators must have DOT accreditation. It shows that they meet the minimum standards.",
+        "source": 17
+      },
+      {
+        "text": "Look for the name on the list of accredited establishments on the DOT site. A screenshot is not proof, because a person can change it.",
+        "source": 18
+      },
+      {
+        "text": "Read the end date. The accreditation of travel agencies ends on June 30.",
+        "source": 18
+      },
+      {
+        "text": "Check that the business name is in the DTI or SEC register, and that it is the same as the name on the payment account.",
+        "source": 18
+      },
+      {
+        "text": "Ask if the mountain guide has a DOT certificate and ID card. The DOT rule of 1999 asks for training, a health certificate, an NBI clearance and basic life support. The card was valid for one year. We did not find a newer rule.",
+        "source": 19
+      },
+      {
+        "text": "Ask the park or town office if the trail is open and which guides it accepts. The office decides, not the organizer.",
+        "source": null
+      }
+    ],
+    "officialLinks": [
+      {
+        "text": "DOT list of accredited establishments",
+        "url": "https://www.tourism.gov.ph/dot/accredited-establishments/"
+      }
+    ]
+  },
+  "organizers": [
+    {
+      "id": "takefive-outdoors",
+      "name": "TakeFive Outdoors",
+      "kind": "joiner tours",
+      "url": "https://takefiveoutdoors.com/",
+      "area": "Luzon, from Manila",
+      "text": "This is the \"Take 5\" group. The company name on its app is Takefive Outdoors Travel and Adventure Inc. It sells places on group hikes. It also runs hikes for one group only. You can book in its app.",
+      "hikesSeen": ["mount-pulag", "mount-kupapey", "mount-fato", "mount-gulugod-baboy"],
+      "accreditation": "Not checked. We could not open its site.",
+      "asOf": "2025-07",
+      "sources": [0, 1, 2, 3],
+      "prices": [
+        {
+          "text": "Kupapey, Fato and Sagada trip: 4,049 pesos for each person",
+          "asOf": "2025-07",
+          "source": 0
+        },
+        {
+          "text": "Mount Pulag: from 4,299 pesos (Ambangeg trail) and from 5,299 pesos (Akiki trail). The page says that the prices are not recent",
+          "asOf": "2023-12",
+          "source": 1
+        }
+      ]
+    },
+    {
+      "id": "trail-adventours",
+      "name": "Trail Adventours",
+      "kind": "joiner and private tours",
+      "url": "https://www.trailadventours.com/",
+      "area": "Philippines and other countries, from Manila",
+      "text": "A hiking tour company that started in October 2010. It has day hikes for beginners and longer climbs. It also makes private trips.",
+      "hikesSeen": ["mount-pulag", "cleopatras-needle", "mount-apo", "mount-amuyao"],
+      "accreditation": "Its About page names no accreditation.",
+      "asOf": "2026-12",
+      "sources": [4, 5, 6, 7],
+      "prices": []
+    },
+    {
+      "id": "tanaw-explorer",
+      "name": "Tanaw Explorer",
+      "kind": "joiner tours",
+      "url": "https://www.tanawexplorer.com/",
+      "area": "Luzon, Mindanao and other countries",
+      "text": "A travel group with a public calendar of hikes. It also does community projects.",
+      "hikesSeen": [
+        "mount-pulag",
+        "mount-apo",
+        "mount-guiting-guiting",
+        "mount-amuyao",
+        "mount-kabunian",
+        "mount-ulap",
+        "mount-kupapey",
+        "mount-sembrano",
+        "mount-kulis",
+        "nagpatong-rock",
+        "mount-pinatubo"
+      ],
+      "accreditation": "Its home page names no accreditation.",
+      "asOf": "2026-12",
+      "sources": [8],
+      "prices": []
+    },
+    {
+      "id": "mt-apo-adventures",
+      "name": "Mt Apo Adventures",
+      "kind": "guided climbs",
+      "url": "https://www.mtapoadventures.com/",
+      "area": "Mindanao",
+      "text": "A trekking outfitter for Mount Apo. It has routes from Santa Cruz, Kidapawan and Magpet. It also goes to other mountains in Mindanao.",
+      "hikesSeen": [
+        "mount-apo",
+        "mount-hamiguitan",
+        "mount-kitanglad",
+        "mount-dulang-dulang",
+        "mount-matutum",
+        "mount-talomo",
+        "mount-candalaga",
+        "lake-holon"
+      ],
+      "accreditation": "Its home page names no accreditation. It says that climb forms and medical certificates go to the Santa Cruz tourism office.",
+      "asOf": "2026-06",
+      "sources": [9],
+      "prices": []
+    },
+    {
+      "id": "discover-mt-apo",
+      "name": "Discover Mt Apo",
+      "kind": "guided climbs",
+      "url": "https://discovermtapo.com/",
+      "area": "Mount Apo",
+      "text": "It runs small group climbs and private climbs of Mount Apo. A group has 6 to 8 climbers.",
+      "hikesSeen": ["mount-apo"],
+      "accreditation": "The booking page names no accreditation.",
+      "asOf": "2024-02",
+      "sources": [10],
+      "prices": [
+        {
+          "text": "Group climb: 12,997 pesos for each person, 8 climbers or more",
+          "asOf": "2024-02",
+          "source": 10
+        }
+      ]
+    },
+    {
+      "id": "birada-outdoors",
+      "name": "Birada Outdoors",
+      "kind": "hiking tours",
+      "url": "https://biradaoutdoors.com/",
+      "area": "Northern Mindanao, from Iligan City",
+      "text": "A hiking and tour company. It says that its hike coordinators have certificates in the basic mountaineering course and in basic life support.",
+      "hikesSeen": [
+        "mount-apo",
+        "mount-kitanglad",
+        "mount-dulang-dulang",
+        "mount-kalatungan",
+        "mount-kilakiron",
+        "mount-pulag",
+        "panimahawa-ridge",
+        "lake-holon",
+        "mount-capistrano",
+        "mount-kalinaw"
+      ],
+      "accreditation": "Its home page names no company accreditation.",
+      "asOf": "2026",
+      "sources": [11],
+      "prices": []
+    },
+    {
+      "id": "pinatubo-mountainero",
+      "name": "Pinatubo Mountainero Travel and Tours",
+      "kind": "joiner and private tours",
+      "url": "https://www.pinatubomountainero.com/",
+      "area": "Mount Pinatubo, from Clark",
+      "text": "It runs Pinatubo trips by the Capas trail and by the Inararo trail.",
+      "hikesSeen": ["mount-pinatubo"],
+      "accreditation": "Its page gives a DOT number: DOT-R03-TOP-01998-2024. Check the number and its end date on the DOT site.",
+      "asOf": "2026-12",
+      "sources": [12],
+      "prices": [
+        {
+          "text": "Capas trail: from 3,100 pesos. Inararo trail: from 3,750 pesos",
+          "asOf": "2026-12",
+          "source": 12
+        }
+      ]
+    },
+    {
+      "id": "tripinas",
+      "name": "TRIPinas Travel and Tour Ventures",
+      "kind": "joiner and private tours",
+      "url": "https://tripinas.com.ph/",
+      "area": "Mount Pulag, from Manila and Baguio",
+      "text": "It has Mount Pulag trips each weekend.",
+      "hikesSeen": ["mount-pulag"],
+      "accreditation": "Its page gives a DOT number from 2019: NCR-ETOP-0001-2019. We do not know if it is valid now.",
+      "asOf": "2026-12",
+      "sources": [13],
+      "prices": [
+        {
+          "text": "Mount Pulag: about 2,599 pesos for each person in a large group from Baguio",
+          "asOf": "2026-12",
+          "source": 13
+        }
+      ]
+    },
+    {
+      "id": "island-diaries",
+      "name": "Island Diaries Travel and Tour",
+      "kind": "joiner tours",
+      "url": "https://islanddiariesph.com/",
+      "area": "Based in Negros Oriental. Its Pulag trip starts in Manila",
+      "text": "A travel agency that sells a 2 day Mount Pulag trip.",
+      "hikesSeen": ["mount-pulag"],
+      "accreditation": "The trip page names no accreditation for the agency.",
+      "asOf": null,
+      "sources": [14],
+      "prices": [
+        {
+          "text": "Mount Pulag: 5,890 pesos for each person",
+          "asOf": "2026-12-29",
+          "source": 14
+        }
+      ]
+    },
+    {
+      "id": "tarahike",
+      "name": "TaraHike",
+      "kind": "booking site, not an organizer",
+      "url": "https://tarahike.ph/",
+      "area": "Philippines",
+      "text": "A new site where organizers list group hikes. You cannot book yet. It says that a \"Verified\" badge means that it checked the ID and the business permit of the organizer.",
+      "hikesSeen": [],
+      "accreditation": "It is not an organizer.",
+      "asOf": "2026-12",
+      "sources": [15],
+      "prices": []
+    }
+  ],
+  "clubs": [
+    {
+      "name": "Mountaineering Federation of the Philippines (MFPI)",
+      "area": "Philippines",
+      "text": "The group that joins many clubs. It gave the basic mountaineering course in Luzon, Visayas and Mindanao.",
+      "source": 16,
+      "asOf": "2008"
+    },
+    {
+      "name": "UP Mountaineers",
+      "area": "Quezon City",
+      "text": "A club at UP Diliman. The page said that all people can apply.",
+      "source": 16,
+      "asOf": "2008"
+    },
+    {
+      "name": "AMCI Mountaineering Club",
+      "area": "Makati",
+      "text": "A club with a yearly training that ends with a climb.",
+      "source": 16,
+      "asOf": "2008"
+    },
+    {
+      "name": "Metropolitan Mountaineering Society",
+      "area": "Metro Manila",
+      "text": "A club with a yearly course.",
+      "source": 16,
+      "asOf": "2008"
+    },
+    {
+      "name": "Eastern Mountaineering Society",
+      "area": "Marikina",
+      "text": "A club with a few courses each year.",
+      "source": 16,
+      "asOf": "2008"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hiking Mt. Kupapey, Mt. Fato and Maligcong Rice Terraces",
+      "url": "https://graphicwanderlust.com/2025/01/04/hiking-mt-kupapey-mt-fato-maligcong-rice-terraces/",
+      "publisher": "Graphic Wanderlust",
+      "date": "2025-01-04",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Hiking Mount Pulag for the First Time",
+      "url": "https://graphicwanderlust.com/2023/12/10/mount-pulag-hike/",
+      "publisher": "Graphic Wanderlust",
+      "date": "2023-12-10",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "TakeFive app listing",
+      "url": "https://apkpure.com/takefive-outdoors/com.darkcloak.android.takefive",
+      "publisher": "APKPure",
+      "date": "2023-12-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Mabini, Batangas: That Familiar Feeling of Freedom",
+      "url": "https://hermindofclutter.wordpress.com/2021/10/20/mabini-batangas-that-familiar-feeling-of-freedom/",
+      "publisher": "Her Mind of Clutter",
+      "date": "2021-10-20",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "About Us",
+      "url": "https://www.trailadventours.com/about-us",
+      "publisher": "Trail Adventours",
+      "date": "",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Mt. Pulag",
+      "url": "https://www.trailadventours.com/philippine-mountains/mt-pulag",
+      "publisher": "Trail Adventours",
+      "date": "",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Cleopatra's Needle",
+      "url": "https://www.trailadventours.com/philippine-mountains/cleopatras-needle",
+      "publisher": "Trail Adventours",
+      "date": "",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Trail Adventours reviews",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g298573-d9597224-Reviews-Trail_Adventours-Manila_Metro_Manila_Luzon.html",
+      "publisher": "Tripadvisor",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Tanaw Explorer",
+      "url": "https://www.tanawexplorer.com/",
+      "publisher": "Tanaw Explorer",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Mt Apo Adventures",
+      "url": "http://www.mtapoadventures.com/",
+      "publisher": "Mt Apo Adventures",
+      "date": "2026-06",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "How to Book",
+      "url": "https://discovermtapo.com/how-to-book/",
+      "publisher": "Discover Mt Apo",
+      "date": "2024-02-09",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Birada Outdoors",
+      "url": "https://biradaoutdoors.com/",
+      "publisher": "Birada Outdoors",
+      "date": "2026",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Mt. Pinatubo Tours from Clark",
+      "url": "https://www.pinatubomountainero.com/",
+      "publisher": "Pinatubo Mountainero",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Mount Pulag hiking packages",
+      "url": "https://tripinas.com.ph/mt-pulag-tours.html",
+      "publisher": "TRIPinas",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "2D1N Mt. Pulag Joiner Tour",
+      "url": "https://islanddiariesph.com/product/2d1n-mt-pulag-joiner/",
+      "publisher": "Island Diaries Travel and Tour",
+      "date": "",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "TaraHike",
+      "url": "https://tarahike.ph/",
+      "publisher": "TaraHike",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Basic Mountaineering Course (BMC) and clubs that offer it",
+      "url": "https://www.pinoymountaineer.com/?p=1214",
+      "publisher": "Pinoy Mountaineer",
+      "date": "2008-07-08",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Online Accreditations",
+      "url": "https://www.tourism.gov.ph/dot/online-accreditations/",
+      "publisher": "Department of Tourism",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "How to Verify If a Travel Agency Is Legitimate in the Philippines",
+      "url": "https://www.respicio.ph/commentaries/how-to-verify-if-a-travel-agency-is-legitimate-in-the-philippines-1",
+      "publisher": "Respicio & Co.",
+      "date": "2026-06-25",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "DOT Memorandum Circular 99-15: accreditation of mountain guides",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/48435",
+      "publisher": "Supreme Court E-Library",
+      "date": "1999-06-09",
+      "read": "2026-12-29"
+    }
+  ],
+  "unknown": [
+    "The accreditation of each group on the DOT list was not checked one by one.",
+    "TakeFive Outdoors: its own site did not answer on 2026-12-29, so its schedule is not here.",
+    "The club list is from an old page. Check with each club."
+  ]
+}

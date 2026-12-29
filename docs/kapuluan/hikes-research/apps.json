@@ -1,0 +1,279 @@
+{
+  "about": "Apps and sites for hikers in the Philippines. Prices are what a page showed on the date given, and most are US prices.",
+  "madeOn": "2026-12-29",
+  "apps": [
+    {
+      "id": "pinaspeaks",
+      "name": "PinasPeaks",
+      "url": "https://pinaspeaks.com/",
+      "text": "An app from the Philippines. It is a log for the mountains that you climb, with photos, videos and achievements.",
+      "philippines": "Made for Philippine mountains only.",
+      "offlineMaps": "It works without a signal. The pages do not say that it has trail maps.",
+      "price": "The store page shows no price.",
+      "asOf": "2024-12",
+      "sources": [1, 0],
+      "note": null
+    },
+    {
+      "id": "akyat-app",
+      "name": "akyat.app",
+      "url": "https://akyat.app/",
+      "text": "A site for Philippine hikers. You log your climbs with photos and a GPS track. Its guides show trails, start points, fees, weather and a difficulty from 1 to 9.",
+      "philippines": "283 mountains.",
+      "offlineMaps": null,
+      "price": "Free to sign up.",
+      "asOf": "2026-12",
+      "sources": [14, 15],
+      "note": "The page does not say who makes it."
+    },
+    {
+      "id": "summitstack-ph",
+      "name": "SummitStack PH",
+      "url": "https://summitstackph.app/",
+      "text": "A web list of peaks. Mark the peaks that you climbed, earn a rank and make a card to share. Each peak has a difficulty from 1 to 9.",
+      "philippines": "444 peaks and trails.",
+      "offlineMaps": null,
+      "price": "The page shows no price for the list. Some card designs cost 39 to 59 pesos.",
+      "asOf": "2026-12",
+      "sources": [16],
+      "note": null
+    },
+    {
+      "id": "alltrails",
+      "name": "AllTrails",
+      "url": "https://www.alltrails.com/",
+      "text": "Trail pages with reviews, photos, length and a map.",
+      "philippines": "It has a page for the Philippines. We could not count its trails, because the site does not let our tools read it.",
+      "offlineMaps": "Paid plan only.",
+      "price": "Free plan. Plus: 35.99 US dollars a year. Peak: 79.99 US dollars a year (US prices).",
+      "asOf": "2026-11",
+      "sources": [2, 0],
+      "note": null
+    },
+    {
+      "id": "wikiloc",
+      "name": "Wikiloc",
+      "url": "https://www.wikiloc.com/",
+      "text": "Trails that users recorded, with a height profile, photos and points on the way. You can record your own walk.",
+      "philippines": "It has pages for hiking in the Philippines. We could not count its trails.",
+      "offlineMaps": "Paid plan only.",
+      "price": "Free, with a paid Premium plan. The store page shows no price.",
+      "asOf": "2026-12",
+      "sources": [3],
+      "note": null
+    },
+    {
+      "id": "komoot",
+      "name": "komoot",
+      "url": "https://www.komoot.com/",
+      "text": "A route planner with voice navigation.",
+      "philippines": "It has a page of peaks in the Philippines, but the page has only a few tips.",
+      "offlineMaps": "Yes, for a region that you unlock. The first region is free.",
+      "price": "Free to start. World Pack: 29.99 US dollars, one time. Premium: up to 59.99 US dollars (US App Store).",
+      "asOf": "2026-12",
+      "sources": [4, 5, 6],
+      "note": null
+    },
+    {
+      "id": "gaia-gps",
+      "name": "Gaia GPS",
+      "url": "https://www.gaiagps.com/",
+      "text": "Topographic and satellite maps, and a track recorder.",
+      "philippines": "Its Philippines page counts 42 hiking trails. Many are short roads.",
+      "offlineMaps": "Paid plan only.",
+      "price": "Free plan. Premium: 59.90 US dollars (US App Store).",
+      "asOf": "2026-10",
+      "sources": [7, 8],
+      "note": null
+    },
+    {
+      "id": "organic-maps",
+      "name": "Organic Maps",
+      "url": "https://apps.apple.com/us/app/organic-maps-offline-map/id1567437057",
+      "text": "Maps from OpenStreetMap with paths, contour lines, heights and a track recorder. The trail lines of Kapuluan are also from OpenStreetMap.",
+      "philippines": "All of the Philippines, but only the paths that volunteers drew.",
+      "offlineMaps": "Yes, free.",
+      "price": "Free, with no ads.",
+      "asOf": "2026-12",
+      "sources": [9],
+      "note": null
+    },
+    {
+      "id": "peakvisor",
+      "name": "PeakVisor",
+      "url": "https://peakvisor.com/",
+      "text": "Point the camera at a mountain and it shows the name. It also has 3D maps.",
+      "philippines": "It lists 3,461 named mountains in the Philippines.",
+      "offlineMaps": "Yes.",
+      "price": "9.99 US dollars a month or 39.99 US dollars a year (US App Store).",
+      "asOf": "2026-12",
+      "sources": [10, 11],
+      "note": null
+    },
+    {
+      "id": "hiiker",
+      "name": "HiiKER",
+      "url": "https://hiiker.app/",
+      "text": "Trail maps, reviews and lists of peaks to complete.",
+      "philippines": "It has a list of 66 of the highest peaks in the Philippines.",
+      "offlineMaps": null,
+      "price": "It has a paid plan. The page that we read shows no price.",
+      "asOf": null,
+      "sources": [12],
+      "note": null
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "url": "https://www.strava.com/",
+      "text": "It records your walk and shows it to your friends. It also suggests routes.",
+      "philippines": "No list of Philippine trails that we found.",
+      "offlineMaps": "Routes for offline use are in the paid plan.",
+      "price": "Free plan. Paid plan: 11.99 US dollars a month or 79.99 US dollars a year.",
+      "asOf": "2025-06",
+      "sources": [0, 17],
+      "note": null
+    },
+    {
+      "id": "tara-akyat",
+      "name": "Tara Akyat",
+      "url": "https://tara-akyat.vercel.app/",
+      "text": "A website from the Philippines. Pick a mountain and a date, and it shows rain, wind and how sure the forecast is.",
+      "philippines": "47 mountains in Luzon, Visayas and Mindanao.",
+      "offlineMaps": null,
+      "price": "The page shows no price.",
+      "asOf": "2026-12",
+      "sources": [13],
+      "note": "It says that it is not an official safety clearance."
+    }
+  ],
+  "warning": "A line in an app does not show that a trail is open or that you may walk it. Ask the park or town office first.",
+  "sources": [
+    {
+      "title": "Map It, Track It, Hike It: Apps for Your Next Climb",
+      "url": "https://sugbo.ph/2025/hike-apps/",
+      "publisher": "Sugbo.ph",
+      "date": "2025-06-16",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "PinasPeaks",
+      "url": "https://play.google.com/store/apps/details?id=com.jvaldenor.pinaspeaks&hl=en",
+      "publisher": "Google Play",
+      "date": "2024-12-06",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "AllTrails Prices Nov 2026",
+      "url": "https://bettertier.com/plans/alltrails",
+      "publisher": "Better Tier",
+      "date": "2026-11-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Wikiloc - Trails of the World",
+      "url": "https://play.google.com/store/apps/details?id=com.wikiloc.wikilocandroid&hl=en_US",
+      "publisher": "Google Play",
+      "date": "2026-12-21",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "komoot plans: Maps and Premium",
+      "url": "https://support.komoot.com/hc/en-us/articles/10163258809626-komoot-plans-Maps-and-Premium",
+      "publisher": "komoot",
+      "date": "2026-11-13",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "komoot - hike, bike & run",
+      "url": "https://apps.apple.com/us/app/komoot-hike-bike-run/id447374873",
+      "publisher": "App Store",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Peaks in the Philippines",
+      "url": "https://www.komoot.com/guide/3852172/peaks-in-the-philippines",
+      "publisher": "komoot",
+      "date": "2026-10-28",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Gaia GPS Review",
+      "url": "https://bilt.me/apps/gaia-gps",
+      "publisher": "Bilt",
+      "date": "2026-10-19",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Hiking trails in the Philippines",
+      "url": "https://www.gaiagps.com/hike/philippines/",
+      "publisher": "Gaia GPS",
+      "date": "",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Organic Maps",
+      "url": "https://apps.apple.com/us/app/organic-maps-offline-map/id1567437057",
+      "publisher": "App Store",
+      "date": "2026-12-11",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "PeakVisor",
+      "url": "https://apps.apple.com/us/app/3d-map-peaks-id-peakvisor/id1187259191",
+      "publisher": "App Store",
+      "date": "2026-12-23",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Philippines",
+      "url": "https://peakvisor.com/adm/philippines.html",
+      "publisher": "PeakVisor",
+      "date": "",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Philippines' Highest Peaks",
+      "url": "https://hiiker.app/peak-list/philippines/philippines-highest-peaks",
+      "publisher": "HiiKER",
+      "date": "",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Tara Akyat",
+      "url": "https://tara-akyat.vercel.app/",
+      "publisher": "Tara Akyat",
+      "date": "2026-12",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "akyat.app",
+      "url": "https://akyat.app/",
+      "publisher": "akyat.app",
+      "date": "2026-12-27",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Mountains",
+      "url": "https://akyat.app/mountains",
+      "publisher": "akyat.app",
+      "date": "2026-12-28",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "SummitStack PH",
+      "url": "https://summitstackph.app/",
+      "publisher": "SummitStack PH",
+      "date": "2026-12-28",
+      "read": "2026-12-29"
+    },
+    {
+      "title": "Is Strava Premium worth it?",
+      "url": "https://www.wareable.com/sport/is-strava-premium-worth-it",
+      "publisher": "Wareable",
+      "date": "2025-06-23",
+      "read": "2026-12-29"
+    }
+  ]
+}
