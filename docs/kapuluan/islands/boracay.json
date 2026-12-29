@@ -1,0 +1,1561 @@
+{
+ "items": [
+  {
+   "id": "white-beach",
+   "name": "White Beach",
+   "local": "",
+   "lon": 121.92675,
+   "lat": 11.95744,
+   "coordFrom": "OpenStreetMap, lifeguard station 4 on the beach, near the middle of White Beach",
+   "category": "beaches",
+   "rank": 1,
+   "hook": "The long, soft, west-facing beach that made Boracay famous. Everybody comes here for the sunset.",
+   "stat": "About 4 km of white sand",
+   "about": "White Beach is on the calm west side of the island during the dry months. People divide it into Stations 1, 2 and 3, from north to south. There are no signs or fences between the stations. At sunset, paraw sailboats with two outriggers go out from the beach.",
+   "facts": [
+    {
+     "label": "Length",
+     "value": "About 4 km"
+    },
+    {
+     "label": "Faces",
+     "value": "West, to the sunset"
+    },
+    {
+     "label": "Sections",
+     "value": "Station 1, Station 2, Station 3"
+    }
+   ],
+   "visit": [
+    "From Cagban port, an e-trike or the hop-on bus takes you to your station.",
+    "The sea is calmest from about November to May.",
+    "From June to October the wind turns, and waves and seaweed can reach this side.",
+    "Green algae often drifts near the shore from about February to early May."
+   ],
+   "rules": [
+    "Do not smoke, drink alcohol or eat on the sand. (Rules page, checked October 2026)",
+    "Beach parties need a special permit. (Rules page, checked October 2026)",
+    "You need a permit to build a sandcastle. (Guide page, checked August 2026)",
+    "No permanent structure can stand near the waterline. Sources give a setback of 25 m plus 5 m. (Rules page, checked October 2026)",
+    "Water sports can stop at short notice. The Coast Guard stopped them for four hours on 11 December 2025."
+   ],
+   "sources": [
+    {
+     "title": "Boracay (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Boracay"
+    },
+    {
+     "title": "White Beach Boracay: The Complete Guide (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/white-beach-boracay/"
+    },
+    {
+     "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+     "url": "https://boracay.biz/boracay-rules/"
+    },
+    {
+     "title": "Water sports halted for ASEAN sunset cruise (Manila Bulletin, 11 December 2025)",
+     "url": "https://mb.com.ph/2025/12/11/boracay-water-sports-activities-halted-for-asean-ministers-sunset-cruise"
+    }
+   ],
+   "photo": {
+    "file": "Boracay 4K HD drone shot.jpg",
+    "by": "SkyVista Drone",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_4K_HD_drone_shot.jpg",
+    "width": 3840
+   }
+  },
+  {
+   "id": "puka-shell-beach",
+   "name": "Puka Shell Beach",
+   "local": "Yapak Beach",
+   "lon": 121.91926,
+   "lat": 11.99706,
+   "coordFrom": "OpenStreetMap, centre of the north part of Puka Beach",
+   "category": "beaches",
+   "rank": 2,
+   "hook": "A wide, wilder beach at the north tip. The sand is coarse and full of small shells.",
+   "stat": "About 800 m long",
+   "about": "Puka Shell Beach is in Barangay Yapak, at the end of the main road. It gets its name from the puka shells in its sand. The sand is coarser than the sand of White Beach. There are fewer services here, but small food places are near the beach.",
+   "facts": [
+    {
+     "label": "Length",
+     "value": "About 800 m"
+    },
+    {
+     "label": "Village",
+     "value": "Yapak"
+    },
+    {
+     "label": "Entrance fee",
+     "value": "None (2026 guide)"
+    }
+   ],
+   "visit": [
+    "An e-trike from the centre takes about 15 to 20 minutes.",
+    "Many island-hopping boats also stop here.",
+    "Few e-trikes wait here after dark. Plan your ride back."
+   ],
+   "rules": [
+    "Danger: the bottom drops quickly and waves break hard on the shore, mostly in the amihan months. (Guide page, checked August 2026)",
+    "Do not take sand or shells. (Guide page, checked August 2026)",
+    "A large resort with a water park opened on this beach on 12 November 2026. The report names no change to public access."
+   ],
+   "sources": [
+    {
+     "title": "Puka Shell Beach (Philippine Primer)",
+     "url": "https://primer.com.ph/travel/puka-shell-beach"
+    },
+    {
+     "title": "Puka Beach Boracay and the Quieter Beaches (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/puka-beach-boracay/"
+    },
+    {
+     "title": "Boracay entry rules, fees and beach guide (Meridian)",
+     "url": "https://meridianexplorer.com/read/boracay-island-guide"
+    },
+    {
+     "title": "Boracay's Puka Beach welcomes new resort (Interaksyon, 16 November 2026)",
+     "url": "https://interaksyon.philstar.com/hobbies-interests/2026/11/16/321968/boracays-puka-beach-welcomes-new-resort-with-underwater-suites/"
+    }
+   ],
+   "photo": {
+    "file": "Puka Beach Boracay Philippines.jpg",
+    "by": "Paolobon140",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Puka_Beach_Boracay_Philippines.jpg",
+    "width": 4368
+   }
+  },
+  {
+   "id": "bulabog-beach",
+   "name": "Bulabog Beach",
+   "local": "",
+   "lon": 121.93127,
+   "lat": 11.96378,
+   "coordFrom": "OpenStreetMap, centre of Bulabog Beach",
+   "category": "surf",
+   "rank": 3,
+   "hook": "The windy east side. From November to March, kites fill the sky above a shallow lagoon.",
+   "stat": "Kite season: about November to April",
+   "about": "Bulabog is on the opposite side of the island from White Beach. A coral reef offshore protects a large, shallow lagoon. The northeast wind, called amihan, blows here from about November. Kitesurfers and windsurfers come for this wind. In the other months the water is calm and boats park here.",
+   "facts": [
+    {
+     "label": "Sport",
+     "value": "Kitesurfing and windsurfing"
+    },
+    {
+     "label": "Usual wind",
+     "value": "About 10 to 25 knots (sources differ)"
+    },
+    {
+     "label": "Water depth",
+     "value": "About 0.5 to 2 m in the lagoon"
+    }
+   ],
+   "visit": [
+    "You can walk here from D'Mall in about 5 to 10 minutes.",
+    "Middle and high tide are best for kites. At low tide the reef is very near the surface.",
+    "For a swim, White Beach is the better choice."
+   ],
+   "rules": [
+    "Danger: kites and lines move fast here. Keep away from launch areas. (Kite guides, read 28 December 2026)",
+    "Danger: sea urchins, rocks and sharp coral. Wear reef shoes. (Kite guides, read 28 December 2026)",
+    "Tables, chairs and umbrellas on the sand are not permitted. (Rules page, checked October 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Boracay Bulabog Beach kite spot (Let's Kite)",
+     "url": "https://lets-kite.com/en/spots/5819/kitesurf/boracay-bulabog-beach"
+    },
+    {
+     "title": "Boracay Bulabog Beach (Kitesurf Culture)",
+     "url": "https://kitesurfculture.com/kitesurfing-spots/philippines/113/boracay-bulabog-beach"
+    },
+    {
+     "title": "Boracay beaches guide (Boracay Compass)",
+     "url": "https://boracaycompass.com/beaches-guide/"
+    },
+    {
+     "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+     "url": "https://boracay.biz/boracay-rules/"
+    }
+   ],
+   "photo": {
+    "file": "Boracay kitesurfing.jpg",
+    "by": "Anastasia Zhebyuk (Dandaka)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_kitesurfing.jpg",
+    "width": 2000
+   }
+  },
+  {
+   "id": "willys-rock",
+   "name": "Willy's Rock",
+   "local": "Boracay Grotto",
+   "lon": 121.91864,
+   "lat": 11.96822,
+   "coordFrom": "OpenStreetMap, shrine named Grotto on the rock",
+   "category": "views",
+   "rank": 4,
+   "hook": "A dark volcanic rock in the shallow sea with a small shrine of the Virgin Mary on top.",
+   "stat": "You can walk to it at low tide",
+   "about": "Willy's Rock stands in the water in front of Station 1. A few stone steps go up to a small grotto of the Virgin Mary. One guide says that the name comes from an old hotel across the sand. It is one of the most photographed places on the island.",
+   "facts": [
+    {
+     "label": "Where",
+     "value": "Station 1, White Beach"
+    },
+    {
+     "label": "Rock",
+     "value": "Volcanic"
+    },
+    {
+     "label": "On top",
+     "value": "A small shrine of the Virgin Mary"
+    }
+   ],
+   "visit": [
+    "Come at low tide to walk across the shallow water.",
+    "The light is best near sunset, but the crowd is largest then."
+   ],
+   "rules": [
+    "Danger: the steps can be slippery at high tide, and they can be closed. (Guide page, read 28 December 2026)",
+    "This is a place of prayer. Be quiet and do not climb on the shrine. (Our advice, not a published rule)"
+   ],
+   "sources": [
+    {
+     "title": "Willy's Rock (Philippine Primer)",
+     "url": "https://primer.com.ph/travel/willys-rock"
+    },
+    {
+     "title": "White Beach Boracay: The Complete Guide (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/white-beach-boracay/"
+    }
+   ],
+   "photo": {
+    "file": "Boracay Willy's Rock with trees (Malay, Aklan; 04-06-2024).jpg",
+    "by": "Patrickroque01",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_Willy's_Rock_with_trees_(Malay,_Aklan;_04-06-2024).jpg",
+    "width": 3552
+   }
+  },
+  {
+   "id": "d-mall-station-2",
+   "name": "D'Mall and Station 2",
+   "local": "Balabag",
+   "lon": 121.92618,
+   "lat": 11.96304,
+   "coordFrom": "OpenStreetMap, node D'Mall",
+   "category": "towns",
+   "rank": 5,
+   "hook": "The busy centre of the island: open-air lanes of shops and food between the beach and the main road.",
+   "stat": "The busiest part of White Beach",
+   "about": "Station 2 is the middle of White Beach. D'Mall is a group of open-air lanes that starts near the sand and ends at the main road. You find food, pharmacies, cash machines, dive shops and souvenirs here. It is the easiest place to find an e-trike.",
+   "facts": [
+    {
+     "label": "Village",
+     "value": "Balabag"
+    },
+    {
+     "label": "Shops open",
+     "value": "About 10 AM to 9 PM"
+    },
+    {
+     "label": "Best for",
+     "value": "Food, cash, medicine, transport"
+    }
+   ],
+   "visit": [
+    "D'Mall is about two minutes on foot from the beach.",
+    "Most shops open at about 10 AM. Some restaurants open earlier and close late.",
+    "Bring some cash. Some cash machines can be empty."
+   ],
+   "rules": [
+    "Shops and restaurants must not give you single-use plastic. (Rules page, checked October 2026)"
+   ],
+   "sources": [
+    {
+     "title": "White Beach Boracay: The Complete Guide (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/white-beach-boracay/"
+    },
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    },
+    {
+     "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+     "url": "https://boracay.biz/boracay-rules/"
+    },
+    {
+     "title": "Boracay (Wikivoyage)",
+     "url": "https://en.wikivoyage.org/wiki/Boracay"
+    }
+   ],
+   "photo": {
+    "file": "Boracay White Beach Station 2 7 (Malay, Aklan; 04-06-2024).jpg",
+    "by": "Patrickroque01",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_White_Beach_Station_2_7_(Malay,_Aklan;_04-06-2024).jpg",
+    "width": 3552
+   }
+  },
+  {
+   "id": "station-1",
+   "name": "Station 1",
+   "local": "",
+   "lon": 121.92207,
+   "lat": 11.9648,
+   "coordFrom": "OpenStreetMap, node Boat Station 1",
+   "category": "beaches",
+   "rank": 6,
+   "hook": "The north end of White Beach: the widest sand, the shallowest water and the least noise.",
+   "stat": "The widest sand on White Beach",
+   "about": "Station 1 is the north third of White Beach. The sand is widest here, and the shallow water goes far out. For this reason it is a good area for families with small children. Willy's Rock and the path to Diniwid Beach are also here.",
+   "facts": [
+    {
+     "label": "Where",
+     "value": "North part of White Beach"
+    },
+    {
+     "label": "Water",
+     "value": "Shallow for a long distance"
+    },
+    {
+     "label": "Good for",
+     "value": "Families and a quiet walk"
+    }
+   ],
+   "visit": [
+    "Walk north along the sand from D'Mall.",
+    "At the north end, a narrow path on the rocks goes to Diniwid Beach."
+   ],
+   "rules": [
+    "Smoking and alcohol are not permitted on the sand. (Rules page, checked October 2026)"
+   ],
+   "sources": [
+    {
+     "title": "White Beach Boracay: The Complete Guide (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/white-beach-boracay/"
+    },
+    {
+     "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+     "url": "https://boracay.biz/boracay-rules/"
+    }
+   ],
+   "photo": {
+    "file": "Boracay White Beach Station 1 3 (Malay, Aklan; 04-06-2024).jpg",
+    "by": "Patrickroque01",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_White_Beach_Station_1_3_(Malay,_Aklan;_04-06-2024).jpg",
+    "width": 3552
+   }
+  },
+  {
+   "id": "diniwid-beach",
+   "name": "Diniwid Beach",
+   "local": "Din-iwid",
+   "lon": 121.91176,
+   "lat": 11.97624,
+   "coordFrom": "OpenStreetMap, centre of Diniwid Beach",
+   "category": "beaches",
+   "rank": 7,
+   "hook": "A small, quiet cove one short walk north of White Beach. Good for a calm sunset.",
+   "stat": "About 280 m long",
+   "about": "Diniwid is a small beach below a green cliff. Rocks with stone stairs divide it into two parts. It is much quieter than White Beach. A narrow paved path along the cliff connects it to Station 1.",
+   "facts": [
+    {
+     "label": "Length",
+     "value": "About 280 m"
+    },
+    {
+     "label": "From Station 1",
+     "value": "About 10 to 15 minutes on foot"
+    },
+    {
+     "label": "Entrance fee",
+     "value": "None (2026 guide)"
+    }
+   ],
+   "visit": [
+    "Walk along the cliff path from the north end of Station 1.",
+    "You can also go down a 1 km access road from the main road, near CityMall.",
+    "The water is calmest from about October to March."
+   ],
+   "rules": [
+    "Danger: waves reach the cliff path. Do not use it at the highest tide or in rough sea. (Guide page, checked August 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Diniwid Beach travel guide (Lakad Pilipinas)",
+     "url": "https://www.lakadpilipinas.com/2022/12/diniwid-beach-boracay-travel-guide.html"
+    },
+    {
+     "title": "Puka Beach Boracay and the Quieter Beaches (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/puka-beach-boracay/"
+    }
+   ],
+   "photo": {
+    "file": "Sunset at Diniwid Beach, Boracay Island.jpg",
+    "by": "Christopher Punzalan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Diniwid_Beach,_Boracay_Island.jpg",
+    "width": 4160
+   }
+  },
+  {
+   "id": "crystal-cove",
+   "name": "Crystal Cove",
+   "local": "Laurel Island, Tiguatian Island",
+   "lon": 121.95828,
+   "lat": 11.94466,
+   "coordFrom": "OpenStreetMap, centre of the islet Laurel Island. The place page of Wanderlog puts Crystal Cove at the same point.",
+   "category": "lagoons",
+   "rank": 8,
+   "hook": "A small rocky island with caves, two coves and wide views, near the mainland.",
+   "stat": "An island of about 2 hectares",
+   "about": "Crystal Cove is on Laurel Island, between Boracay and the mainland. Visitors walk on paths across sharp rock to two coves and to viewpoints. Many island-hopping boats stop here. Divers also know the reef around Laurel, where the current can be very strong.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 2 hectares"
+    },
+    {
+     "label": "Access",
+     "value": "By boat only"
+    },
+    {
+     "label": "Known for",
+     "value": "Two coves and viewpoints"
+    }
+   ],
+   "visit": [
+    "Go with an island-hopping boat. Ask if the price includes the entrance fee.",
+    "Wear shoes. The rock is sharp and can be wet.",
+    "Boats do not go in bad weather."
+   ],
+   "rules": [
+    "There is an entrance fee. A visitor paid PHP 300 in October 2026, but one guide from March 2026 gives PHP 200."
+   ],
+   "sources": [
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    },
+    {
+     "title": "Boracay island hopping (inborocay.com)",
+     "url": "https://www.inborocay.com/guides/boracay-island-hopping"
+    },
+    {
+     "title": "Boracay dive sites (islandsphilippines.com)",
+     "url": "https://islandsphilippines.com/diving/boracay-dive-sites.php"
+    },
+    {
+     "title": "Crystal Cove Island (Wanderlog)",
+     "url": "https://wanderlog.com/place/details/76549"
+    }
+   ],
+   "photo": {
+    "file": "Boracay Crystal Cove Island.jpg",
+    "by": "Sepiorosario/Lakwatserong Frog",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_Crystal_Cove_Island.jpg",
+    "width": 6000
+   }
+  },
+  {
+   "id": "ilig-iligan-beach",
+   "name": "Ilig-Iligan Beach",
+   "local": "",
+   "lon": 121.92535,
+   "lat": 11.99429,
+   "coordFrom": "OpenStreetMap, centre of Ilig Iligan Beach",
+   "category": "beaches",
+   "rank": 9,
+   "hook": "A quiet white cove on the northeast coast, between green rocky points.",
+   "stat": "About 20 minutes from the centre",
+   "about": "Ilig-Iligan is in Barangay Yapak, on the northeast side of the island. Forest and limestone stand behind the sand. People come to snorkel, but coral is only in some places. It is a frequent stop for island-hopping boats.",
+   "facts": [
+    {
+     "label": "Village",
+     "value": "Yapak"
+    },
+    {
+     "label": "Entrance fee",
+     "value": "None (2026 guide)"
+    },
+    {
+     "label": "Good for",
+     "value": "A quiet swim and snorkeling"
+    }
+   ],
+   "visit": [
+    "An e-trike takes about 20 minutes. The last part of the road is a climb.",
+    "There are few shops. Bring water, and take your trash with you.",
+    "Boats stop here only when the weather permits."
+   ],
+   "rules": [
+    "Tables, chairs and umbrellas on the sand are not permitted. (Rules page, checked October 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Puka Beach Boracay and the Quieter Beaches (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/puka-beach-boracay/"
+    },
+    {
+     "title": "Boracay beaches guide (Boracay Compass)",
+     "url": "https://boracaycompass.com/beaches-guide/"
+    },
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    },
+    {
+     "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+     "url": "https://boracay.biz/boracay-rules/"
+    }
+   ],
+   "photo": {
+    "file": "Illg-Illgan Beach.jpg",
+    "by": "Wallpaperhd.io",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Illg-Illgan_Beach.jpg",
+    "width": 4608
+   }
+  },
+  {
+   "id": "mount-luho",
+   "name": "Mount Luho",
+   "local": "",
+   "lon": 121.92891,
+   "lat": 11.97689,
+   "coordFrom": "OpenStreetMap, peak Mount Luho",
+   "category": "views",
+   "rank": 10,
+   "hook": "The highest point of Boracay. Guides say that the old view deck is closed.",
+   "stat": "The highest point on the island",
+   "about": "Mount Luho is a green hill above Bulabog Beach. From the top you see both coasts and the mainland of Panay. Sources disagree about the height: Wikipedia gives 92 m and a local guide gives 112 m. For years, visitors paid to use a view deck here.",
+   "facts": [
+    {
+     "label": "Height",
+     "value": "92 m or 112 m (sources disagree)"
+    },
+    {
+     "label": "Village",
+     "value": "Balabag"
+    },
+    {
+     "label": "View deck",
+     "value": "Reported closed"
+    }
+   ],
+   "visit": [
+    "Do not go up only for the view deck before you ask about it on the island.",
+    "The road from the main road is steep. An e-trike can go up."
+   ],
+   "rules": [
+    "Reported closed. One guide says that it is closed temporarily to protect the environment. (Page updated April 2026)",
+    "Another guide says that reports conflict, and that you must check on the day. (Page reviewed 6 August 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Things to do in Boracay (My Boracay Guide)",
+     "url": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    },
+    {
+     "title": "Mount Luho viewpoint guide (Philippines Compass)",
+     "url": "https://www.philippinescompass.com/mount-luho-boracay-viewpoint-guide-practical-tips/"
+    },
+    {
+     "title": "Boracay (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Boracay"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "station-3",
+   "name": "Station 3 and Angol",
+   "local": "",
+   "lon": 121.92978,
+   "lat": 11.95201,
+   "coordFrom": "OpenStreetMap, node Boat Station 3",
+   "category": "beaches",
+   "rank": 11,
+   "hook": "The south end of White Beach: the same sand, fewer people and lower prices.",
+   "stat": "The quiet south end of White Beach",
+   "about": "Station 3 is the south part of White Beach. The sand is the same, but the water becomes deep more quickly than at Station 1. The far south end is called Angol, and it is the most peaceful part. Angol Point, offshore, is an easy dive for beginners.",
+   "facts": [
+    {
+     "label": "Where",
+     "value": "South part of White Beach"
+    },
+    {
+     "label": "Water",
+     "value": "Becomes deep more quickly"
+    },
+    {
+     "label": "Angol Point dive",
+     "value": "About 10 to 18 m"
+    }
+   ],
+   "visit": [
+    "Walk south from Station 2, or take an e-trike on the main road.",
+    "Watch small children in the water here."
+   ],
+   "rules": [
+    "Smoking and alcohol are not permitted on the sand. (Rules page, checked October 2026)"
+   ],
+   "sources": [
+    {
+     "title": "White Beach Boracay: The Complete Guide (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/white-beach-boracay/"
+    },
+    {
+     "title": "Boracay (Wikivoyage)",
+     "url": "https://en.wikivoyage.org/wiki/Boracay"
+    },
+    {
+     "title": "Boracay dive sites (PADI)",
+     "url": "https://www.padi.com/dive-sites/philippines/boracay"
+    },
+    {
+     "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+     "url": "https://boracay.biz/boracay-rules/"
+    }
+   ],
+   "photo": {
+    "file": "Boracay panorama 2.jpg",
+    "by": "Michael E. Peligro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_panorama_2.jpg",
+    "width": 9296
+   }
+  },
+  {
+   "id": "crocodile-island",
+   "name": "Crocodile Island",
+   "local": "",
+   "lon": 121.9515,
+   "lat": 11.9499,
+   "coordFrom": "OpenStreetMap, centre of the islet Crocodile Island",
+   "category": "lagoons",
+   "rank": 12,
+   "hook": "A rocky islet with a reef wall. From far away it looks like a crocodile in the water.",
+   "stat": "Reef wall down to about 25 m",
+   "about": "Crocodile Island is a small rock off the southeast corner of Boracay. Nobody lives on it. Snorkelers and divers come for the coral and the fish around it. The reef goes down in a wall from about 5 m to about 25 m.",
+   "facts": [
+    {
+     "label": "People",
+     "value": "None live here"
+    },
+    {
+     "label": "Dive depth",
+     "value": "To about 25 m"
+    },
+    {
+     "label": "Type",
+     "value": "Reef and wall"
+    }
+   ],
+   "visit": [
+    "Go by boat. Tours and small boats leave from Tambisaan.",
+    "The trip depends on the weather and the current."
+   ],
+   "rules": [
+    "Danger: the current can be strong. One dive guide says that it is not for new divers. (Dive guides, read 28 December 2026)",
+    "Do not touch or stand on the coral. (Our advice, not a published rule)"
+   ],
+   "sources": [
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    },
+    {
+     "title": "Boracay dive sites (islandsphilippines.com)",
+     "url": "https://islandsphilippines.com/diving/boracay-dive-sites.php"
+    },
+    {
+     "title": "Boracay dive sites (PADI)",
+     "url": "https://www.padi.com/dive-sites/philippines/boracay"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "keyhole",
+   "name": "Keyhole Rock",
+   "local": "Cujo's Keyhole",
+   "lon": 121.92978,
+   "lat": 11.98198,
+   "coordFrom": "OpenStreetMap, node Natural Arch, nickname Cujo's Keyhole",
+   "category": "views",
+   "rank": 13,
+   "hook": "A natural rock arch with a hole that frames the blue sea on the northeast coast.",
+   "stat": "A natural arch of rock",
+   "about": "The Keyhole is a rock with a natural hole on the coast of the Newcoast area. People come to look through it and to take a photo of the sea. Newcoast is a development of about 150 hectares. It also has three private coves.",
+   "facts": [
+    {
+     "label": "Village",
+     "value": "Yapak"
+    },
+    {
+     "label": "Area",
+     "value": "Boracay Newcoast"
+    },
+    {
+     "label": "Entrance fee",
+     "value": "No fee reported"
+    }
+   ],
+   "visit": [
+    "An e-trike from White Beach costs about PHP 300 one way.",
+    "Wear shoes. The rock is sharp."
+   ],
+   "rules": [
+    "A part of the rock area is closed off with a barrier. Stay outside it. (Guide page, updated November 2025)"
+   ],
+   "sources": [
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "magic-island",
+   "name": "Magic Island",
+   "local": "Aron Magic Island",
+   "lon": 121.95699,
+   "lat": 11.94217,
+   "coordFrom": "OpenStreetMap, point on the islet southwest of Laurel Island. OpenStreetMap labels this point Crystal Cove, but the place page of Wanderlog puts Magic Island here.",
+   "category": "lagoons",
+   "rank": 14,
+   "hook": "A tiny rock islet with cliff-jump platforms, near the mainland coast.",
+   "stat": "Jump platforms from 3 m to about 10 m",
+   "about": "Magic Island is a small rocky islet off the town of Nabas, near Boracay. It has five platforms for jumps into the sea. Many island-hopping tours include it, but some only pass by. In June 2026, the village council of Caticlan questioned the right of Nabas to manage it and collect fees.",
+   "facts": [
+    {
+     "label": "Town",
+     "value": "Nabas, Aklan"
+    },
+    {
+     "label": "Lowest platform",
+     "value": "3 m"
+    },
+    {
+     "label": "Highest platform",
+     "value": "9 m or 10 m (sources disagree)"
+    }
+   ],
+   "visit": [
+    "Go by tour boat. Ask if the tour stops here.",
+    "It is not a good stop for small children."
+   ],
+   "rules": [
+    "There is an entrance fee. Reports give PHP 200 to 300. (Page updated March 2026)",
+    "As of 20 June 2026, two local governments disagree about who can collect the fee. Ask your guide about the price.",
+    "Danger: jump only where the staff permit it, and only if you swim well. (Our advice, not a published rule)"
+   ],
+   "sources": [
+    {
+     "title": "Caticlan seeks halt to LGU control over tourism spot (Inquirer, 20 June 2026)",
+     "url": "https://newsinfo.inquirer.net/?p=2249276"
+    },
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    },
+    {
+     "title": "Boracay island hopping (inborocay.com)",
+     "url": "https://www.inborocay.com/guides/boracay-island-hopping"
+    },
+    {
+     "title": "Things to do in Boracay (My Boracay Guide)",
+     "url": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "punta-bunga-banyugan",
+   "name": "Punta Bunga and Banyugan",
+   "local": "",
+   "lon": 121.90751,
+   "lat": 11.98416,
+   "coordFrom": "OpenStreetMap, centre of Punta Bunga Beach. Banyugan is at 11.98724, 121.90611.",
+   "category": "beaches",
+   "rank": 15,
+   "hook": "Two coves with pale sand on the northwest coast. Resorts are on the land around them.",
+   "stat": "A quiet northwest coast",
+   "about": "Punta Bunga and Banyugan are two coves side by side, with rocky points between them. Sources do not agree about access from the land. You can see both coves from a boat. The reef wall offshore is a known dive.",
+   "facts": [
+    {
+     "label": "Access",
+     "value": "Sources disagree. Ask first."
+    },
+    {
+     "label": "Dive depth",
+     "value": "Shallow wall to 24 m"
+    },
+    {
+     "label": "Side",
+     "value": "Northwest coast"
+    }
+   ],
+   "visit": [
+    "Look at the coves from an island-hopping boat.",
+    "If you do not stay at a resort here, ask at its gate first."
+   ],
+   "rules": [
+    "A local guide says that both beaches are only for resort guests. (Page updated June 2026)",
+    "The map data of OpenStreetMap marks Punta Bunga as open to all. We found no official notice. (Read 28 December 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Boracay beaches guide (Boracay Compass)",
+     "url": "https://boracaycompass.com/beaches-guide/"
+    },
+    {
+     "title": "Boracay dive sites (PADI)",
+     "url": "https://www.padi.com/dive-sites/philippines/boracay"
+    },
+    {
+     "title": "Boracay dive sites (islandsphilippines.com)",
+     "url": "https://islandsphilippines.com/diving/boracay-dive-sites.php"
+    }
+   ],
+   "photo": {
+    "file": "Punta Bunga Cove, Boracay, Philippines (52568926928).jpg",
+    "by": ". Ray in Manila",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Punta_Bunga_Cove,_Boracay,_Philippines_(52568926928).jpg",
+    "width": 3283
+   }
+  },
+  {
+   "id": "balinghai-beach",
+   "name": "Balinghai Beach",
+   "local": "Baling Hai",
+   "lon": 121.90849,
+   "lat": 11.98124,
+   "coordFrom": "OpenStreetMap, centre of Balinghai Beach",
+   "category": "beaches",
+   "rank": 16,
+   "hook": "A tiny cove below a cliff. The sand almost disappears at high tide.",
+   "stat": "Best at low tide",
+   "about": "Balinghai is a very small cove north of Diniwid. A steep cliff with trees stands behind it, and you go down on stairs. A coral wall offshore is a known dive. In a count, bat watchers saw a small colony of island flying foxes here grow from 11 to 24.",
+   "facts": [
+    {
+     "label": "Access",
+     "value": "Stairs from the road above"
+    },
+    {
+     "label": "Dive depth",
+     "value": "To about 24 m"
+    },
+    {
+     "label": "Tide",
+     "value": "The sand is under water at high tide"
+    }
+   ],
+   "visit": [
+    "Look at the tide table first. Come at low tide.",
+    "An e-trike from the centre takes about 15 minutes."
+   ],
+   "rules": [
+    "You pay to enter: about PHP 500 for each person, and young children are usually free. You can use it for food there. (Guide page, checked August 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Puka Beach Boracay and the Quieter Beaches (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/puka-beach-boracay/"
+    },
+    {
+     "title": "Boracay beaches guide (Boracay Compass)",
+     "url": "https://boracaycompass.com/beaches-guide/"
+    },
+    {
+     "title": "Boracay dive sites (PADI)",
+     "url": "https://www.padi.com/dive-sites/philippines/boracay"
+    },
+    {
+     "title": "Golden-crowned flying fox abandons Boracay (Rappler)",
+     "url": "https://www.rappler.com/nation/boracay-golden-crowned-flying-fox-bat-species-abandons-island/"
+    }
+   ],
+   "photo": {
+    "file": "Balinghai Beach.jpg",
+    "by": "Wallpaperhd.io",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Balinghai_Beach.jpg",
+    "width": 3456
+   }
+  },
+  {
+   "id": "balabag-wetland-park",
+   "name": "Balabag Wetland Park",
+   "local": "Wetland No. 4",
+   "lon": 121.92671,
+   "lat": 11.96348,
+   "coordFrom": "OpenStreetMap, park Balabag Wetland Park",
+   "category": "views",
+   "rank": 17,
+   "hook": "A small lagoon with a boardwalk in the middle of the busy centre, brought back to life after 2018.",
+   "stat": "A lagoon of about 1 hectare",
+   "about": "This lagoon is behind D'Mall, on the main road. It is one of the nine wetlands of Boracay. Wetlands hold rain water and help to stop floods. A company and the environment department repaired it between 2018 and 2022. They planted native trees, and wild birds came back.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 1 hectare"
+    },
+    {
+     "label": "Repaired",
+     "value": "2018 to 2022"
+    },
+    {
+     "label": "Path",
+     "value": "Boardwalk around the lagoon"
+    }
+   ],
+   "visit": [
+    "It is a short walk from D'Mall across the main road.",
+    "Come early in the morning to see birds."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Aboitiz turns over rehabilitated Boracay wetland park (Manila Bulletin, 1 July 2022)",
+     "url": "https://mb.com.ph/2022/7/1/aboitiz-turns-over-rehabilitated-boracay-wetland-park"
+    },
+    {
+     "title": "DENR chief visits Boracay Wetland No. 4 (DENR)",
+     "url": "https://denr.gov.ph/news-events/denr-chief-visits-boracay-wetland-no-4"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "ati-village",
+   "name": "Ati Village",
+   "local": "Ati Living Heritage Center",
+   "lon": 121.93388,
+   "lat": 11.95808,
+   "coordFrom": "OpenStreetMap, area Ati Village. The heritage centre is beside the road in Bolabog. We found no exact point for it.",
+   "category": "history",
+   "rank": 18,
+   "hook": "Home of the Ati, the first people of Boracay. A small centre tells their story.",
+   "stat": "The first people of the island",
+   "about": "The Ati lived on Boracay long before the hotels. When tourism grew from the 1970s, they lost most of the land near the beach. In 2011 they got a title for 2.1 hectares of ancestral land. A small heritage centre in a native hut shows baskets, tools, shells and the story of their language, Inati.",
+   "facts": [
+    {
+     "label": "Ancestral land title",
+     "value": "2.1 hectares, 2011"
+    },
+    {
+     "label": "Language",
+     "value": "Inati"
+    },
+    {
+     "label": "Centre fee",
+     "value": "None. You can give a donation."
+    }
+   ],
+   "visit": [
+    "The centre is beside the road in Bolabog, and it is easy to miss.",
+    "People live here. Ask before you enter homes or take photos.",
+    "If you buy crafts, buy them from the Ati makers."
+   ],
+   "rules": [
+    "As of May 2026, the Ati dispute the loss of about 3.1 hectares of farm land. The government gave it to them in 2018 and took back the titles in 2024."
+   ],
+   "sources": [
+    {
+     "title": "A visit to the Ati Living Heritage Center (The Archipelago Press)",
+     "url": "https://thearchipelagopress.com/beyond-boracays-white-beach-a-visit-to-the-ati-living-heritage-center/"
+    },
+    {
+     "title": "Kalibo bishop backs Boracay Ati in land dispute (Interaksyon, 18 May 2026)",
+     "url": "https://interaksyon.philstar.com/politics-issues/2026/05/18/313561/kalibo-bishop-backs-boracay-ati-in-land-dispute/"
+    },
+    {
+     "title": "Boracay (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Boracay"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "closure-2018",
+   "name": "The 2018 closure",
+   "local": "",
+   "lon": 121.93935,
+   "lat": 11.9392,
+   "coordFrom": "Near Cagban Jetty Port (OpenStreetMap), where the BORACAY letters were shown in October 2018. Approximate.",
+   "category": "history",
+   "rank": 19,
+   "hook": "In 2018 the government closed the whole island for six months to clean the sea.",
+   "stat": "Closed 26 April to 26 October 2018",
+   "about": "In February 2018, the president called Boracay a cesspool because of sewage in the sea. The island closed to tourists on 26 April 2018. Workers removed buildings too near the water, connected sewers and made the roads wider. The island opened again on 26 October 2018. On that day, large letters with the name of the island were shown for the first time at Cagban port.",
+   "facts": [
+    {
+     "label": "Closed",
+     "value": "26 April to 26 October 2018"
+    },
+    {
+     "label": "Tourists in 2017",
+     "value": "About 2 million"
+    },
+    {
+     "label": "Daily tourist limit set",
+     "value": "About 19,200"
+    },
+    {
+     "label": "Tourists in 2025",
+     "value": "2,155,217"
+    }
+   ],
+   "visit": [
+    "Look for the large BORACAY letters at Cagban port when you arrive.",
+    "Many beach rules of today started with this closure."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "2018 Boracay closure and redevelopment (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/2018_Boracay_closure_and_redevelopment"
+    },
+    {
+     "title": "Boracay (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Boracay"
+    },
+    {
+     "title": "Boracay icon, wider roads welcome island visitors (PTV News, 27 October 2018)",
+     "url": "https://ptvnews.ph/boracay-icon-wider-roads-welcome-island-visitors/"
+    }
+   ],
+   "photo": {
+    "file": "Boracay algal bloom April 2018.jpg",
+    "by": "Rom Dulo, Philippine News Agency",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Boracay_algal_bloom_April_2018.jpg",
+    "width": 1280
+   }
+  },
+  {
+   "id": "cagban-port",
+   "name": "Cagban Jetty Port",
+   "local": "",
+   "lon": 121.93939,
+   "lat": 11.93871,
+   "coordFrom": "OpenStreetMap, node Cagban Jetty Port",
+   "category": "ports",
+   "rank": 20,
+   "hook": "The main door to the island. Boats from the mainland arrive here most of the year.",
+   "stat": "10 to 15 minutes from the mainland",
+   "about": "Cagban is at the south end of Boracay, across the strait from Caticlan. The public boat takes 10 to 15 minutes, and a speedboat takes 3 to 5 minutes. E-trikes, vans and a hop-on bus wait outside the terminal.",
+   "facts": [
+    {
+     "label": "Crossing",
+     "value": "10 to 15 minutes"
+    },
+    {
+     "label": "Regular boats",
+     "value": "About 5 AM to 8 PM"
+    },
+    {
+     "label": "At night",
+     "value": "Boats leave when they are full"
+    }
+   ],
+   "visit": [
+    "Keep your QR code or receipt until you leave the port.",
+    "Agree on the e-trike price before you get in.",
+    "In the windy months of June to October, boats can use Tambisaan instead."
+   ],
+   "rules": [
+    "When you leave, you pay a terminal fee of PHP 150 here. (Transport page, 2026)",
+    "The Coast Guard stops all boats in bad weather. (Transport page, updated December 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Boracay iPass (Aklan and Malay governments)",
+     "url": "https://www.boracayipass.ph/"
+    },
+    {
+     "title": "How to get to Boracay 2026 (Philippines Transport)",
+     "url": "https://philippinestransport.com/boracay/"
+    },
+    {
+     "title": "Caticlan to Boracay: fares and fees (My Boracay Guide)",
+     "url": "https://myboracayguide.com/info/how-to-get-from-caticlan-to-boracay-29"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "caticlan-jetty-port",
+   "name": "Caticlan Jetty Port",
+   "local": "Caticlan Seaport",
+   "lon": 121.94867,
+   "lat": 11.92774,
+   "coordFrom": "OpenStreetMap, node Caticlan ferry terminal",
+   "category": "ports",
+   "rank": 21,
+   "hook": "The mainland port. Here you register, pay the island fees and get on the boat.",
+   "stat": "Foreign visitors: PHP 300 eco fee",
+   "about": "Caticlan is a village of the town of Malay on the mainland of Panay. All visitors to Boracay pass through its port. You pay three things: the environmental fee, the terminal fee and the boat ticket. You can pay in the terminal or online with Boracay iPass.",
+   "facts": [
+    {
+     "label": "Environmental fee",
+     "value": "PHP 300 foreign, PHP 150 Filipino"
+    },
+    {
+     "label": "Terminal fee",
+     "value": "PHP 150"
+    },
+    {
+     "label": "Boat ticket",
+     "value": "PHP 60 or 50 (see rules)"
+    },
+    {
+     "label": "From the airport",
+     "value": "About 5 to 10 minutes"
+    }
+   ],
+   "visit": [
+    "Have your passport and your hotel booking ready.",
+    "Boracay iPass gives one QR code for all the fees.",
+    "Larger ferries from Batangas also arrive at Caticlan."
+   ],
+   "rules": [
+    "As of 2026, the environmental fee is PHP 300 for foreign visitors and PHP 150 for Filipinos. You pay it once for each stay.",
+    "As of 2026, the terminal fee is PHP 150 for each person.",
+    "The boat ticket went from PHP 50 to PHP 60 on 16 April 2026, because of the fuel price. The boat owners called it temporary. Some 2026 pages still show PHP 50."
+   ],
+   "sources": [
+    {
+     "title": "How to get to Boracay 2026 (Philippines Transport)",
+     "url": "https://philippinestransport.com/boracay/"
+    },
+    {
+     "title": "Boracay boat fares rise as fuel costs bite (Daily Guardian)",
+     "url": "https://www.dailyguardian.com.ph/blog/boracay-boat-fares-rise-as-fuel-costs-bite"
+    },
+    {
+     "title": "Boracay iPass (Aklan and Malay governments)",
+     "url": "https://www.boracayipass.ph/"
+    },
+    {
+     "title": "Boracay entry rules, fees and beach guide (Meridian)",
+     "url": "https://meridianexplorer.com/read/boracay-island-guide"
+    }
+   ],
+   "photo": {
+    "file": "Ferry from Caticlan to Boracay (52260887734).jpg",
+    "by": "Dinesh Valke",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ferry_from_Caticlan_to_Boracay_(52260887734).jpg",
+    "width": 4032
+   }
+  },
+  {
+   "id": "caticlan-airport",
+   "name": "Caticlan Airport",
+   "local": "Godofredo P. Ramos Airport, MPH",
+   "lon": 121.95953,
+   "lat": 11.92632,
+   "coordFrom": "OpenStreetMap, centre of the airport area",
+   "category": "ports",
+   "rank": 22,
+   "hook": "The nearest airport to Boracay, only minutes by road from the boat.",
+   "stat": "About 2 km from the jetty port",
+   "about": "This is the airport to choose for a short trip to the island. Its runway is 1,800 m long. Departures and arrivals use two different buildings. A new, larger terminal is under construction, and the plan is to finish it in 2027. The other airport, Kalibo, is about 1.5 to 2 hours away by road.",
+   "facts": [
+    {
+     "label": "Code",
+     "value": "MPH"
+    },
+    {
+     "label": "Runway",
+     "value": "1,800 m"
+    },
+    {
+     "label": "Passengers",
+     "value": "About 3.29 million in 2023"
+    },
+    {
+     "label": "New terminal",
+     "value": "Planned for 2027"
+    }
+   ],
+   "visit": [
+    "Take a van or an e-trike to the jetty port. The trip is about 10 minutes.",
+    "Boats stop in bad weather. Leave much time between the boat and your flight."
+   ],
+   "rules": [
+    "International flights here ended in 2026. (Wikipedia, version of 7 December 2026) Kalibo is the other airport to check."
+   ],
+   "sources": [
+    {
+     "title": "Godofredo P. Ramos Airport (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Godofredo_P._Ramos_Airport"
+    },
+    {
+     "title": "Caticlan airport to get new passenger terminal by 2027 (GMA News)",
+     "url": "https://www.gmanetwork.com/news/topstories/regions/952623/caticlan-airport-to-get-world-class-passenger-terminal-by-2027/story"
+    },
+    {
+     "title": "Caticlan guide (My Boracay Guide)",
+     "url": "https://myboracayguide.com/info/caticlan"
+    },
+    {
+     "title": "Boracay travel guide 2026 (suroy.ph)",
+     "url": "https://suroy.ph/boracay-travel-guide/"
+    }
+   ],
+   "photo": {
+    "file": "Godofredo P. Ramos Airport (MPH - Caticlan, Malay, Aklan) 2022-06-25.jpg",
+    "by": "LMP 2001",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Godofredo_P._Ramos_Airport_(MPH_-_Caticlan,_Malay,_Aklan)_2022-06-25.jpg",
+    "width": 4000
+   }
+  },
+  {
+   "id": "tambisaan",
+   "name": "Tambisaan Beach and Port",
+   "local": "",
+   "lon": 121.94738,
+   "lat": 11.94923,
+   "coordFrom": "OpenStreetMap, node Tambisaan Jetty Port",
+   "category": "ports",
+   "rank": 23,
+   "hook": "The east-side landing for the windy months, with a small beach and a reef for snorkeling.",
+   "stat": "Used when the west wind is strong",
+   "about": "Tambisaan is on the southeast coast of Boracay. From about June to October, the southwest wind makes the sea rough at Cagban. Then the boats from the mainland land here. The small beach is also the start point for trips to Crocodile Island.",
+   "facts": [
+    {
+     "label": "Used",
+     "value": "About June to October"
+    },
+    {
+     "label": "Goes to",
+     "value": "Tabon port, mainland"
+    },
+    {
+     "label": "Beach fee",
+     "value": "None (2026 guide)"
+    }
+   ],
+   "visit": [
+    "An e-trike from the centre takes about 15 to 20 minutes.",
+    "Snorkelers see less when there is wind or swell."
+   ],
+   "rules": [
+    "Danger: many boats use this channel. Do not swim in the boat lane. (Guide page, checked August 2026)",
+    "On this route, the terminal fee is PHP 100 when you arrive and PHP 50 when you leave. (Transport page, 2026)",
+    "In 2026, the boats went back to Caticlan and Cagban on 12 September."
+   ],
+   "sources": [
+    {
+     "title": "Puka Beach Boracay and the Quieter Beaches (philippinestourism.org)",
+     "url": "https://www.philippinestourism.org/puka-beach-boracay/"
+    },
+    {
+     "title": "How to get to Boracay 2026 (Philippines Transport)",
+     "url": "https://philippinestransport.com/boracay/"
+    },
+    {
+     "title": "Caticlan to Boracay: fares and fees (My Boracay Guide)",
+     "url": "https://myboracayguide.com/info/how-to-get-from-caticlan-to-boracay-29"
+    },
+    {
+     "title": "Boracay (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Boracay"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "tabon-port",
+   "name": "Tabon Port",
+   "local": "",
+   "lon": 121.95464,
+   "lat": 11.93922,
+   "coordFrom": "OpenStreetMap, node Tabon Port",
+   "category": "ports",
+   "rank": 24,
+   "hook": "The mainland port for the windy months, when the sea at Caticlan is too rough.",
+   "stat": "Used about June to October",
+   "about": "Tabon is a small port on the mainland, northeast of Caticlan. Each year the boats move here during the southwest wind, called habagat. From Tabon, boats go to Tambisaan on the east side of Boracay. The move is normal, and it is not an emergency.",
+   "facts": [
+    {
+     "label": "Used",
+     "value": "About June to October"
+    },
+    {
+     "label": "Goes to",
+     "value": "Tambisaan, Boracay"
+    },
+    {
+     "label": "Run by",
+     "value": "Town of Malay (2018 report)"
+    }
+   ],
+   "visit": [
+    "Your driver or the port staff tell you which port is open that day.",
+    "Allow more time for the transfer in these months."
+   ],
+   "rules": [
+    "The Coast Guard can stop all boats when the weather is bad. (Transport page, updated December 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Transfer of Boracay ferry trips to Tabon normal (Philstar, 5 June 2018)",
+     "url": "https://philstar.com/nation/2018/06/05/1821808/transfer-boracay-ferry-trips-caticlan-tabon-normal-official-says"
+    },
+    {
+     "title": "Caticlan to Boracay: fares and fees (My Boracay Guide)",
+     "url": "https://myboracayguide.com/info/how-to-get-from-caticlan-to-boracay-29"
+    },
+    {
+     "title": "How to get to Boracay 2026 (Philippines Transport)",
+     "url": "https://philippinestransport.com/boracay/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "yapak-wall",
+   "name": "Yapak Wall",
+   "local": "Yapak 1 and 2",
+   "lon": 121.91,
+   "lat": 12.0,
+   "coordFrom": "DIVR dive site page, rounded to 2 decimals. Accurate only to about 1 km.",
+   "category": "lagoons",
+   "rank": 25,
+   "hook": "A deep wall in open water off the north tip. Only for divers with experience.",
+   "stat": "The wall starts at about 30 m",
+   "about": "Yapak is the most famous dive of Boracay. The wall starts at about 30 m and goes down past 60 m. Divers go down fast through moving water to reach it. They can see soft corals, large snappers and reef sharks.",
+   "facts": [
+    {
+     "label": "Top of the wall",
+     "value": "About 30 m"
+    },
+    {
+     "label": "Bottom",
+     "value": "About 60 to 65 m"
+    },
+    {
+     "label": "Level",
+     "value": "Experienced divers only"
+    }
+   ],
+   "visit": [
+    "Go only with a licensed dive centre.",
+    "New divers can do Angol Point or Laguna Reef instead."
+   ],
+   "rules": [
+    "Danger: strong current, rough surface and great depth. (Dive guides, read 28 December 2026)"
+   ],
+   "sources": [
+    {
+     "title": "Boracay dive sites (SSI MyDiveGuide)",
+     "url": "https://www.divessi.com/en/mydiveguide/divesite/103277"
+    },
+    {
+     "title": "Boracay dive sites (islandsphilippines.com)",
+     "url": "https://islandsphilippines.com/diving/boracay-dive-sites.php"
+    },
+    {
+     "title": "Boracay dive sites (PADI)",
+     "url": "https://www.padi.com/dive-sites/philippines/boracay"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "mangrove-boardwalk",
+   "name": "Lugutan Mangrove Boardwalk",
+   "local": "Lugutan Mangrove Park",
+   "lon": 121.93451,
+   "lat": 11.95639,
+   "coordFrom": "OpenStreetMap, node Mangrove Boardwalk",
+   "category": "views",
+   "rank": 26,
+   "hook": "A short walk on a wooden path between mangrove trees on the quiet east side.",
+   "stat": "A walk of about 15 minutes",
+   "about": "Lugutan is a small mangrove area on the east coast, south of Bulabog Beach. A wooden path goes through the trees above the shallow water. It is a good place to see birds and to be away from the crowd.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 1 hectare"
+    },
+    {
+     "label": "Entrance fee",
+     "value": "None"
+    },
+    {
+     "label": "Walk",
+     "value": "About 15 minutes"
+    }
+   ],
+   "visit": [
+    "Take an e-trike to the park, and write your name in the visitor book.",
+    "The path is open in all seasons."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Boracay tourist spots (The Poor Traveler)",
+     "url": "https://www.thepoortraveler.net/boracay-tourist-spots/"
+    },
+    {
+     "title": "Boracay mangrove walk (Rexby)",
+     "url": "https://www.rexby.com/ExploreToConnect/ttd/boracays-serene-mangrove-walk"
+    },
+    {
+     "title": "Boracay beaches guide (Boracay Compass)",
+     "url": "https://boracaycompass.com/beaches-guide/"
+    }
+   ],
+   "photo": null
+  }
+ ],
+ "notes": [
+  {
+   "text": "Fees in 2026: the environmental fee is PHP 300 for foreign visitors and PHP 150 for Filipinos. You pay it once for each stay. The terminal fee is PHP 150 when you enter and PHP 150 again when you leave.",
+   "source": {
+    "title": "How to get to Boracay 2026 (Philippines Transport)",
+    "url": "https://philippinestransport.com/boracay/"
+   }
+  },
+  {
+   "text": "The boat ticket went from PHP 50 to PHP 60 on 16 April 2026. The boat owners called the increase temporary. Some pages from December 2026 still show PHP 50. We could not confirm the price of today.",
+   "source": {
+    "title": "Boracay boat fares rise as fuel costs bite (Daily Guardian)",
+    "url": "https://www.dailyguardian.com.ph/blog/boracay-boat-fares-rise-as-fuel-costs-bite"
+   }
+  },
+  {
+   "text": "You can register and pay online with Boracay iPass. It is a project of the province of Aklan and the town of Malay. You get one QR code for the fees and the boat.",
+   "source": {
+    "title": "Boracay iPass (Aklan and Malay governments)",
+    "url": "https://www.boracayipass.ph/"
+   }
+  },
+  {
+   "text": "One guide says that tourists must register online before the port and have a booking at an accredited hotel. Another guide says that you can register at the port. (Checked August and November 2026)",
+   "source": {
+    "title": "Boracay entry rules, fees and beach guide (Meridian)",
+    "url": "https://meridianexplorer.com/read/boracay-island-guide"
+   }
+  },
+  {
+   "text": "From about June to October, boats can use Tabon (mainland) and Tambisaan (Boracay) instead of Caticlan and Cagban. In 2026 they went back to the usual ports on 12 September.",
+   "source": {
+    "title": "How to get to Boracay 2026 (Philippines Transport)",
+    "url": "https://philippinestransport.com/boracay/"
+   }
+  },
+  {
+   "text": "Seasons: amihan is about November to May, with a calm White Beach and wind at Bulabog. Habagat is about June to October, with rougher sea at White Beach and calm water at Bulabog.",
+   "source": {
+    "title": "Boracay entry rules, fees and beach guide (Meridian)",
+    "url": "https://meridianexplorer.com/read/boracay-island-guide"
+   }
+  },
+  {
+   "text": "Smoking and alcohol are not permitted on the beach. Eating on White Beach, single-use plastic from businesses, litter and pets on the beach are also not permitted. The town does not publish its rules online, so this list comes from news reports. (Checked October 2026)",
+   "source": {
+    "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+    "url": "https://boracay.biz/boracay-rules/"
+   }
+  },
+  {
+   "text": "Reported fines: alcohol on the beach PHP 500 to 2,500, smoking PHP 500 to 5,000. These numbers are from 2017 and 2015, and can be different now.",
+   "source": {
+    "title": "Boracay Rules for Visitors: Each Ban and Its Source (boracay.biz)",
+    "url": "https://boracay.biz/boracay-rules/"
+   }
+  },
+  {
+   "text": "The whole island is less than 10 km from Caticlan airport, so drone rules apply. Ask the aviation authority and the town before you fly a drone.",
+   "source": {
+    "title": "Boracay travel guide 2026 (suroy.ph)",
+    "url": "https://suroy.ph/boracay-travel-guide/"
+   }
+  },
+  {
+   "text": "Green algae often comes to White Beach in the dry months. People disagree about the cause. Some say that it is natural, and others say that it shows waste water in the sea. (February 2025)",
+   "source": {
+    "title": "Is algae presence in Boracay natural or not? (Manila Bulletin, February 2025)",
+    "url": "https://mb.com.ph/2025/2/25/is-algae-presence-in-boracay-natural-or-not"
+   }
+  },
+  {
+   "text": "A bridge from Caticlan to Boracay is planned, but it is not built. The public works department gave San Miguel the project in March 2026. On 29 May 2026 the company said that it will not build without local support.",
+   "source": {
+    "title": "San Miguel is backing off the Boracay bridge (Manila Bulletin, 29 May 2026)",
+    "url": "https://mb.com.ph/2026/05/29/78-billion-boracay-bridge-isnt-dead-but-san-miguel-is-backing-off"
+   }
+  },
+  {
+   "text": "All 17 mayors of Aklan asked the government on 30 April 2026 to think again about the bridge.",
+   "source": {
+    "title": "Boracay bridge contract advances (Daily Guardian, 7 May 2026)",
+    "url": "https://www.dailyguardian.com.ph/blog/boracay-bridge-contract-advances-despite-growing-aklan-opposition"
+   }
+  },
+  {
+   "text": "The first hotel with a casino on Boracay opened in Yapak on 16 September 2026.",
+   "source": {
+    "title": "Boracay's first hotel casino opens (GMA News, 18 September 2026)",
+    "url": "https://www.gmanetwork.com/news/money/companies/1002801/boracay-s-first-hotel-casino-opens/story/"
+   }
+  },
+  {
+   "text": "E-trikes are the main public transport. There were about 538 in August 2026. Prices are not always shown, so agree on the price first.",
+   "source": {
+    "title": "What Boracay's e-trikes get right (Our Habitat, 6 August 2026)",
+    "url": "https://ourhabitatblog.wordpress.com/2026/08/06/what-boracays-e-trikes-get-right-and-fall-short/"
+   }
+  },
+  {
+   "text": "Boracay was famous for flying foxes, which are very large fruit bats. There were about 15,000 in 1988, but a count in March 2020 found only about 30. The Bat Cave in Yapak is not on this map, because OpenStreetMap marks it as closed to the public.",
+   "source": {
+    "title": "Boracay flying foxes are going, going, gone (Mongabay, April 2020)",
+    "url": "https://news.mongabay.com/2020/04/in-the-philippines-boracay-flying-foxes-are-going-going-gone/"
+   }
+  },
+  {
+   "text": "Not confirmed: which parts of Mount Luho are open. Also not confirmed: if the Bat Cave is officially closed, and who can use Punta Bunga and Banyugan.",
+   "source": {
+    "title": "Mount Luho viewpoint guide (Philippines Compass)",
+    "url": "https://www.philippinescompass.com/mount-luho-boracay-viewpoint-guide-practical-tips/"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1439 @@
+{
+ "items": [
+  {
+   "id": "malinta-tunnel",
+   "name": "Malinta Tunnel",
+   "local": "",
+   "lon": 120.58965,
+   "lat": 14.38758,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84), west entrance",
+   "category": "history",
+   "rank": 1,
+   "hook": "A bombproof tunnel through a hill. It held a hospital, a headquarters and a government in the war.",
+   "stat": "About 250 m long, 24 side tunnels",
+   "about": "The US Army cut this tunnel through Malinta Hill between the two world wars. In the siege of 1942 it held a hospital with 1,000 beds and the headquarters of General Douglas MacArthur. On 30 December 1941, Manuel L. Quezon and Sergio Osmeña took their oaths for a second term near the west entrance. In February 1945, Japanese soldiers in the tunnel set off explosives. Some side tunnels fell in, and nobody has dug them out.",
+   "facts": [
+    {
+     "label": "Main tunnel",
+     "value": "About 250 m long and 7 m wide"
+    },
+    {
+     "label": "Side tunnels",
+     "value": "13 on the north side, 11 on the south side"
+    },
+    {
+     "label": "Hospital",
+     "value": "1,000 beds"
+    },
+    {
+     "label": "Built",
+     "value": "1922 to 1932 on the marker. Wikipedia also gives 1932 to 1934."
+    }
+   ],
+   "visit": [
+    "Tour buses stop at the tunnel. Ask your tour operator before you book if you can go inside.",
+    "The west entrance faces Bottomside, near the docks.",
+    "Wikipedia says that the statues of the old show are there, but the lights and sound do not work."
+   ],
+   "rules": [
+    "As of 2 January 2026, one visitor reported that tours did not go into the tunnel. Some tour pages still list it."
+   ],
+   "sources": [
+    {
+     "title": "Malinta Tunnel (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Malinta_Tunnel"
+    },
+    {
+     "title": "Malinta Tunnel historical marker (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=63648"
+    },
+    {
+     "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/corregidor-2026/"
+    },
+    {
+     "title": "Corregidor (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "pacific-war-memorial",
+   "name": "Pacific War Memorial",
+   "local": "Eternal Flame of Freedom",
+   "lon": 120.57805,
+   "lat": 14.38063,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84), point of the Eternal Flame sculpture. The dome is a short walk to the west.",
+   "category": "history",
+   "rank": 2,
+   "hook": "A dome open to the sky and a steel flame above Manila Bay, for those who fought in the Pacific.",
+   "stat": "Dedicated on 22 June 1968",
+   "about": "The United States paid for this memorial to the Filipino and American forces of the Pacific war. A round opening in the dome lets daylight fall into the room with the altar. Marble tablets along a walk name the main battles. The walk ends at the Eternal Flame of Freedom, a sculpture by Aristides Demetrios. Guides say that the sun lights the altar in early May, but some visitors did not see this.",
+   "facts": [
+    {
+     "label": "Building work started",
+     "value": "6 May 1967"
+    },
+    {
+     "label": "Dedicated",
+     "value": "22 June 1968, by President Ferdinand E. Marcos"
+    },
+    {
+     "label": "Architects",
+     "value": "Naramore, Bain, Brady and Johanson, Seattle"
+    },
+    {
+     "label": "Eternal Flame",
+     "value": "12 m high"
+    }
+   ],
+   "visit": [
+    "The memorial is on Topside, near Cine Corregidor and the Mile-Long Barracks.",
+    "Tour buses stop here.",
+    "A small war museum is beside the dome."
+   ],
+   "rules": [
+    "As of 2 January 2026, the museum roof leaked and some war panels were in bad condition (visitor report)."
+   ],
+   "sources": [
+    {
+     "title": "Pacific War Memorial study, Journal of American Studies (Cambridge)",
+     "url": "https://www.cambridge.org/core/product/5AC4046743490E5B6FD4199C1D96ADDE/core-reader"
+    },
+    {
+     "title": "Corregidor (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor"
+    },
+    {
+     "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/corregidor-2026/"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "battery-way",
+   "name": "Battery Way",
+   "local": "",
+   "lon": 120.57257,
+   "lat": 14.38348,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 3,
+   "hook": "Four large mortars in one pit. One of them fired almost until the island fell in May 1942.",
+   "stat": "Four 12-inch mortars",
+   "about": "The US Army built Battery Way to drop heavy shells on the decks of ships. The mortars were old and out of use when the war started. Soldiers repaired three of them, and they fired at Japanese positions on Bataan from 28 April 1942. When the Japanese forces landed on the night of 5 May, only one mortar could still fire. The battery has the name of Lieutenant Henry N. Way.",
+   "facts": [
+    {
+     "label": "Guns",
+     "value": "Four 12-inch (305 mm) mortars, model 1890"
+    },
+    {
+     "label": "Built",
+     "value": "1908 to 1914 (sources give different years)"
+    },
+    {
+     "label": "First shots of the war",
+     "value": "28 April 1942"
+    },
+    {
+     "label": "Range",
+     "value": "14,610 yards (about 13 km)"
+    }
+   ],
+   "visit": [
+    "It is on Topside. Guided tours of the island list it as a stop.",
+    "The mortars are still in the pit.",
+    "The pit has little shade. Bring water and a hat."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Battery Way (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Battery_Way"
+    },
+    {
+     "title": "Fort Mills (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Fort_Mills"
+    },
+    {
+     "title": "Return to the Rock, 19 January 2020 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2020/01/19/return-to-the-rock/"
+    },
+    {
+     "title": "Corregidor Island Tour 2026 guide (joanathx.com)",
+     "url": "https://joanathx.com/corregidor-island/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "mile-long-barracks",
+   "name": "Mile-Long Barracks",
+   "local": "Topside Barracks",
+   "lon": 120.57415,
+   "lat": 14.38158,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84), middle of the east and west ends",
+   "category": "history",
+   "rank": 4,
+   "hook": "The long shell of a three-floor barracks, open to the sky since the bombs of the war.",
+   "stat": "1,520 feet (463 m) long",
+   "about": "This concrete building was the main barracks of Fort Mills. It is less than one third of a mile long, in spite of its name. One story says that a walk along all its floors comes to a mile. People often call it the longest military barracks in the world, but we found no proof. The war left only the frame.",
+   "facts": [
+    {
+     "label": "Length",
+     "value": "1,520 feet (463 m)"
+    },
+    {
+     "label": "Floors",
+     "value": "3"
+    },
+    {
+     "label": "People",
+     "value": "8,000 men, as BusinessMirror reports"
+    },
+    {
+     "label": "Other use",
+     "value": "Headquarters of General MacArthur"
+    }
+   ],
+   "visit": [
+    "It is on Topside, beside the parade ground and near the Pacific War Memorial.",
+    "Tour buses stop here.",
+    "Look at the ruin from the road and the lawn. The concrete is old and broken."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Mile-Long Barracks in Corregidor Island, 2017 (Philippine Primer)",
+     "url": "https://primer.com.ph/travel/2017/05/28/ruins-of-mile-long-mile-long-barracks-in-corregidor-island"
+    },
+    {
+     "title": "Return to the Rock, 19 January 2020 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2020/01/19/return-to-the-rock/"
+    },
+    {
+     "title": "Corregidor Island Reopens, 22 November 2025 (beautyofthephilippines.com)",
+     "url": "https://www.beautyofthephilippines.com/corregidor-island-reopens/"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "battery-hearn",
+   "name": "Battery Hearn",
+   "local": "Smith No. 2",
+   "lon": 120.56892,
+   "lat": 14.38252,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 5,
+   "hook": "One very long gun with no wall around it. It could turn to fire in all directions.",
+   "stat": "One 12-inch gun, ready in 1921",
+   "about": "Battery Hearn had one of the two guns with the longest range on Corregidor. It pointed at the South China Sea, but the sea attack that it waited for did not come. Its first name was Smith No. 2. The Army changed the name in 1937 to honor Brigadier General Clint C. Hearn. In February 1945 there was hard night fighting near this battery.",
+   "facts": [
+    {
+     "label": "Gun",
+     "value": "One 12-inch (305 mm) gun, model 1895"
+    },
+    {
+     "label": "Built",
+     "value": "September 1918 to June 1921"
+    },
+    {
+     "label": "Cost",
+     "value": "148,105 US dollars, with the magazine"
+    },
+    {
+     "label": "Range",
+     "value": "About 29,000 yards (27 km)"
+    }
+   ],
+   "visit": [
+    "It is on the west side of Topside. Tour buses stop here.",
+    "Look at the full length of the gun. It is the most open of the batteries.",
+    "There is no shade. It is hot at midday."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Battery Hearn (corregidor.org)",
+     "url": "https://corregidor.org/ca/btty_hearn/hearn.htm"
+    },
+    {
+     "title": "Fort Mills (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Fort_Mills"
+    },
+    {
+     "title": "Corregidor (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor"
+    },
+    {
+     "title": "Corregidor Island Reopens, 22 November 2025 (beautyofthephilippines.com)",
+     "url": "https://www.beautyofthephilippines.com/corregidor-island-reopens/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "lorcha-dock",
+   "name": "Lorcha Dock and MacArthur Statue",
+   "local": "North Dock",
+   "lon": 120.58738,
+   "lat": 14.38888,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84), end of Lorcha Dock",
+   "category": "history",
+   "rank": 6,
+   "hook": "The dock of 'I shall return'. General MacArthur left the island by torpedo boat on 11 March 1942.",
+   "stat": "He left on 11 March 1942 at 7:45 PM",
+   "about": "On 11 March 1942, General MacArthur, his wife and his son left in the torpedo boat PT-41. They reached Mindanao on 13 March and Australia on 17 March. He said 'I shall return' at Terowie, South Australia, on 20 March 1942. A bronze statue of him stands here. Sources disagree about the dock: BusinessMirror says Lorcha Dock, Wikipedia says North Dock.",
+   "facts": [
+    {
+     "label": "Date",
+     "value": "11 March 1942"
+    },
+    {
+     "label": "Boat",
+     "value": "PT-41, with John D. Bulkeley"
+    },
+    {
+     "label": "Reached Mindanao",
+     "value": "13 March 1942"
+    },
+    {
+     "label": "Returned to the island",
+     "value": "2 March 1945"
+    }
+   ],
+   "visit": [
+    "It is at Bottomside, near the tunnel.",
+    "A port guide says that visitors land at North Dock. It is an open concrete pier with no shade.",
+    "The statue is a few steps inland."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Douglas MacArthur's escape from the Philippines (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/I_shall_return"
+    },
+    {
+     "title": "Return to the Rock, 19 January 2020 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2020/01/19/return-to-the-rock/"
+    },
+    {
+     "title": "Triumph in the Philippines, chapter 18 (US Army history, HyperWar)",
+     "url": "https://ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-18.html"
+    },
+    {
+     "title": "Corregidor Island port guide (cruisealert.com)",
+     "url": "https://www.cruisealert.com/content/port-guide/corregidor-island-philippines"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "corregidor-lighthouse",
+   "name": "Corregidor Lighthouse",
+   "local": "Spanish Lighthouse",
+   "lon": 120.57693,
+   "lat": 14.37927,
+   "coordFrom": "HMDB marker at the lighthouse. Wikipedia gives a point about 90 m to the north.",
+   "category": "views",
+   "rank": 7,
+   "hook": "A light since 1853, near the top of the island, with a view of Manila Bay and the open sea.",
+   "stat": "The light is 193 m above the sea",
+   "about": "Spain put a light here to guide ships into Manila Bay. It started on 1 February 1853 with a lens from Paris. The keepers put the light out on 8 December 1941, the day of the Japanese invasion. The war destroyed the tower. A new tower went up in the 1950s with some of the old stones.",
+   "facts": [
+    {
+     "label": "First light",
+     "value": "1 February 1853"
+    },
+    {
+     "label": "Tower today",
+     "value": "About 15 m high"
+    },
+    {
+     "label": "Signal",
+     "value": "Three flashes every 20 seconds"
+    },
+    {
+     "label": "Power",
+     "value": "Sun, under the Philippine Coast Guard"
+    }
+   ],
+   "visit": [
+    "It is on Topside, a short distance from the Pacific War Memorial.",
+    "The view covers Manila Bay and the West Philippine Sea.",
+    "About 60 steps go up. Ask your guide if the tower is open that day."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Corregidor Light (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor_Light"
+    },
+    {
+     "title": "Corregidor Lighthouse historical marker (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=64518"
+    },
+    {
+     "title": "Return to the Rock, 19 January 2020 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2020/01/19/return-to-the-rock/"
+    },
+    {
+     "title": "Rediscovering Corregidor, the brave little island (VERA Files)",
+     "url": "https://verafiles.org/articles/rediscovering-corregidor-the-brave-little-island"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "topside-parade-ground",
+   "name": "Topside Parade Ground",
+   "local": "Rock Force Memorial",
+   "lon": 120.5749,
+   "lat": 14.38058,
+   "coordFrom": "HMDB coordinates of the 503rd 'Rock Force' Memorial at the parade ground",
+   "category": "history",
+   "rank": 8,
+   "hook": "A small lawn where US parachute troops landed on 16 February 1945, in strong wind and under fire.",
+   "stat": "First landing: 16 February 1945, 8:33 AM",
+   "about": "The parade ground was one of two very small landing areas on Topside. The other was the golf course. The first men of the 503rd Parachute Regimental Combat Team came down at 8:33 AM on 16 February 1945. About 2,050 men jumped that day, and about 280 of them were killed or hurt in the jump. On 2 March 1945, General MacArthur came back for the flag raising beside the old flagpole.",
+   "facts": [
+    {
+     "label": "Parade ground",
+     "value": "325 by 250 yards (297 by 229 m)"
+    },
+    {
+     "label": "Jump",
+     "value": "About 2,050 men on 16 February 1945"
+    },
+    {
+     "label": "US losses to 2 March",
+     "value": "1,005 killed, hurt or missing. 210 of them were killed."
+    },
+    {
+     "label": "Japanese losses",
+     "value": "About 4,500 killed, in the US Army history"
+    }
+   ],
+   "visit": [
+    "It is in front of the Mile-Long Barracks.",
+    "The Rock Force memorial, dedicated on 16 February 1979, names the Americans who died here.",
+    "Stand here first. You can see how small the landing area was."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Triumph in the Philippines, chapter 18 (US Army history, HyperWar)",
+     "url": "https://ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-18.html"
+    },
+    {
+     "title": "503rd Airborne, The Rock Force, Memorial (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=66173"
+    },
+    {
+     "title": "The retaking of Corregidor Island (US Air Force, Dyess Air Force Base)",
+     "url": "https://www.dyess.af.mil/News/Article/1760471/the-retaking-of-corregidor-island/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "filipino-heroes-memorial",
+   "name": "Filipino Heroes Memorial",
+   "local": "",
+   "lon": 120.59955,
+   "lat": 14.38927,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 9,
+   "hook": "Murals in a quiet park tell of Filipino battles from the 1400s to modern times.",
+   "stat": "14 murals in a 6,000 square meter park",
+   "about": "This memorial is on the narrow tail of the island. Francisco Mañosa designed it. Manuel Casas made the murals and the statue of a guerrilla fighter. President Fidel V. Ramos opened it on 28 August 1992. It puts the war years into the longer history of the Filipino people.",
+   "facts": [
+    {
+     "label": "Opened",
+     "value": "28 August 1992"
+    },
+    {
+     "label": "Area",
+     "value": "6,000 square meters"
+    },
+    {
+     "label": "Murals",
+     "value": "14"
+    },
+    {
+     "label": "Designer",
+     "value": "Francisco Mañosa"
+    }
+   ],
+   "visit": [
+    "It is on Tailside, east of Malinta Hill.",
+    "Tour buses stop here.",
+    "Walk along the murals in order of time."
+   ],
+   "rules": [
+    "As of 2 January 2026, rough weather had damaged the roof of the museum and the restrooms (visitor report)."
+   ],
+   "sources": [
+    {
+     "title": "Corregidor (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor"
+    },
+    {
+     "title": "Return to the Rock, 19 January 2020 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2020/01/19/return-to-the-rock/"
+    },
+    {
+     "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/corregidor-2026/"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "battery-geary",
+   "name": "Battery Geary",
+   "local": "",
+   "lon": 120.57783,
+   "lat": 14.37673,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 10,
+   "hook": "A mortar battery that exploded on 2 May 1942. The explosion left a large crater.",
+   "stat": "Eight 12-inch mortars",
+   "about": "Battery Geary fired at Japanese troops on Bataan in January and April 1942. On 2 May 1942 at 4:27 PM, a 240 mm shell went into its center magazine. About 40 tons of explosives blew up. The explosion threw one barrel of 10 tons about 150 yards. Many of the men lived because Captain Davis had put them in a safer magazine.",
+   "facts": [
+    {
+     "label": "Built",
+     "value": "1907 to 1911"
+    },
+    {
+     "label": "Guns",
+     "value": "Eight 12-inch (305 mm) mortars in two pits"
+    },
+    {
+     "label": "Destroyed",
+     "value": "2 May 1942, 4:27 PM"
+    },
+    {
+     "label": "Deaths on 2 May",
+     "value": "Sources disagree: 8 on corregidor.org, 27 on Wikipedia"
+    }
+   ],
+   "visit": [
+    "It is in a low area on the south side of Topside.",
+    "Tour buses stop here.",
+    "People died in this place. Do not climb on the ruins."
+   ],
+   "rules": [
+    "As of 2 January 2026, a fallen tree blocked the path from Battery Geary to Battery Crockett. Visitors walked around it."
+   ],
+   "sources": [
+    {
+     "title": "Battery Geary (corregidor.org)",
+     "url": "https://corregidor.org/ca/btty_geary/geary.htm"
+    },
+    {
+     "title": "Corregidor (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor"
+    },
+    {
+     "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/corregidor-2026/"
+    },
+    {
+     "title": "Corregidor Island Reopens, 22 November 2025 (beautyofthephilippines.com)",
+     "url": "https://www.beautyofthephilippines.com/corregidor-island-reopens/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "battery-crockett",
+   "name": "Battery Crockett",
+   "local": "",
+   "lon": 120.57898,
+   "lat": 14.37567,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 11,
+   "hook": "Two large guns that went down behind a wall after each shot, so ships could not see them.",
+   "stat": "Two 12-inch disappearing guns",
+   "about": "Battery Crockett looks south over the channel to Caballo Island. Its guns rose to fire and then dropped behind the wall. The battery did not fight because the Japanese guns on Bataan were out of its reach. Shells from Bataan hit it on 24 April 1942 and destroyed the carriage of gun No. 1. It has the name of Lieutenant Allen T. Crockett, who died in the Philippines in 1901.",
+   "facts": [
+    {
+     "label": "Guns",
+     "value": "Two 12-inch (305 mm) guns, model 1895"
+    },
+    {
+     "label": "Built",
+     "value": "1907 to 1911"
+    },
+    {
+     "label": "Range",
+     "value": "17,000 yards (15.5 km)"
+    },
+    {
+     "label": "Hit",
+     "value": "24 April 1942"
+    }
+   ],
+   "visit": [
+    "It is on the south side of Topside, near Battery Geary.",
+    "It faces the South Channel and Caballo Island."
+   ],
+   "rules": [
+    "As of 2 January 2026, a fallen tree blocked the path from Battery Geary to Battery Crockett. Visitors walked around it."
+   ],
+   "sources": [
+    {
+     "title": "Battery Crockett (corregidor.org)",
+     "url": "https://corregidor.org/btty_histories/control/crockett_text.htm"
+    },
+    {
+     "title": "Ten things you may not know about Corregidor, 2015 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2015/05/10/ten-things-you-may-not-know-about-corregidor"
+    },
+    {
+     "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/corregidor-2026/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "wainwright-memorial",
+   "name": "Wainwright Memorial",
+   "local": "The surrender of 6 May 1942",
+   "lon": 120.58843,
+   "lat": 14.38633,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 12,
+   "hook": "A memorial to General Wainwright, who surrendered the island on 6 May 1942.",
+   "stat": "White flag at noon, 6 May 1942",
+   "about": "Japanese troops landed late on 5 May 1942. The next morning, General Jonathan M. Wainwright sent his surrender offer by radio. A white flag went up at noon on 6 May. In the afternoon he met General Homma at Cabcaben on Bataan, but they made no agreement. He signed the surrender around midnight, in the ruined market of Barrio San Jose, near this memorial.",
+   "facts": [
+    {
+     "label": "Offer by radio",
+     "value": "6 May 1942, 10:30 AM"
+    },
+    {
+     "label": "White flag",
+     "value": "Noon"
+    },
+    {
+     "label": "Signed",
+     "value": "Around midnight, 6 May 1942"
+    },
+    {
+     "label": "Memorial",
+     "value": "Dedicated in 1999"
+    }
+   ],
+   "visit": [
+    "It is at Bottomside, on the south side of the low neck of the island.",
+    "Its four sides show the text of his Medal of Honor and some of his words."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "The Fall of the Philippines, chapter 32 (US Army history, HyperWar)",
+     "url": "https://ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-32.html"
+    },
+    {
+     "title": "General Jonathan M. Wainwright Memorial (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=63575"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "japanese-garden-of-peace",
+   "name": "Japanese Garden of Peace",
+   "local": "",
+   "lon": 120.59992,
+   "lat": 14.38753,
+   "coordFrom": "HMDB coordinates of the 'For the Repose of Souls' marker in the garden",
+   "category": "history",
+   "rank": 13,
+   "hook": "A quiet garden for the Japanese soldiers who died here, and for all who died on the island.",
+   "stat": "One memorial stone is from 1991",
+   "about": "This garden on the tail of the island is a place of prayer for the Japanese dead. It has shrines, memorial stones, a small hall with photos and some Japanese guns. A stone from 1991 honors the Filipino, American and Japanese soldiers who died in the landing of May 1942. A second stone names 4,500 Japanese defenders and also honors the dead of all sides.",
+   "facts": [
+    {
+     "label": "For",
+     "value": "Japanese soldiers who died on Corregidor"
+    },
+    {
+     "label": "Stone of 1991",
+     "value": "By the comrades of the 61st Infantry Regiment, Wakayama"
+    },
+    {
+     "label": "Also here",
+     "value": "Shrines, a photo hall and guns"
+    }
+   ],
+   "visit": [
+    "It is on Tailside, near the Filipino Heroes Memorial.",
+    "Tour buses stop here.",
+    "This is a place of prayer. Speak quietly."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Corregidor (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor"
+    },
+    {
+     "title": "For the Repose of Souls, Japanese memorial garden (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=64111"
+    },
+    {
+     "title": "Tribute to the Brave Heroes (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=64039"
+    },
+    {
+     "title": "Corregidor Island Reopens, 22 November 2025 (beautyofthephilippines.com)",
+     "url": "https://www.beautyofthephilippines.com/corregidor-island-reopens/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "battery-grubbs",
+   "name": "Battery Grubbs",
+   "local": "",
+   "lon": 120.56752,
+   "lat": 14.38465,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "views",
+   "rank": 14,
+   "hook": "Two guns on a hill that looks to Bataan. It was the usual place for the sunset.",
+   "stat": "Two 10-inch disappearing guns",
+   "about": "Battery Grubbs looks northwest to the North Channel and Bataan. It had no crew when the war started. Men of the 91st Coast Artillery brought one gun into use in April 1942. Bombs and shells ended its work later that month. When visitors could still stay overnight, tours came here for the sunset.",
+   "facts": [
+    {
+     "label": "Guns",
+     "value": "Two 10-inch (254 mm) guns, model 1895"
+    },
+    {
+     "label": "Handed over",
+     "value": "2 February 1911"
+    },
+    {
+     "label": "Lost",
+     "value": "April 1942"
+    },
+    {
+     "label": "View",
+     "value": "Bataan and the North Channel"
+    }
+   ],
+   "visit": [
+    "It is in the west of Topside. A 2026 tour guide lists it as a stop.",
+    "Day tours leave in the afternoon, so do not expect to see the sunset."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Battery Grubbs (corregidor.org)",
+     "url": "https://corregidor.org/ca/btty_grubbs/grubbs.htm"
+    },
+    {
+     "title": "Travel Guide: Corregidor, July 2015 (traveling-up.com)",
+     "url": "https://www.traveling-up.com/travel-guide-corregidor/"
+    },
+    {
+     "title": "Corregidor Island Tour 2026 guide (joanathx.com)",
+     "url": "https://joanathx.com/corregidor-island/"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "cine-corregidor",
+   "name": "Cine Corregidor",
+   "local": "",
+   "lon": 120.57543,
+   "lat": 14.381,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 15,
+   "hook": "The walls of the army cinema. People say that its last film was 'Gone with the Wind'.",
+   "stat": "Steel frame of 2012 holds the walls",
+   "about": "This was the film theater of Fort Mills before the war. Bombs destroyed the inside in 1942. Only the front and the high walls stand, with no roof. Part of the south wall fell before 1997. In 2012, the government paid for a steel frame that holds up the walls.",
+   "facts": [
+    {
+     "label": "Built",
+     "value": "Before the war, in concrete"
+    },
+    {
+     "label": "Destroyed",
+     "value": "1942"
+    },
+    {
+     "label": "Steel frame",
+     "value": "2012, 25 million pesos"
+    },
+    {
+     "label": "Now",
+     "value": "An empty shell with no roof"
+    }
+   ],
+   "visit": [
+    "It is beside the entrance of the Pacific War Memorial.",
+    "Look from outside. Do not lean on the walls."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "U.S. Army Cinema, Corregidor (Cinema Treasures)",
+     "url": "https://cinematreasures.org/theaters/41634"
+    },
+    {
+     "title": "Corregidor Cine and Movie Theatres (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/?p=10194"
+    },
+    {
+     "title": "Return to the Rock, 19 January 2020 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2020/01/19/return-to-the-rock/"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "barrio-san-jose",
+   "name": "Barrio San Jose and Its Chapel",
+   "local": "San Jose Chapel",
+   "lon": 120.58733,
+   "lat": 14.38767,
+   "coordFrom": "HMDB coordinates of the Corregidor marker at Bottomside. The chapel is near here. We found no exact point for it.",
+   "category": "history",
+   "rank": 16,
+   "hook": "The largest village of old Corregidor was here. A small chapel keeps its name.",
+   "stat": "Largest of five villages on the island",
+   "about": "Before the war, Barrio San Jose stood between South Beach and Malinta Hill. It was the largest of the five villages on the island. The war left it in ruins. The document of surrender was signed in its ruined market on 6 May 1942. A small concrete chapel among trees now stands in place of an old wooden one.",
+   "facts": [
+    {
+     "label": "Place",
+     "value": "Bottomside, between the north and south docks"
+    },
+    {
+     "label": "Chapel",
+     "value": "Concrete, in place of a wooden one"
+    },
+    {
+     "label": "In the war",
+     "value": "Soldiers used the chapel"
+    }
+   ],
+   "visit": [
+    "The chapel was not a normal tour stop in 2010. Ask your guide.",
+    "The island marker near the docks tells the full history in a few lines."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Barrio San Jose (corregidor.org)",
+     "url": "https://corregidor.org/archive/QM%20Building%20Audit/htm/pca_02_08.htm"
+    },
+    {
+     "title": "Corregidor's San Jose Chapel, 15 November 2010 (lakadpilipinas.com)",
+     "url": "https://www.lakadpilipinas.com/2010/11/corregidor-san-jose-chapel.html"
+    },
+    {
+     "title": "The Fall of the Philippines, chapter 32 (US Army history, HyperWar)",
+     "url": "https://ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-32.html"
+    },
+    {
+     "title": "Corregidor historical marker (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=63652"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "fort-mills-hospital",
+   "name": "Fort Mills Hospital Ruins",
+   "local": "",
+   "lon": 120.57527,
+   "lat": 14.38408,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 17,
+   "hook": "The roofless shell of the army hospital. Its patients moved to the Malinta Tunnel in the war.",
+   "stat": "Built in 1912",
+   "about": "This was the peacetime hospital of Fort Mills. A travel writer reports that it has the shape of a cross, a sign of protection in war. The army moved out when the war came. Bombs left a shell of concrete. In the 1960s, recruits from Sulu and Tawi-Tawi trained here, and some of their names are on the walls.",
+   "facts": [
+    {
+     "label": "Built",
+     "value": "1912"
+    },
+    {
+     "label": "Shape",
+     "value": "A cross"
+    },
+    {
+     "label": "In the war",
+     "value": "Empty. The hospital moved to the Malinta Tunnel."
+    }
+   ],
+   "visit": [
+    "It is on the north side of the island, near the Middleside Barracks.",
+    "Look from the road. The floors are weak and can break."
+   ],
+   "rules": [
+    "As of 2 January 2026, plants and mud on the hospital road made access difficult (visitor report)."
+   ],
+   "sources": [
+    {
+     "title": "The Corregidor hospital ruin (langyaw.com)",
+     "url": "https://langyaw.com/?p=14272"
+    },
+    {
+     "title": "Fort Mills Post Hospital (corregidor.org)",
+     "url": "https://corregidor.org/archive/heritage_collection/htm/hbn_01_05.htm"
+    },
+    {
+     "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/corregidor-2026/"
+    },
+    {
+     "title": "Malinta Tunnel historical marker (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=63648"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "middleside-barracks",
+   "name": "Middleside Barracks",
+   "local": "",
+   "lon": 120.57605,
+   "lat": 14.38642,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84), point 'Middleside Barracks North'",
+   "category": "history",
+   "rank": 18,
+   "hook": "Two broken barracks in the trees. Faded unit letters are still on one wall.",
+   "stat": "Built in 1915",
+   "about": "These two concrete barracks held the 60th and the 91st Coast Artillery. The 91st was a regiment of Philippine Scouts, Filipino soldiers in the US Army. Bombs destroyed the buildings on 29 December 1941. The letters 'Battery D 91st CA (PS)' are still on one wall.",
+   "facts": [
+    {
+     "label": "Built",
+     "value": "1915"
+    },
+    {
+     "label": "Units",
+     "value": "60th and 91st Coast Artillery"
+    },
+    {
+     "label": "Bombed",
+     "value": "29 December 1941"
+    },
+    {
+     "label": "Floors",
+     "value": "3"
+    }
+   ],
+   "visit": [
+    "You see it from the road between Bottomside and Topside.",
+    "Stay outside. The top floor is dangerous."
+   ],
+   "rules": [
+    "As of 2 January 2026, plants covered part of the ruins again (visitor report)."
+   ],
+   "sources": [
+    {
+     "title": "Middleside Barracks, ex Fort Mills (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/?p=12176"
+    },
+    {
+     "title": "Corregidor, Middleside Barracks (TracesOfWar)",
+     "url": "https://tracesofwar.com/sights/137351/Corregidor---Middleside-Barracks.htm"
+    },
+    {
+     "title": "Return to the Rock, 19 January 2020 (BusinessMirror)",
+     "url": "https://businessmirror.com.ph/2020/01/19/return-to-the-rock/"
+    },
+    {
+     "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+     "url": "https://philippine-sailor.net/corregidor-2026/"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "angels-memorial",
+   "name": "Nurses Memorial",
+   "local": "To the Angels",
+   "lon": 120.58047,
+   "lat": 14.38278,
+   "coordFrom": "HMDB marker coordinates",
+   "category": "history",
+   "rank": 19,
+   "hook": "A memorial to the nurses of Bataan and Corregidor, who worked through bombs and hunger.",
+   "stat": "Dedicated on 6 May 2000",
+   "about": "This stone honors the US Army and Navy nurses of Bataan and Corregidor. It also thanks the Filipino nurses who worked with them. They cared for the sick and the wounded with little food and under bombs. After the surrender, Japan held the US nurses at Santo Tomas in Manila until early 1945.",
+   "facts": [
+    {
+     "label": "Honors",
+     "value": "Nurses of the US Army and Navy, 1941 and 1942"
+    },
+    {
+     "label": "Also",
+     "value": "20 Filipino nurses"
+    },
+    {
+     "label": "Dedicated",
+     "value": "6 May 2000"
+    }
+   ],
+   "visit": [
+    "It is at Middleside, on the way to Topside.",
+    "Read it before the tunnel, where the nurses worked."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "To the Angels, nurses memorial (HMDB)",
+     "url": "https://www.hmdb.org/m.asp?m=64032"
+    },
+    {
+     "title": "Military nurses in the Philippines (US National Park Service)",
+     "url": "https://www.nps.gov/articles/philippinesmilitarynurses.htm"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "battery-wheeler",
+   "name": "Battery Wheeler",
+   "local": "",
+   "lon": 120.57105,
+   "lat": 14.37768,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 20,
+   "hook": "The first big battery of Corregidor to fire, with one gun still on its carriage.",
+   "stat": "First test shots in 1909",
+   "about": "Battery Wheeler faces southwest, over the main way into Manila Bay. Its guns fired their first test shots in 1909, before the other coast batteries of the island. A bomb hit gun No. 1 on 24 March 1942, but its crew repaired it in 24 hours. In February 1945, it took three days of fighting to clear this battery.",
+   "facts": [
+    {
+     "label": "Guns",
+     "value": "Two 12-inch (305 mm) guns, model 1895"
+    },
+    {
+     "label": "Range",
+     "value": "17,000 yards (15.5 km)"
+    },
+    {
+     "label": "Name",
+     "value": "Captain David P. Wheeler, who died in 1904"
+    },
+    {
+     "label": "Now",
+     "value": "One gun on a carriage and two loose barrels"
+    }
+   ],
+   "visit": [
+    "It is southwest of the parade ground, on the left path from the flagpole.",
+    "It is not on every tour. Ask your guide if there is time."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Battery Wheeler (corregidor.org)",
+     "url": "https://corregidor.org/btty_histories/control/wheeler_text.htm"
+    },
+    {
+     "title": "Battery Cheney (corregidor.org)",
+     "url": "https://corregidor.org/btty_histories/control/cheney_text.htm"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "battery-cheney",
+   "name": "Battery Cheney",
+   "local": "",
+   "lon": 120.56683,
+   "lat": 14.37978,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84)",
+   "category": "history",
+   "rank": 21,
+   "hook": "A battery above the western cliffs. It fired until 6:00 AM on the day of the surrender.",
+   "stat": "In action until 6 May 1942",
+   "about": "Battery Cheney looks west to the open sea and north to Bataan. A bomb and a shell damaged gun No. 2, but the crew kept the battery in action for the full siege. The path goes along cliffs of about 300 feet, and some guides call a place there 'Suicide Cliff'. Veterans on corregidor.org dispute this name. They say that soldiers moved the dead to the cliff after the fight of 19 February 1945.",
+   "facts": [
+    {
+     "label": "Guns",
+     "value": "Two 12-inch (305 mm) guns, model 1895"
+    },
+    {
+     "label": "Built",
+     "value": "1906 to 1910"
+    },
+    {
+     "label": "Last shots",
+     "value": "6 May 1942, 6:00 AM"
+    },
+    {
+     "label": "Range",
+     "value": "17,000 yards (15.5 km)"
+    }
+   ],
+   "visit": [
+    "The path starts near the Topside flagpole.",
+    "It is a hike along high cliffs, and most day tours do not include it. Go only with a guide."
+   ],
+   "rules": [
+    "As of August 2024, hiking and walk-in visits were not allowed. Ask your tour operator (forum report of TIEZA rules)."
+   ],
+   "sources": [
+    {
+     "title": "Battery Cheney (corregidor.org)",
+     "url": "https://corregidor.org/btty_histories/control/cheney_text.htm"
+    },
+    {
+     "title": "No Suicide Cliff (corregidor.org)",
+     "url": "https://corregidor.org/heritage_battalion/facets/facet6.htm"
+    },
+    {
+     "title": "Corregidor News thread, 2024 (Corregidor Historic Society forum)",
+     "url": "https://corregidor.proboards.com/thread/2531/corregidor-news"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "kindley-field",
+   "name": "Kindley Field and Monkey Point",
+   "local": "Corregidor Airport",
+   "lon": 120.60572,
+   "lat": 14.39112,
+   "coordFrom": "corregidor.org Project Cartography GPS list (WGS84), point 'Kindley Terminal'",
+   "category": "history",
+   "rank": 22,
+   "hook": "A short airstrip on the tail of the island, near the last great explosion of the battle in 1945.",
+   "stat": "31 m (102 feet) above the sea",
+   "about": "The US Army built this small airfield in the 1920s and named it for Captain Field E. Kindley. Monkey Point is on the shore just south of it. On 26 February 1945, an explosion in an underground store there killed over 200 Japanese and about 50 US soldiers. A marker near the airstrip recalls the Muslim recruits of the 1968 Jabidah case, whose story is still in dispute.",
+   "facts": [
+    {
+     "label": "Built",
+     "value": "1920s"
+    },
+    {
+     "label": "Explosion",
+     "value": "26 February 1945, after 11:00 AM"
+    },
+    {
+     "label": "US losses there",
+     "value": "About 50 killed and 150 wounded"
+    },
+    {
+     "label": "Use now",
+     "value": "Light aircraft only"
+    }
+   ],
+   "visit": [
+    "It is at the far east end, past the Filipino Heroes Memorial.",
+    "Do not walk on the airstrip.",
+    "Day tours may not go so far. Ask before you book."
+   ],
+   "rules": [],
+   "sources": [
+    {
+     "title": "Kindley Field (Pacific Wrecks)",
+     "url": "https://pacificwrecks.com/airfield/philippines/kindley/index.html"
+    },
+    {
+     "title": "Triumph in the Philippines, chapter 18 (US Army history, HyperWar)",
+     "url": "https://ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-18.html"
+    },
+    {
+     "title": "The Corregidor hospital ruin (langyaw.com)",
+     "url": "https://langyaw.com/?p=14272"
+    },
+    {
+     "title": "Project Cartography: GPS list of Corregidor sites (corregidor.org)",
+     "url": "https://corregidor.org/admin/project-cartography.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "south-beach",
+   "name": "South Beach",
+   "local": "",
+   "lon": 120.5888,
+   "lat": 14.3845,
+   "coordFrom": "Approximate: the shore between the South Dock and the Wainwright Memorial in the corregidor.org GPS list. Check it on the map.",
+   "category": "beaches",
+   "rank": 23,
+   "hook": "A wild beach of large round stones, with Caballo Island across the water.",
+   "stat": "Stones and dark sand, not white sand",
+   "about": "Corregidor has no fine white beach. South Beach has large stones, an old broken dock and a clear view of Caballo Island. In February 1945, US troops from Mariveles landed on the south shore of Bottomside. Most of the living coral of Manila Bay is around Corregidor and Caballo. The reefs suffer from mud, dirty water and heavy fishing.",
+   "facts": [
+    {
+     "label": "Shore",
+     "value": "Stones and dark sand"
+    },
+    {
+     "label": "View",
+     "value": "Caballo Island"
+    },
+    {
+     "label": "Landing",
+     "value": "16 February 1945, 10:28 AM"
+    }
+   ],
+   "visit": [
+    "It is at Bottomside, a short walk from the docks. A 2026 guide lists it as a day tour stop.",
+    "Bring shoes for the stones. Travel writers swam here in past years.",
+    "We found no news of lifeguards. Ask your guide before you go into the water."
+   ],
+   "rules": [
+    "As of August 2024, camping on the island was not allowed (forum report of TIEZA rules)."
+   ],
+   "sources": [
+    {
+     "title": "Beaches of Corregidor (langyaw.com)",
+     "url": "https://langyaw.com/?p=14227"
+    },
+    {
+     "title": "Coral cover found in Manila Bay, 29 April 2019 (Manila Bulletin)",
+     "url": "https://mb.com.ph/2019/4/29/coral-cover-found-in-manila-bay"
+    },
+    {
+     "title": "Corregidor Island Travel Guide 2026, updated April 2026 (lakbaypinas.com)",
+     "url": "https://lakbaypinas.com/ultimate-guide-to-corregidor-island-cavite-travel/"
+    },
+    {
+     "title": "Triumph in the Philippines, chapter 18 (US Army history, HyperWar)",
+     "url": "https://ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-18.html"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "caballo-island",
+   "name": "Caballo Island",
+   "local": "Fort Hughes",
+   "lon": 120.6167,
+   "lat": 14.3667,
+   "coordFrom": "Wikipedia, only to the nearest minute. Move it to the middle of the island on the map.",
+   "category": "history",
+   "rank": 24,
+   "hook": "The closed island south of Corregidor. See it from the water or from South Beach. You cannot land.",
+   "stat": "116 m high, no visitors",
+   "about": "Caballo and Corregidor are parts of the rim of one old volcano. The United States put Fort Hughes here, with two 14-inch guns. The fort surrendered on 6 May 1942 with the rest of the forts of the bay. US troops landed on 27 March 1945, and the last defender died on 13 April. The Philippine Navy has the island now.",
+   "facts": [
+    {
+     "label": "Highest point",
+     "value": "116 m"
+    },
+    {
+     "label": "Size",
+     "value": "About 1.2 km long and 0.3 km wide"
+    },
+    {
+     "label": "Big guns",
+     "value": "Two 14-inch guns and four 12-inch mortars"
+    },
+    {
+     "label": "Used by",
+     "value": "Philippine Navy, as an ammunition store in 2012"
+    }
+   ],
+   "visit": [
+    "Look at it from the boat, South Beach or Battery Crockett.",
+    "It is about 1.7 km south of Corregidor."
+   ],
+   "rules": [
+    "Civilians cannot go on the island (Wikipedia, read 28 December 2026). Do not try to land. The Navy kept ammunition there in 2012."
+   ],
+   "sources": [
+    {
+     "title": "Caballo Island (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Caballo_Island"
+    },
+    {
+     "title": "Fort Hughes (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Fort_Hughes"
+    },
+    {
+     "title": "Corregidor Caldera (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor_Caldera"
+    },
+    {
+     "title": "Corregidor (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Corregidor"
+    }
+   ],
+   "photo": null
+  }
+ ],
+ "notes": [
+  {
+   "text": "WHO RUNS IT: The government tourism agency TIEZA took over the island on 26 March 2024.",
+   "source": {
+    "title": "Corregidor Island port guide (cruisealert.com)",
+    "url": "https://www.cruisealert.com/content/port-guide/corregidor-island-philippines"
+   }
+  },
+  {
+   "text": "OLD MANAGER: The Corregidor Foundation no longer runs the island. Older pages that send you to it are out of date.",
+   "source": {
+    "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+    "url": "https://philippine-sailor.net/corregidor-2026/"
+   }
+  },
+  {
+   "text": "DAY TOURS ONLY: As of January 2026, you must come with a tour operator and an official guide. You cannot stay overnight or explore alone. The hotel is closed. Operators send passenger names to the Coast Guard some days before.",
+   "source": {
+    "title": "Corregidor 2026, trip report of 2 January 2026 (philippine-sailor.net)",
+    "url": "https://philippine-sailor.net/corregidor-2026/"
+   }
+  },
+  {
+   "text": "BOATS FROM BATAAN: In 2026, tour boats leave from Mariveles, Bataan. The crossing takes about 20 minutes. Morning boats leave between 7:20 and 8:00 AM and return about 2:00 PM. Midday boats leave at 11:00 AM and return about 3:50 PM.",
+   "source": {
+    "title": "Corregidor Island Tour 2026 guide (joanathx.com)",
+    "url": "https://joanathx.com/corregidor-island/"
+   }
+  },
+  {
+   "text": "FERRY FROM MANILA: An operator announced a direct ferry from Manila with Prestige Cruises from 1 March 2026. The price was 6,850 pesos, with booking 2 weeks before. We found no proof that it sailed.",
+   "source": {
+    "title": "Corregidor Island forum topic, February to July 2026 (Tripadvisor)",
+    "url": "https://www.tripadvisor.com/ShowTopic-g294245-i3256-k15504361-Corregidor_Isand-Philippines.html"
+   }
+  },
+  {
+   "text": "FERRY FROM MANILA, GROUPS: The operator page says 155 US dollars for each person (read 28 December 2026). The minimum group is 65 people. It names no pier. Do not plan on a daily ferry.",
+   "source": {
+    "title": "Corregidor Island Tour (Guia del Mar tours)",
+    "url": "https://guiadelmartoursph.com/corregidor-island-tour/"
+   }
+  },
+  {
+   "text": "FERRY FROM MANILA, OTHER VIEW: A guide of April 2026 quotes another operator. That operator says that ferries from Manila no longer run.",
+   "source": {
+    "title": "Corregidor Island Travel Guide 2026, updated April 2026 (lakbaypinas.com)",
+    "url": "https://lakbaypinas.com/ultimate-guide-to-corregidor-island-cavite-travel/"
+   }
+  },
+  {
+   "text": "OLD FERRY: Sun Cruises, the old daily ferry from Manila, stopped in May 2020.",
+   "source": {
+    "title": "Corregidor Island port guide (cruisealert.com)",
+    "url": "https://www.cruisealert.com/content/port-guide/corregidor-island-philippines"
+   }
+  },
+  {
+   "text": "ENTRANCE FEE: As of July 2024, the fee was 300 pesos. Students, seniors and persons with disability paid 214.30 pesos. Children under 3 feet paid nothing. Most tour prices include it. We found no newer official fee.",
+   "source": {
+    "title": "Corregidor News thread, 2024 (Corregidor Historic Society forum)",
+    "url": "https://corregidor.proboards.com/thread/2531/corregidor-news"
+   }
+  },
+  {
+   "text": "TOUR PRICE: In 2026, a shared day tour from Mariveles costs about 50 to 60 US dollars. A guide, a tram and the entrance fee are usually included.",
+   "source": {
+    "title": "Corregidor Island Tour 2026 guide (joanathx.com)",
+    "url": "https://joanathx.com/corregidor-island/"
+   }
+  },
+  {
+   "text": "FOOD AND WATER: You cannot buy food or drinks on the island, as a 2026 guide says. Bring water, snacks and an ID card.",
+   "source": {
+    "title": "Corregidor Island Tour 2026 guide (joanathx.com)",
+    "url": "https://joanathx.com/corregidor-island/"
+   }
+  },
+  {
+   "text": "SEASONS: The dry season is November to April. Storms from June to November can cancel boats at short notice.",
+   "source": {
+    "title": "Corregidor Island port guide (cruisealert.com)",
+    "url": "https://www.cruisealert.com/content/port-guide/corregidor-island-philippines"
+   }
+  },
+  {
+   "text": "HEALTH AND SAFETY: It is hot, with little shade, and the ground is not level. Phone signal is weak. The island has no ATM and no pharmacy.",
+   "source": {
+    "title": "Corregidor Island port guide (cruisealert.com)",
+    "url": "https://www.cruisealert.com/content/port-guide/corregidor-island-philippines"
+   }
+  },
+  {
+   "text": "PLACE: Corregidor is part of Cavite City, Cavite, but it is nearer to Bataan. It is 6.5 km long and 48 km west of Manila. The top is about 180 m high.",
+   "source": {
+    "title": "Corregidor (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Corregidor"
+   }
+  },
+  {
+   "text": "VOLCANO: Corregidor and Caballo are the rim of an old caldera. The last eruption was about 1 million years ago. PHIVOLCS lists it as potentially active.",
+   "source": {
+    "title": "Corregidor Caldera (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Corregidor_Caldera"
+   }
+  },
+  {
+   "text": "NAME 'SUICIDE CLIFF': We did not make a map point for it. Its exact place is not clear, and veterans on corregidor.org dispute the story. The text of Battery Cheney explains this.",
+   "source": {
+    "title": "No Suicide Cliff (corregidor.org)",
+    "url": "https://corregidor.org/heritage_battalion/facets/facet6.htm"
+   }
+  },
+  {
+   "text": "NOT VERIFIED: A news page from Cavite of September 2025 is about ferry tours from Cavite City (cavite.news). The page did not open, so we do not use it.",
+   "source": null
+  },
+  {
+   "text": "NOT VERIFIED: We found no official rules for drones, smoking, plastic or swimming. We found no TIEZA or NHCP page with visitor rules for the island.",
+   "source": null
+  },
+  {
+   "text": "PHOTOS: Wikimedia Commons did not open on 28 December 2026, so we could not check authors and licenses. All photos are null.",
+   "source": null
+  }
+ ]
+}
