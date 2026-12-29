@@ -140,7 +140,7 @@ Kapuluan.hike("bakun-trio", {
   {
    "name": "Northwinds Outdoors",
    "url": "https://happeningnext.com/event/mt-kabunian-day-hike-eid3a0dffpe30",
-   "text": "Listed a Mount Kabunian day hike for March 21, 2026, at PHP 2,199.",
+   "text": "Listed a Mount Kabunian day hike for March 21, 2026, at PHP 2,199. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 12
   },
   {

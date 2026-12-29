@@ -117,7 +117,7 @@ Kapuluan.hike("mount-ulap", {
   {
    "name": "The Northern Nomads",
    "url": "https://allevents.in/baguio/mt-ulap-overnight-camping/200030154599012",
-   "text": "An overnight camp from Baguio on Aug 27 to 28, 2026, for 2,300 pesos. This has transport, tent, two meals and fees.",
+   "text": "An overnight camp from Baguio on Aug 27 to 28, 2026, for 2,300 pesos. This has transport, tent, two meals and fees. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 6
   },
   {

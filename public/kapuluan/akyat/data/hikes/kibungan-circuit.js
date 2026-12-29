@@ -20,26 +20,22 @@ Kapuluan.hike("kibungan-circuit", {
   0,
   2
  ],
- "statsText": "Length and climb are from AllTrails for the loop. A reader on Pinoy Mountaineer measured 23.5 km, and a guide site says 28 km with 1,800 m of climb. The hours are the sum of the three days in the Pinoy Mountaineer plan, with rests. The height is that of Mount Tagpew. The map point is Mount Tagpaya.",
+ "statsText": "A guide site gives 28 km, 1,800 m of climb and 3 days for the loop. A reader on Pinoy Mountaineer measured 23.5 km. AllTrails gives other figures, but we could not open it again. The height is that of Mount Tagpew. The map point is Mount Tagpaya.",
  "statsSources": [
-  0,
   2,
-  3,
-  4,
-  10
+  4
  ],
- "length_km": 27.5,
- "climb_m": 2470,
- "hours": 24.5,
+ "length_km": 28,
+ "climb_m": 1800,
  "bestMonths": "The dry months. The road is a landslide risk in the rainy season, and rain brings fog and leeches from about July to October.",
  "status": {
-  "text": "We found no closure notice. The newest proof of use is an event listing for November 8 and 9, 2025, which is more than 12 months old. No office page says that the circuit is open. In August 2026 landslides left one lane on parts of the road to Kibungan. Ask the municipal tourism office first.",
+  "text": "We found no closure notice. The newest proof of use is an event listing for November 8 and 9, 2025, which is more than 12 months old. No office page says that the circuit is open. In August 2026 landslides left one lane on parts of the road to Kibungan. Ask the municipal tourism office first. We could not open this source again on December 29, 2026, so this was not re-checked.",
   "asOf": "2025-11-08",
   "source": 7
  },
  "warnings": [
   {
-   "text": "Paths go beside ravines more than 100 m deep.",
+   "text": "Paths go beside ravines more than 100 m deep. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 12
   },
   {
@@ -83,14 +79,9 @@ Kapuluan.hike("kibungan-circuit", {
  ],
  "fees": [
   {
-   "text": "Environmental fee: PHP 50 for each person. This amount is old.",
+   "text": "Guide: PHP 500 a day, from Pinoy Mountaineer in 2011. This amount is old, so expect more.",
    "asOf": "2014-05-25",
-   "source": 11
-  },
-  {
-   "text": "Guide: PHP 500 a day. This amount is old, so expect more.",
-   "asOf": "2014-05-25",
-   "source": 11
+   "source": 0
   },
   {
    "text": "An older page says PHP 30 for the environmental fee.",
@@ -120,13 +111,13 @@ Kapuluan.hike("kibungan-circuit", {
   {
    "name": "Shorin Travel and Tours",
    "url": "https://happeningnext.com/event/kibungan-cross-country-eid3a0co271cm",
-   "text": "Listed the longer Kibungan Cross Country for September 25 to 27, 2025, at PHP 6,500.",
+   "text": "Listed the longer Kibungan Cross Country for September 25 to 27, 2025, at PHP 6,500. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 8
   },
   {
    "name": "Buhay Bundok",
    "url": "https://outdoorislife.com/event/kibungan-cross-country/",
-   "text": "A listing of the Kibungan Cross Country from PHP 3,500. The page gives no year and shows the event as unavailable.",
+   "text": "A listing of the Kibungan Cross Country from PHP 3,500. The page gives no year and shows the event as unavailable. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 6
   }
  ],

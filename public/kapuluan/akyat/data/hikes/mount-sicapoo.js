@@ -36,7 +36,6 @@ Kapuluan.hike("mount-sicapoo", {
   13
  ],
  "length_km": 49,
- "climb_m": 2440,
  "hours": 28,
  "bestMonths": "November to March. In April and May the water sources can be dry. In the typhoon season the rivers are very dangerous.",
  "status": {

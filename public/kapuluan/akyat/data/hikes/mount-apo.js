@@ -57,7 +57,7 @@ Kapuluan.hike("mount-apo", {
    "source": 10
   },
   {
-   "text": "The park board limits each trail to 50 trekkers a day for each town. The source is a study from 2020.",
+   "text": "The park board limits each trail to 50 trekkers a day for each town. The source is a study from 2020. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 12
   },
   {
@@ -131,11 +131,6 @@ Kapuluan.hike("mount-apo", {
    "source": 19
   },
   {
-   "text": "Whole park, set by the park board in 2017: 2,000 pesos for each person, 2,500 pesos in peak season, and an exit fee of 1,000 to 1,500 pesos.",
-   "asOf": "2017-04-19",
-   "source": 28
-  },
-  {
    "text": "Guide: 1,000 to 1,500 pesos a day.",
    "asOf": "2026-11-24",
    "source": 10
@@ -151,7 +146,7 @@ Kapuluan.hike("mount-apo", {
    "source": 15
   },
   {
-   "text": "Private 3-day climb, Santa Cruz to Bansalan: 13,500 to 16,000 pesos for each person in a group, and 23,500 pesos for one person. The page has no date.",
+   "text": "Private 3-day climb, Santa Cruz to Bansalan: 13,500 to 16,000 pesos for each person in a group, and 23,500 pesos for one person. The page has no date. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "asOf": "2026-12-29",
    "source": 14
   }
@@ -160,7 +155,7 @@ Kapuluan.hike("mount-apo", {
   {
    "name": "Mt Apo Adventures",
    "url": "https://www.mtapoadventures.com/atour-packages-2/mac-11-mt-apo-summit-via-sta-cruz-traverse-bansalan-trail-3d2n/",
-   "text": "It sells 11 Apo routes from Davao City, on the Santa Cruz, Kidapawan, Magpet and Bansalan trails.",
+   "text": "It sells 11 Apo routes from Davao City, on the Santa Cruz, Kidapawan, Magpet and Bansalan trails. We could not open this source again on December 29, 2026, so this was not re-checked.",
    "source": 14
   },
   {
