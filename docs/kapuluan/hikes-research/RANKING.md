@@ -22,14 +22,14 @@ Difficulty is the published number, 1 to 9. The status is the state on the date 
 | 15   | Bakun Trio (Mounts Kabunian, Tenglawan and Lobo)   | bakun-trio            | 5          | unclear |
 | 16   | Mount Ulap                                         | mount-ulap            | 3          | open    |
 | 17   | Tarak Ridge, Mount Mariveles                       | tarak-ridge           | 4          | open    |
-| 18   | Mount Mantalingajan                                | mount-mantalingajan   | 9          | open    |
+| 18   | Mount Mantalingajan                                | mount-mantalingajan   | 9          | unclear |
 | 19   | Mount Arayat                                       | mount-arayat          | 5          | open    |
 | 20   | Mount Madja-as                                     | mount-madja-as        | 8          | open    |
 | 21   | Mount Maculot                                      | mount-maculot         | 3          | closed  |
 | 22   | Mount Tapulao                                      | mount-tapulao         | 5          | open    |
 | 23   | Mount Ugo                                          | mount-ugo             | 5          | open    |
 | 24   | Kibungan Circuit (Mounts Tagpaya, Oten and Tagpew) | kibungan-circuit      | 6          | unclear |
-| 25   | Mount Sicapoo                                      | mount-sicapoo         | 9          | limited |
+| 25   | Mount Sicapoo                                      | mount-sicapoo         | 9          | unclear |
 
 North Luzon has 6 hikes, central and south Luzon have 13, and Visayas and Mindanao have 6.
 

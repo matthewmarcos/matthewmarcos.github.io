@@ -1,7 +1,6 @@
 # The top 25 hikes: status
 
 Date: 2026-12-29. Branch: `kapuluan/top-100-hikes` (the name is old: the list has 25 hikes, not 100). It includes main at 7c23797, the release with the Rizal trails.
-Nothing here is live. There is no pull request.
 
 ## What works
 
@@ -12,29 +11,26 @@ Nothing here is live. There is no pull request.
 - `tools/kapuluan/build_hikes.mjs`: it checks the records and makes the files for the page.
 - The research: 25 records, the organizers, the apps, the travel advice and the ranking, in `docs/kapuluan/hikes-research/`.
 
-The page was tested with invented hikes in a simulated browser (jsdom). It was not opened in a real browser or on a phone.
+The page was opened in a real desktop browser (Chromium) on 2026-12-29: all 25 hikes and the guide open with no console errors. It was not tried on an iPhone.
 
-**The page has no hikes in it on this branch.** "Hikes" does not open, and `src/kapuluan/hikes.test.ts` fails, until steps 2 and 3 below are done.
+## State on 2026-12-29 (second check done, hikes in the page)
+
+- The 25 hikes are in the page. The research files moved to `tools/kapuluan/hikes/` (the copy to change). `RANKING.md` and `travel-advice.md` stay in `docs/kapuluan/hikes-research/`.
+- Second check of the closed and limited hikes, by search results and the sources: Apo (closed since Nov 6, no end date), Kanlaon (Alert Level 3 since Dec 22, 6 km zone), Mayon (Alert Level 2 since Dec 10), Guiting-Guiting (suspended to Jan 31, 2027), Halcon (closed since 2018), Maculot (closed), Pico de Loro, Hibok-Hibok and Makiling all agree with the records.
+- Changed by the second check: Pulag now names the year-end closure (Dec 31, 2026 to Jan 1, 2027). Sicapoo is now `unclear`: Calanasan suspended all tourism there on April 21, 2026, and no reopening notice was found. Mantalingajan is now `unclear`: its newest proof of a climb is from May 2025.
+- Ulap and Ugo reopened on May 1, 2026 after the April closure (Philstar, May 4, 2026), as the records say. Bakun has no reopening notice.
+- Fixed in the engine: the photo of a hike did not load (`panel.js` passed a string where a list was needed, and the browser asked for one letter at a time).
+- Not done: the iPhone test, and a look at PHIVOLCS on the day of the release for Kanlaon and Mayon.
 
 ## What is left
 
-1. **Check the facts a second time.** One research pass opened the sources. Nobody opened them again to compare the numbers, rules, closures and links. Two items had a second read on 2026-12-29: the closure of Mount Apo, and Alert Level 3 with the 6 km danger zone of Kanlaon. Do the closed and limited hikes first: Apo, Kanlaon, Guiting-Guiting, Mayon, Halcon, Maculot, Pulag, Makiling, Hibok-Hibok, Pico de Loro and Sicapoo. Then do Bakun and Kibungan, which are unclear. Look at PHIVOLCS again on the day of the release for Kanlaon and Mayon.
-2. **Put the 25 hikes in the page.** See "How to put the hikes in the page". Three things stop the tool now:
-   - `ranking.json` does not exist. The tool reads `rule` or `about`, `steps` or `parts`, and `sources` from it. Write how the order was made, with its sources.
-   - 16 records have text in `hours`, for example "8 to 10". The tool wants one number. Move the text to `statsText`, or let the tool and the page take text.
-   - No record has `rankReason`, so the page cannot say why a hike has its rank.
-3. **Look at these smaller items.** With the first two items corrected in a test copy, the tool had no faults and gave 26 notes.
-   - The 6 hikes of north Luzon have no `difficulty.by`, the name of the source of the number. Their other sources are in `difficultySources`.
-   - Four fees have a text in place of a date.
-   - `checks` in 19 records tells how far the record was checked. The page does not show it.
-   - 13 hikes have a photo and 12 do not. Only Daraitan has a line on a trail map.
-   - `organizers.json` names hikes that are not in the 25. The tool gives a note for each, and this is not a fault.
-4. **Preview in a real browser and on an iPhone.** Do tests 51 to 64 in [BROWSER-TESTS.md](BROWSER-TESTS.md). Then run the tests, the lint, the types and the build: none of these was run with the packages of this repository.
-5. **Release.** The owner looks at the preview and says yes. Then open the pull request.
+1. Look at the preview, in a real browser and on an iPhone. Do tests 67 to 80 in [BROWSER-TESTS.md](BROWSER-TESTS.md).
+2. On the day of the release, look at PHIVOLCS again for Kanlaon and Mayon, and at the news for Apo.
+3. Smaller items: 6 hikes of north Luzon have no `difficulty.by`; `checks` is not shown by the page; 12 hikes have no photo; only Daraitan has a trail line.
 
 ## The files
 
-All are in `docs/kapuluan/hikes-research/`, and the site does not load them.
+The JSON files are in `tools/kapuluan/hikes/`, and `RANKING.md` and `travel-advice.md` are in `docs/kapuluan/hikes-research/`. The site does not load them.
 
 | File               | Holds                                               |
 | ------------------ | --------------------------------------------------- |
@@ -71,22 +67,10 @@ All are in `docs/kapuluan/hikes-research/`, and the site does not load them.
 
 Rules for the text: use your own words, put a source on each number, rule, fee and status, and use `null` and `unknown` for what is missing. Do not guess.
 
-## How to put the hikes in the page
-
-```sh
-mkdir -p tools/kapuluan/hikes
-cp docs/kapuluan/hikes-research/*.json tools/kapuluan/hikes/
-# add tools/kapuluan/hikes/ranking.json and correct "hours" (step 2 above)
-node tools/kapuluan/build_hikes.mjs
-npm test
-```
-
-After that, `tools/kapuluan/hikes/` is the copy to change. Remove the JSON files from `docs/kapuluan/hikes-research/`, so that there are not two copies.
-
 ## How to run it
 
 ```sh
-PORT=8449 node dev/kapuluan/serve.mjs
+PORT=37631 node dev/kapuluan/serve.mjs
 ```
 
 Then open `/kapuluan/index.html#akyat` on that port. More about the data: [tools/kapuluan/README.md](../../tools/kapuluan/README.md). About the design: [DESIGN.md](DESIGN.md).

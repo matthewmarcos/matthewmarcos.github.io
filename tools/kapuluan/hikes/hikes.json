@@ -79,8 +79,8 @@
     "bestMonths": "December to early May is best. December to February is the coldest time, with possible frost. June to September has more typhoons.",
     "status": {
       "state": "limited",
-      "asOf": "2026-12-03",
-      "text": "People climb it now. In December 2026 the news agency reported that hiking is allowed all year. The Akiki trail opened again on Jan 9, 2026, with limits on its bridge. Camping is limited and its present rules are not clear. We found no recent notice about Tawangan or Ambaguio.",
+      "asOf": "2026-12-29",
+      "text": "People climb it now. In December 2026 the news agency reported that hiking is allowed all year. A post of 21 December 2026 says that the park closes from December 31, 2026 to January 1, 2027, and tells readers to follow the official DENR advisories (source 23). The Akiki trail opened again on Jan 9, 2026, with limits on its bridge. Camping is limited and its present rules are not clear. We found no recent notice about Tawangan or Ambaguio.",
       "source": 13
     },
     "rules": [
@@ -406,6 +406,13 @@
         "publisher": "e-Philippines Adventure Travel",
         "date": "2022-07-25",
         "read": "2026-12-29"
+      },
+      {
+        "title": "MPEPA post: year-end advisory for Mount Pulag",
+        "url": "https://www.facebook.com/MPEPA2011/posts/22-december-2026its-another-raincoat-day-in-mt-pulag-meaning-no-sunrise-no-sea-o/122134516821338716/",
+        "publisher": "MPEPA (Facebook)",
+        "date": "2026-12-21",
+        "read": "2026-12-29"
       }
     ],
     "unknown": [
@@ -446,7 +453,7 @@
     },
     "length_km": null,
     "climb_m": null,
-    "hours": "10 to 16 (start to summit)",
+    "hours": null,
     "trails": [
       {
         "name": "Santa Cruz: Baruring trail and the Boulder Face",
@@ -924,7 +931,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Top 25. Checked: the format, and that each source index exists. The research agent reports that it opened each source. A second read on December 29, 2026 confirmed the closure news of November 6, 2026. It has no end date. Not checked: no second agent opened the other sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 10 to 16 (start to summit)."
   },
   {
     "id": "mount-kanlaon",
@@ -955,7 +963,7 @@
     },
     "length_km": null,
     "climb_m": null,
-    "hours": "9 to 16 to the summit, by route",
+    "hours": null,
     "trails": [
       {
         "name": "Mapot to Masulog (Mananawin)",
@@ -1127,7 +1135,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Top 25. Checked: the format, and that each source index exists. The research agent reports that it opened each source. A second read on December 29, 2026 confirmed Alert Level 3 and the 6 km zone. Not checked: no second agent opened the other sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 9 to 16 to the summit, by route."
   },
   {
     "id": "mount-guiting-guiting",
@@ -1158,7 +1167,7 @@
     },
     "length_km": null,
     "climb_m": null,
-    "hours": "10 to 18 on the trail in total",
+    "hours": null,
     "trails": [
       {
         "name": "Tampayan trail, up and back",
@@ -1384,7 +1393,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 10 to 18 on the trail in total."
   },
   {
     "id": "mount-makiling",
@@ -1415,7 +1425,7 @@
     },
     "length_km": 19,
     "climb_m": null,
-    "hours": "7 to 8",
+    "hours": null,
     "trails": [
       {
         "name": "UPLB trail (Mariang Makiling Trail)",
@@ -1640,7 +1650,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 7 to 8."
   },
   {
     "id": "mount-kitanglad",
@@ -1895,7 +1906,7 @@
     },
     "length_km": null,
     "climb_m": null,
-    "hours": "10 to 12 up",
+    "hours": null,
     "trails": [
       {
         "name": "Tabaco (PHIVOLCS) trail",
@@ -2040,7 +2051,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 10 to 12 up."
   },
   {
     "id": "mount-hibok-hibok",
@@ -2521,7 +2533,7 @@
     },
     "length_km": 14,
     "climb_m": 255,
-    "hours": "1.5 to 2 one way",
+    "hours": null,
     "trails": [
       {
         "name": "Capas trail (Santa Juliana)",
@@ -2710,7 +2722,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 1.5 to 2 one way."
   },
   {
     "id": "pico-de-loro",
@@ -2739,7 +2752,7 @@
       "source": 0
     },
     "length_km": 7,
-    "hours": "4",
+    "hours": null,
     "trails": [
       {
         "name": "New Trail from Ternate",
@@ -2906,7 +2919,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 4."
   },
   {
     "id": "mount-batulao",
@@ -2935,7 +2949,7 @@
       "source": 0
     },
     "length_km": 12,
-    "hours": "4 to 6",
+    "hours": null,
     "trails": [
       {
         "name": "New Trail up, Old Trail down (loop)",
@@ -3103,7 +3117,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 4 to 6."
   },
   {
     "id": "mount-daraitan",
@@ -3134,7 +3149,7 @@
     },
     "length_km": 9,
     "climb_m": 600,
-    "hours": "8 to 10",
+    "hours": null,
     "trails": [
       {
         "name": "Daraitan and Tinipak loop",
@@ -3363,7 +3378,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 8 to 10."
   },
   {
     "id": "mount-halcon",
@@ -3394,7 +3410,7 @@
     },
     "length_km": null,
     "climb_m": null,
-    "hours": "15 to 18 to the top",
+    "hours": null,
     "trails": [
       {
         "name": "Lantuyan trail",
@@ -3580,7 +3596,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 15 to 18 to the top."
   },
   {
     "id": "bakun-trio",
@@ -4155,7 +4172,7 @@
     },
     "length_km": 16,
     "climb_m": 1000,
-    "hours": "10 to 13",
+    "hours": null,
     "trails": [
       {
         "name": "Alas-asin to Tarak Ridge and Tarak Peak",
@@ -4303,7 +4320,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 10 to 13."
   },
   {
     "id": "mount-mantalingajan",
@@ -4334,7 +4352,7 @@
     },
     "length_km": 41,
     "climb_m": null,
-    "hours": "15 to 20 to the top",
+    "hours": null,
     "trails": [
       {
         "name": "Ransang to Malis traverse",
@@ -4351,9 +4369,9 @@
     ],
     "bestMonths": "February to May. Most people go in March and April.",
     "status": {
-      "state": "open",
-      "asOf": "2025-05-26",
-      "text": "A hiker tells of a normal climb with a permit at the end of May 2025. We found no closure notice after it. News of May 2026 reports farm fires on the Brooke's Point side, but no closure of the trail. Ask the park office first.",
+      "state": "unclear",
+      "asOf": "2026-12-29",
+      "text": "The newest report that a climb ran is from the end of May 2025, which is more than 12 months old: a hiker tells of a normal climb with a permit. We found no closure notice after it, and no notice that it is open. News of May 2026 reports farm fires on the Brooke's Point side, but no closure of the trail. Ask the park office first.",
       "source": 1
     },
     "rules": [
@@ -4531,7 +4549,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 15 to 20 to the top."
   },
   {
     "id": "mount-arayat",
@@ -4562,7 +4581,7 @@
     },
     "length_km": 10,
     "climb_m": null,
-    "hours": "8 to 10",
+    "hours": null,
     "trails": [
       {
         "name": "One peak from San Juan Bano, Arayat",
@@ -4702,7 +4721,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 8 to 10."
   },
   {
     "id": "mount-madja-as",
@@ -4733,7 +4753,7 @@
     },
     "length_km": null,
     "climb_m": null,
-    "hours": "about 14 to the summit",
+    "hours": null,
     "trails": [
       {
         "name": "Flores trail",
@@ -4895,7 +4915,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Top 25. Checked: the format, and that each source index exists. The research agent reports that it opened each source. Not checked: no second agent opened the other sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: about 14 to the summit."
   },
   {
     "id": "mount-maculot",
@@ -4923,7 +4944,7 @@
       "by": "Pinoy Mountaineer",
       "source": 0
     },
-    "hours": "1 to 2 to the Rockies, 2 to 4 to the summit",
+    "hours": null,
     "trails": [
       {
         "name": "Rockies",
@@ -5028,7 +5049,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 1 to 2 to the Rockies, 2 to 4 to the summit."
   },
   {
     "id": "mount-tapulao",
@@ -5059,7 +5081,7 @@
     },
     "length_km": 36,
     "climb_m": 1900,
-    "hours": "11 to 14",
+    "hours": null,
     "trails": [
       {
         "name": "Sitio Dampay road trail",
@@ -5177,7 +5199,8 @@
       "level": "research only",
       "asOf": "2026-12-29",
       "text": "Checked: the format, and that each fact has a source index. The research agent reports that it opened each source. Not checked: no second agent opened the sources again to compare numbers, rules, closures and links. See \"unknown\" for missing facts."
-    }
+    },
+    "statsText": "Hours, as the sources give them: 11 to 14."
   },
   {
     "id": "mount-ugo",
@@ -5724,10 +5747,10 @@
     ],
     "bestMonths": "November to March. In April and May the water sources can be dry. In the typhoon season the rivers are very dangerous.",
     "status": {
-      "state": "limited",
-      "asOf": "2026-01-27",
-      "text": "The Calanasan trail in Apayao operates with advance booking only. The province counted about 399 climbers in 2025. The Solsona trail is not confirmed: hiker blogs say that it closed in 2019, and one gives insurgents as the reason. No office notice of its reopening was found.",
-      "source": 4
+      "state": "unclear",
+      "asOf": "2026-12-29",
+      "text": "The municipality of Calanasan suspended all tourism activities at Mount Sicapoo from April 21, 2026, until further notice, because of a forest fire along the trail (sources 14 and 15). We found no notice that the climbs started again. Before that, the province reported in January 2026 that the Calanasan trail operates with advance booking only, and counted about 399 climbers in 2025 (source 4). The Solsona trail is not confirmed: hiker blogs say that it closed in 2019. Ask the Calanasan tourism office before you plan.",
+      "source": 14
     },
     "rules": [
       {
@@ -5903,13 +5926,28 @@
         "publisher": "Pinoy Mountaineer",
         "date": "2011-03-10",
         "read": "2026-12-29"
+      },
+      {
+        "title": "Tourism activities sa Mt. Sicapoo, suspended dahil sa forest fire",
+        "url": "https://bistado.ph/tourism-activities-sa-mt-sicapoo-suspended-dahil-sa-forest-fire/",
+        "publisher": "Bistado",
+        "date": "2026-04-21",
+        "read": "2026-12-29"
+      },
+      {
+        "title": "Calanasan Tourism, Culture and the Arts Office: public advisory",
+        "url": "https://x.com/pnagovph/status/2046163026458382624",
+        "publisher": "Philippine News Agency (X)",
+        "date": "2026-04-20",
+        "read": "2026-12-29"
       }
     ],
     "unknown": [
       "Fee for each person on the Calanasan trail",
       "Length and climb of the Calanasan trail",
-      "An official notice on the present status of the Solsona trail",
-      "A dated 2026 joiner event"
+      "A dated 2026 joiner event",
+      "An official notice that the Calanasan climbs started again after the fire of April 2026",
+      "An official notice on the present status of the Solsona trail"
     ]
   }
 ]

@@ -98,7 +98,7 @@ Kapuluan.createPanel = function () {
   const panel = {
     body, show, showItem, cardsHTML, photoHTML, sourcesHTML,
     /* the photo of an item in a frame that photoHTML made */
-    fillPhoto(el, d) { fillPhoto(el, PHOTOS[d.wiki].big, d.name); },
+    fillPhoto(el, d) { const p = PHOTOS[d.wiki]; fillPhoto(el, [p.small, p.big], d.name); },
     photoOf: (d) => PHOTOS[d.wiki],
     wasShut: true,   // before the last open()
     open() { panel.wasShut = !document.body.classList.contains('sb-open'); document.body.classList.add('sb-open'); $('#sidebar').classList.add('open'); },

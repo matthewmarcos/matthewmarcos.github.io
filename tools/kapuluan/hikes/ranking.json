@@ -1,0 +1,17 @@
+{
+  "about": [
+    "This is a chosen list of 25 hikes. It is not a count of hikers and it is not a score. The order is an editorial choice, and it is not measured.",
+    "A hike that is closed now keeps its place, with the closure first, because the closure is the most useful fact for a person who plans a trip."
+  ],
+  "steps": [
+    {
+      "text": "Each hike has a difficulty number from 1 to 9 only if a published source gives one. The number is the one of Pinoy Mountaineer, a hiking guide site. We never make a number of our own. A hike with no published number shows none."
+    },
+    {
+      "text": "The status (open, limited, unclear or closed) is the state on the date written beside it. It comes from the park office, the local government, PHIVOLCS or a news report named in the sources. Look at it again before you go: closures and volcano alert levels change."
+    },
+    {
+      "text": "The list has 6 hikes of north Luzon, 13 of central and south Luzon, and 6 of the Visayas and Mindanao, so that every part of the country shows."
+    }
+  ]
+}
