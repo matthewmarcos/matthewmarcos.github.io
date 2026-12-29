@@ -150,7 +150,8 @@ window.TOPIC_DATA = [
   ],
   "province": "Surigao del Norte",
   "frame": 6,
-  "notes": []
+  "notes": [],
+  "wiki": "pulo:cloud-9"
  },
  {
   "id": "magpupungko",
@@ -198,7 +199,8 @@ window.TOPIC_DATA = [
   ],
   "province": "Surigao del Norte",
   "frame": 6,
-  "notes": []
+  "notes": [],
+  "wiki": "pulo:magpupungko"
  },
  {
   "id": "sugba-lagoon",
@@ -259,7 +261,8 @@ window.TOPIC_DATA = [
   ],
   "province": "Surigao del Norte",
   "frame": 6,
-  "notes": []
+  "notes": [],
+  "wiki": "pulo:sugba-lagoon"
  },
  {
   "id": "naked-island",
@@ -419,7 +422,8 @@ window.TOPIC_DATA = [
   ],
   "province": "Surigao del Norte",
   "frame": 6,
-  "notes": []
+  "notes": [],
+  "wiki": "pulo:guyam-island"
  },
  {
   "id": "general-luna",
@@ -3346,7 +3350,8 @@ window.TOPIC_DATA = [
   ],
   "province": "Cavite",
   "frame": 1.6,
-  "notes": []
+  "notes": [],
+  "wiki": "pulo:malinta-tunnel"
  },
  {
   "id": "pacific-war-memorial",
@@ -3462,7 +3467,8 @@ window.TOPIC_DATA = [
   ],
   "province": "Cavite",
   "frame": 1.6,
-  "notes": []
+  "notes": [],
+  "wiki": "pulo:battery-way"
  },
  {
   "id": "mile-long-barracks",
@@ -3690,7 +3696,8 @@ window.TOPIC_DATA = [
   ],
   "province": "Cavite",
   "frame": 1.6,
-  "notes": []
+  "notes": [],
+  "wiki": "pulo:corregidor-lighthouse"
  },
  {
   "id": "topside-parade-ground",

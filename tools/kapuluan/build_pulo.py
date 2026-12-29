@@ -95,9 +95,10 @@ def main():
             keep = {k: it[k] for k in ("id", "name", "local", "lon", "lat", "category", "rank", "hook", "stat", "about", "visit", "rules", "sources")}
             out.append({**keep, "facts": facts, "province": province, "frame": frame, "notes": [], "photo": it.get("photo")})
         out.append({**guide(slug, slug, data["notes"], centre), "province": province, "frame": frame})
+    photos = json.loads((ROOT / "tools/kapuluan/pulo-photos.json").read_text())  # add_photos.py puts them in photos.js
     for it in out:
-        photo = it.pop("photo")
-        if photo:
+        it.pop("photo")
+        if it["id"] in photos:
             it["wiki"] = photo_key(it["id"])
     head = ("// Content of Pulo (window.TOPIC and window.TOPIC_DATA). Made by tools/kapuluan/build_pulo.py from docs/kapuluan/islands/. Do not edit.\n"
             "// Each place: id, name, local, lon, lat, category, rank, hook, stat, about, facts, visit, rules, notes, sources, province, frame (km), wiki (key of its photo in engine/data/photos.js).\n")
