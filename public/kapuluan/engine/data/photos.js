@@ -622,7 +622,7 @@ window.PH_PHOTOS = {
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Boholano_delicacy_Kalamay.png",
-  "small": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Boholano_delicacy_Kalamay.png",
+  "small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Boholano_delicacy_Kalamay.png/330px-Boholano_delicacy_Kalamay.png",
   "big": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Boholano_delicacy_Kalamay.png"
  },
  "Cansi": {
