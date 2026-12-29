@@ -53,6 +53,35 @@ function refine(P, tris, maxEdge, passes) {
   return done;
 }
 
+/* Turn the shared edge of two triangles where that makes them less thin (Delaunay). Thin triangles look like cracks on a steep slope.
+   Changes `tris` in place. The rim stays as it is, because each of its edges has only one triangle. */
+function evenOut(P, tris) {
+  const n = tris.length, twin = new Int32Array(n).fill(-1);
+  const next = (e) => (e % 3 === 2 ? e - 2 : e + 1), prev = (e) => (e % 3 === 0 ? e + 2 : e - 1); // edge e goes from corner e to the next corner
+  const pair = (e, f) => { twin[e] = f; if (f >= 0) twin[f] = e; };
+  const from = new Int32Array(P.length / 2).fill(-1), also = new Int32Array(n); // the edges that start at a point: from[point], then also[edge]
+  for (let e = 0; e < n; e++) {
+    const a = tris[e], b = tris[next(e)];
+    for (let f = from[b]; f >= 0; f = also[f]) if (tris[next(f)] === a) { pair(e, f); break; }
+    also[e] = from[a]; from[a] = e;
+  }
+  const todo = []; for (let e = 0; e < n; e++) if (twin[e] > e) todo.push(e);
+  for (let most = 20 * n; todo.length && most; most--) {
+    const e = todo.pop(), f = twin[e]; if (f < 0) continue;
+    const a = tris[e], b = tris[next(e)], c = tris[prev(e)], d = tris[prev(f)];
+    const ax = P[2 * a] - P[2 * d], az = P[2 * a + 1] - P[2 * d + 1], bx = P[2 * b] - P[2 * d], bz = P[2 * b + 1] - P[2 * d + 1], cx = P[2 * c] - P[2 * d], cz = P[2 * c + 1] - P[2 * d + 1];
+    const turn = (bx - ax) * (cz - az) - (bz - az) * (cx - ax); // the sign is the way that the triangle goes round
+    const inside = (ax * ax + az * az) * (bx * cz - cx * bz) - (bx * bx + bz * bz) * (ax * cz - cx * az) + (cx * cx + cz * cz) * (ax * bz - bx * az);
+    if (inside * Math.sign(turn) <= 1e-7) continue; // d is outside the circle through a, b and c
+    const bc = next(e), ca = prev(e), ad = next(f), db = prev(f); // the new triangles are a, d, c and d, b, c
+    const tbc = twin[bc], tad = twin[ad];
+    tris[bc] = d; tris[next(f)] = c;
+    pair(e, tad); pair(f, tbc); pair(bc, ad);
+    todo.push(e, ca, f, db);
+  }
+  return tris;
+}
+
 /* the bytes of a base64 text */
 function bytesOf(base64) {
   const text = atob(base64), bytes = new Uint8Array(text.length);
@@ -61,29 +90,21 @@ function bytesOf(base64) {
 }
 /* Read a terrain file (see tools/kapuluan/README.md): heights in metres, then a second plane at full or half size.
    The ground kind says what the second plane is: sea depth for "regions", water for "photo". */
-async function decodeTerrain(T) {
-  const n = T.w * T.h, raw = new Uint8Array(await new Response(new Blob([bytesOf(T.data)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
-  const second = raw.subarray(2 * n);
-  return {
-    elev: addSteps(new Uint16Array(n), T.w, (i) => (raw[i] << 8) + raw[n + i]),
-    plane: addSteps(new Uint8Array(second.length), second.length < n ? T.w / 2 : T.w, (i) => second[i]),
-  };
+function decodeTerrain(T) {
+  const { reader, field, mask } = Kapuluan.unpack, bit = reader(bytesOf(T.data));
+  const elev = field(bit, T.w, T.h, T.step, new Uint16Array(T.w * T.h), T.maxLand);
+  if (T.sea) return { elev, plane: field(bit, T.w / 2, T.h / 2, T.sea, new Uint8Array(T.w * T.h / 4), 255) };
+  const plane = mask(bit, T.w, new Uint8Array(T.w * T.h));
+  for (let i = 0; i < plane.length; i++) if (plane[i]) plane[i] = 255;
+  return { elev, plane };
 }
-/* Each value is a step from left + up - corner, so the value minus the one above it is the sum of the steps in its row so far.
-   Steps are folded: 0, -1, 1, -2, 2... are 0, 1, 2, 3, 4... */
-function addSteps(out, w, step) {
-  for (let i = 0, row = 0; i < out.length; i++) {
-    if (i % w === 0) row = 0;
-    const s = step(i);
-    row += (s >>> 1) ^ -(s & 1);
-    out[i] = i < w ? row : row + out[i - w];
-  }
-  return out;
-}
-/* A region file keeps each ring as steps of 0.01 units: x, z, x, z... */
-function readRing(steps) {
-  let x = 0, z = 0;
-  return steps.map((d, k) => (k % 2 ? z += d : x += d) / 100);
+/* Read a region file: the regions with their rings as [x, z, x, z...] in world units. */
+function decodeRegions(R) {
+  const { reader, number, ring } = Kapuluan.unpack, bit = reader(bytesOf(R.data));
+  return R.list.map((r) => ({ ...r, rings: Array.from({ length: number(bit, 12240) }, () => {
+    let x = 0, z = 0;
+    return ring(bit).map((d, k) => (k % 2 ? z += d : x += d) * R.grid / 100);
+  }) }));
 }
 /* true when the point is inside a ring [x, z, x, z...] */
 function inside(ring, x, z) {
@@ -147,6 +168,6 @@ const WAVES_GLSL = `
 const RELIEF_NORMAL_GLSL = `
   vec3 reliefNormal(vec4 t) { vec2 s = (t.xy * 255.0 - 127.5) / 127.0; return vec3(s.x, sqrt(max(0.0, 1.0 - dot(s, s))), s.y); }`;
 
-Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, readRing, inside, bytesOf, decodeTerrain, heightReader, layoutLabels, plain, searchItems, onDate };
+Kapuluan.kit = { WAVES_GLSL, RELIEF_NORMAL_GLSL, clamp, esc, plane, refine, evenOut, inside, bytesOf, decodeTerrain, decodeRegions, heightReader, layoutLabels, plain, searchItems, onDate };
 Kapuluan.esc = esc; // topic files use this name
 })();

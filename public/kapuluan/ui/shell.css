@@ -13,6 +13,10 @@ canvas#view:focus-visible { outline: 3px solid var(--color-focus-wood); outline-
 
 #boot .k-action { margin: 0; padding: 0 var(--space-5); border-radius: var(--radius-md); }
 #boot p { margin: 0 0 var(--space-4); }
+#boot { overflow: hidden; }
+#boot picture { position: absolute; inset: 0; z-index: -1; }
+#boot img { position: absolute; top: 0; left: 50%; height: 100%; min-width: 100%; transform: translateX(-50%); object-fit: fill; }
+#boot #boot-text { padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--color-wood); }
 .k-action { min-height: var(--size-target); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--type-weight-semibold); font-size: var(--type-size-base); cursor: pointer; }
 
 /* ---------------- top left: switcher, search, filters ---------------- */

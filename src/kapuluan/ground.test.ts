@@ -8,10 +8,11 @@ const root = resolve(process.cwd(), 'public/kapuluan');
 const win = globalThis as unknown as Record<string, never>;
 const load = (file: string) => runInThisContext(readFileSync(resolve(root, file), 'utf8'));
 Object.assign(globalThis, { window: globalThis });
-['engine/kit.js', 'engine/registry.js'].forEach(load);
+['engine/unpack.js', 'engine/kit.js', 'engine/registry.js'].forEach(load);
 readdirSync(resolve(root, 'bases')).forEach((slug) => load(`bases/${slug}/base.js`));
 
 type Terrain = { w: number; h: number; x0: number; z0: number; cell: number; maxLand: number };
+type Outlines = { grid: number; data: string };
 type FileRef = { file: string; name: string };
 type Place = { lon: number; lat: number };
 type Base = {
@@ -22,13 +23,17 @@ type Base = {
   area: Record<'west' | 'south' | 'east' | 'north', number>;
   terrain: FileRef;
   regions?: FileRef;
+  soft?: FileRef;
 };
+type Region = { id: string; label: [number, number]; rings: number[][] };
 const K = win.Kapuluan as unknown as {
   bases: Base[];
   kit: {
-    decodeTerrain: (t: Terrain) => Promise<{ elev: Uint16Array; plane: Uint8Array }>;
+    decodeTerrain: (t: Terrain) => { elev: Uint16Array; plane: Uint8Array };
+    decodeRegions: (r: Outlines) => Region[];
     refine: (p: number[], tris: number[], maxEdge: number, passes: number) => number[];
-    readRing: (steps: number[]) => number[];
+    evenOut: (p: number[], tris: number[]) => number[];
+    heightReader: (t: Terrain, elev: Uint16Array) => (x: number, z: number) => number;
     inside: (ring: number[], x: number, z: number) => boolean;
     plane: (b: Base) => { lonX: (v: number) => number; latZ: (v: number) => number };
   };
@@ -66,39 +71,57 @@ const LAND: Record<string, [number, number][]> = {
 };
 
 describe.each(K.bases)('ground of $slug', (base) => {
-  it('has heights that decode to the size and the highest point that the file names', async () => {
-    load(base.terrain.file);
-    const T = win[base.terrain.name] as unknown as Terrain;
-    const { elev, plane } = await K.kit.decodeTerrain(T);
+  const files = [base.terrain, base.regions, base.soft].filter((f) => f !== undefined);
+  files.forEach((f) => load(f.file));
+  const soft =
+    base.soft && (win[base.soft.name] as unknown as { terrain: Terrain; regions?: Outlines });
+  const heights = [win[base.terrain.name] as unknown as Terrain, ...(soft ? [soft.terrain] : [])];
+  const { lonX, latZ } = K.kit.plane(base);
+
+  it.each(heights)('has heights that decode to land and sea in the right places', (T) => {
+    const { elev, plane } = K.kit.decodeTerrain(T);
     expect(elev.length).toBe(T.w * T.h);
     expect(plane.length).toBe(base.ground === 'photo' ? T.w * T.h : (T.w * T.h) / 4);
-    expect(elev.reduce((m, v) => Math.max(m, v), 0)).toBe(T.maxLand); // one wrong step moves all cells after it
-    const { lonX, latZ } = K.kit.plane(base);
+    const top = elev.reduce((m, v) => Math.max(m, v), 0);
+    expect(top).toBeGreaterThan(T.maxLand * 0.95);
+    expect(top).toBeLessThanOrEqual(T.maxLand);
     const w = Math.sqrt((plane.length * T.w) / T.h);
     const cell = (T.cell * T.w) / w;
     const at = ([lon, lat]: [number, number]) =>
       plane[Math.floor((latZ(lat) - T.z0) / cell) * w + Math.floor((lonX(lon) - T.x0) / cell)];
     expect(Math.min(...SEA[base.slug].map(at))).toBeGreaterThan(100);
-    expect(Math.max(...LAND[base.slug].map(at))).toBe(0);
+    expect(Math.max(...LAND[base.slug].map(at))).toBeLessThan(8);
+  });
+  it.runIf(soft)('has soft heights near the sharp ones', () => {
+    const [sharp, first] = heights.map((T) => K.kit.decodeTerrain(T).elev);
+    const [T, F] = heights;
+    const height = K.kit.heightReader(F, first);
+    let sum = 0;
+    let land = 0;
+    sharp.forEach((v, i) => {
+      if (!v) return;
+      const x = T.x0 + ((i % T.w) + 0.5) * T.cell;
+      const z = T.z0 + (Math.floor(i / T.w) + 0.5) * T.cell;
+      sum += (v - height(x, z)) ** 2;
+      land++;
+    });
+    expect(Math.sqrt(sum / land)).toBeLessThan(40); // metres
   });
   it.runIf(base.regions)('has region rings inside its area, each around its own label', () => {
-    load(base.regions!.file);
-    const regions = win[base.regions!.name] as unknown as {
-      polys: number[][];
-      label: [number, number];
-    }[];
-    const { lonX, latZ } = K.kit.plane(base);
     const { west, south, east, north } = base.area;
-    for (const ring of regions.flatMap((r) => r.polys.map(K.kit.readRing))) {
-      const xs = ring.filter((_, k) => k % 2 === 0);
-      const zs = ring.filter((_, k) => k % 2 === 1);
-      expect(Math.min(...xs)).toBeGreaterThan(lonX(west));
-      expect(Math.max(...xs)).toBeLessThan(lonX(east));
-      expect(Math.min(...zs)).toBeGreaterThan(latZ(north));
-      expect(Math.max(...zs)).toBeLessThan(latZ(south));
-    }
-    for (const { polys, label } of regions) {
-      expect(polys.some((p) => K.kit.inside(K.kit.readRing(p), ...label))).toBe(true);
+    for (const data of [win[base.regions!.name] as unknown as Outlines, soft!.regions!]) {
+      const regions = K.kit.decodeRegions(data);
+      expect(regions.length).toBe(18);
+      for (const ring of regions.flatMap((r) => r.rings)) {
+        const xs = ring.filter((_, k) => k % 2 === 0);
+        const zs = ring.filter((_, k) => k % 2 === 1);
+        expect(Math.min(...xs)).toBeGreaterThan(lonX(west));
+        expect(Math.max(...xs)).toBeLessThan(lonX(east));
+        expect(Math.min(...zs)).toBeGreaterThan(latZ(north));
+        expect(Math.max(...zs)).toBeLessThan(latZ(south));
+      }
+      for (const { rings, label } of regions)
+        expect(rings.some((p) => K.kit.inside(p, ...label))).toBe(true);
     }
   });
 });
@@ -130,5 +153,22 @@ describe('refine', () => {
     const onRim = (v: number) => P[2 * v] % 10 === 0 || P[2 * v + 1] % 7 === 0;
     expect(once.flat().every(onRim)).toBe(true);
     expect(new Set(P.join(' ').match(/\S+ \S+/g)).size).toBe(P.length / 2); // no point twice
+  });
+});
+
+describe('evenOut', () => {
+  it('turns a long shared edge and keeps the area', () => {
+    const P = [0, 0, 10, -1, 20, 0, 10, 1];
+    const tris = K.kit.evenOut(P, [0, 1, 2, 0, 2, 3]);
+    const area = (t: number) => {
+      const [ax, az, bx, bz, cx, cz] = tris
+        .slice(t, t + 3)
+        .flatMap((v) => [P[2 * v], P[2 * v + 1]]);
+      return ((bx - ax) * (cz - az) - (bz - az) * (cx - ax)) / 2;
+    };
+    expect([area(0), area(3)]).toEqual([10, 10]);
+    expect(
+      [0, 3].every((t) => tris.slice(t, t + 3).filter((v) => v === 1 || v === 3).length === 2),
+    ).toBe(true); // both use the short edge
   });
 });

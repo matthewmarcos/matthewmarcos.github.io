@@ -2,11 +2,11 @@
    Used by the Philippines. The "regions" mode needs this ground, because it lifts and tints one region at a time. */
 (function () {
 'use strict';
-const { WAVES_GLSL, RELIEF_NORMAL_GLSL, refine, readRing } = Kapuluan.kit;
+const { WAVES_GLSL, RELIEF_NORMAL_GLSL, refine, evenOut, decodeRegions } = Kapuluan.kit;
 const PALETTE = ['#c98e50', '#b8793f', '#d6a062', '#a96a3b', '#cba46b', '#b5834a', '#d09852', '#a8703f', '#d9aa72', '#bd8a55',
   '#c4753f', '#b0803f', '#dcb078', '#a77a4a', '#c98e5a', '#b9824f', '#d4a05f', '#be7f48'];
 const CREAM = '#f7ecd0';
-const MAX_EDGE = 2.5; // world units, terrain mesh resolution
+const MAX_EDGE = 2.5, SOFT_EDGE = 7; // world units, terrain mesh resolution, and that of the first view from far away
 
 Kapuluan.grounds.regions = async function ({ THREE, scene, camera, renderer, base, sky, heights }) {
 const regions = [], byId = {};
@@ -40,20 +40,21 @@ const signedArea = (p) => { let a = 0; for (let k = 0, j = p.length - 2; k < p.l
 
 /* One region: its top in small triangles, a wall along its rings down to the sea, and the line on the edge between them.
    Heights are not known yet. Here y is the height above the ground, and only the foot of a wall, below 0, is at its final place. */
-function cutLand(mesh, rings) {
+function cutLand(mesh, rings, edge) {
   const P = [], I = [], wall = [], out = [], line = [];
   for (const ring of rings) {
     const off = P.length / 2, contour = [];
     for (let k = 0; k < ring.length; k += 2) { P.push(ring[k], ring[k + 1]); contour.push(new THREE.Vector2(ring[k], ring[k + 1])); }
     for (const f of THREE.ShapeUtils.triangulateShape(contour, [])) I.push(off + f[0], off + f[1], off + f[2]);
   }
-  const idx = refine(P, I, MAX_EDGE, 9), top = idx.length, n = P.length / 2;
+  const idx = refine(P, I, edge, 9), top = idx.length, n = P.length / 2;
+  if (edge === MAX_EDGE) evenOut(P, idx);
   for (let t = 0; t < top; t += 3) { const b = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = b; } // make it face up
   for (const ring of rings) {
     const side = -Math.sign(signedArea(ring)); // the walls face into the region, so from outside there is no cliff on the coast
     for (let k = 0, j = ring.length - 2; k < ring.length; j = k, k += 2) {
       const x = ring[j], z = ring[j + 1], dx = ring[k] - x, dz = ring[k + 1] - z, len = Math.hypot(dx, dz);
-      const m = 2 ** Math.max(0, Math.ceil(Math.log2(len / MAX_EDGE))); // halve long edges exactly like refine does, so that all three meet
+      const m = 2 ** Math.max(0, Math.ceil(Math.log2(len / edge))); // halve long edges exactly like refine does, so that all three meet
       for (let s = 0; s <= m; s++) {
         const lx = x + dx * s / m, lz = z + dz * s / m, v = n + wall.length / 3;
         line.push(lx, 0.25, lz); if (s && s < m) line.push(lx, 0.25, lz);
@@ -97,15 +98,17 @@ function landUniforms(base) {
   return { uBase: { value: base }, uLow: mix('#a0a456', 0.5), uMid: mix('#4d6a32', 0.7), uHi: mix('#7b6a4c', 0.7), uPeak: mix('#d8ccb0', 1), uRock: mix('#8a7a62', 1) };
 }
 
-await Kapuluan.loadScript(base.regions.file);
-window[base.regions.name].forEach((r, i) => {
-  const rings = r.polys.map(readRing), areas = rings.map((p) => Math.abs(signedArea(p))), total = areas.reduce((s, a) => s + a, 0);
+await Kapuluan.loadScript((base.soft || base.regions).file);
+decodeRegions(base.soft ? window[base.soft.name].regions : window[base.regions.name]).forEach((r, i) => {
+  const { rings } = r, areas = rings.map((p) => Math.abs(signedArea(p))), total = areas.reduce((s, a) => s + a, 0);
   let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
   rings.filter((p, k) => areas[k] > total * 0.03).forEach((p) => {
     for (let k = 0; k < p.length; k += 2) { minX = Math.min(minX, p[k]); maxX = Math.max(maxX, p[k]); minZ = Math.min(minZ, p[k + 1]); maxZ = Math.max(maxZ, p[k + 1]); }
   });
   const base0 = new THREE.Color(PALETTE[i % PALETTE.length]);
-  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.0, emissive: 0x000000, polygonOffset: true, polygonOffsetFactor: -i * 0.6, polygonOffsetUnits: -i * 2 });
+  // Two regions can touch at the same depth, so each one is a little nearer than the one before. The factor stays 0: with it, a slope that is
+  // nearly edge-on comes through the ridge in front of it as a dark line.
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.0, emissive: 0x000000, polygonOffset: true, polygonOffsetUnits: -i * 2 });
   sky.patch(mat, `
     vec4 rt = relief();
     diffuseColor.rgb *= mix(uBase * 0.55, landColor(rt), vTop);
@@ -119,23 +122,41 @@ window[base.regions.name].forEach((r, i) => {
   const lmat = new THREE.LineBasicMaterial({ color: CREAM, transparent: true });
   mesh.add(new THREE.LineSegments(new THREE.BufferGeometry(), lmat));
   scene.add(mesh);
-  const obj = { ...r, rings, i, mesh, mat, lmat, base: base0, hover: 0, sel: 0, area: total,
+  const obj = { ...r, i, mesh, mat, lmat, base: base0, hover: 0, sel: 0, area: total,
     frame: { cx: (minX + maxX) / 2, cz: (minZ + maxZ) / 2, w: maxX - minX, h: maxZ - minZ } };
   regions.push(obj); byId[r.id] = obj;
 });
 renderer.compile(scene, camera); // the graphics driver makes the shaders while the work below goes on
-const tops = regions.map((r) => cutLand(r.mesh, r.rings));
+const tops = regions.map((r) => cutLand(r.mesh, r.rings, base.soft ? SOFT_EDGE : MAX_EDGE));
 
-const { T, terrain, surfaceY, relief } = await heights;
-const depths = new THREE.DataTexture(terrain.plane, T.w / 2, T.h / 2, THREE.RedFormat);
-depths.minFilter = depths.magFilter = THREE.LinearFilter; depths.needsUpdate = true;
-sky.U.uBathy.value = depths; sky.U.uRelief.value = relief(); sky.U.uMaxLand.value = T.maxLand;
+const W = await heights, { T, surfaceY, relief } = W;
+function paint() {
+  const depths = new THREE.DataTexture(W.terrain.plane, W.T.w / 2, W.T.h / 2, THREE.RedFormat), old = [sky.U.uBathy.value, sky.U.uRelief.value];
+  depths.minFilter = depths.magFilter = THREE.LinearFilter; depths.needsUpdate = true;
+  sky.U.uBathy.value = depths; sky.U.uRelief.value = relief();
+  if (old[0]) { old[0].dispose(); old[1].release(); }
+}
+paint(); sky.U.uMaxLand.value = T.maxLand;
 sky.U.uGrid.value = new THREE.Vector4(T.x0, T.z0, T.w * T.cell, T.h * T.cell);
 regions.forEach((r, i) => { r.labelY = surfaceY(r.label[0], r.label[1]); raiseLand(r.mesh, tops[i], surfaceY); });
 
 let lifted = NaN;
 return {
   regions, byId,
+  /* The sharp heights are in place. Cut the land again along the sharp coasts, one region at a time, so that the map does not stop. */
+  async sharpen(idle) {
+    paint();
+    const sharp = decodeRegions(window[base.regions.name]);
+    for (const r of regions) {
+      await idle();
+      const { rings } = sharp.find((s) => s.id === r.id);
+      r.mesh.geometry.dispose(); r.mesh.children[0].geometry.dispose();
+      raiseLand(r.mesh, cutLand(r.mesh, rings, MAX_EDGE), surfaceY);
+      r.mesh.geometry.computeBoundingSphere(); r.mesh.children[0].geometry.computeBoundingSphere();
+      r.rings = rings; r.labelY = surfaceY(...r.label);
+    }
+    sky.still();
+  },
   /* The shadows are half of the work of a picture, so draw them again only while a region moves up or down. */
   update() {
     let now = 0;

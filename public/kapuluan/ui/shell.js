@@ -41,7 +41,7 @@ again.onclick = () => { hideNote(); Kapuluan.open(wanted).catch(() => {}); };
 
 /* ---- switcher ---- */
 const switcher = $('#k-switch'), pickerEl = $('#k-picker'), picker = ui.picker(pickerEl);
-switcher.onclick = () => { picker.open(); switcher.setAttribute('aria-expanded', 'true'); };
+switcher.onclick = () => { Kapuluan.warm(); picker.open(); switcher.setAttribute('aria-expanded', 'true'); };
 pickerEl.addEventListener('close', () => { switcher.setAttribute('aria-expanded', 'false'); switcher.focus({ preventScroll: true }); });
 on('change', ({ base, overlay }) => {
   const o = overlayOf(overlay), b = baseOf(base), alias = ui.overlayAlias(o);

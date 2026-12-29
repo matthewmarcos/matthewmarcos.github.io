@@ -11,7 +11,8 @@
      Kapuluan.view                          zoomBy(factor), resetView(), resetNorth(), heading, pitch, atMin, atMax
      Kapuluan.setPadding({ top, right, bottom, left })   px that the interface covers while the panel is open
      Kapuluan.setSky({ hour, weather })     time of day and weather
-   Events on document: kapuluan:loading, kapuluan:change, kapuluan:ready (first picture), kapuluan:error, kapuluan:select, kapuluan:camera */
+     Kapuluan.warm()                        gets the first data of every map, before the person chooses one
+   Events on document: kapuluan:loading, kapuluan:change, kapuluan:ready (first picture), kapuluan:sharp (all detail is in place), kapuluan:error, kapuluan:select, kapuluan:camera */
 (function () {
 'use strict';
 const { clamp, plane, decodeTerrain, heightReader } = Kapuluan.kit;
@@ -27,20 +28,27 @@ Kapuluan.state = { base: null, overlay: null };
 Kapuluan.mode = null;
 
 /* the files that a base map needs before it can open, and those of an overlay */
-const baseFiles = (base) => [base.terrain, base.regions, ...(base.pictures || [])].filter((f) => f && f.file && !f.late).map((f) => f.file);
+const baseFiles = (base) => (base.soft ? [base.soft] : [base.terrain, base.regions, ...(base.pictures || [])]).filter((f) => f && f.file && !f.late).map((f) => f.file);
+const saving = () => Boolean(navigator.connection && navigator.connection.saveData);
+/* The person opened the list of maps: get what the other maps need first. */
+Kapuluan.warm = () => { if (!saving()) for (const b of Kapuluan.bases) if (b.soft) Kapuluan.loadScript(b.soft.file).catch(() => {}); };
+/* A browser that has time left does this next. Safari has no requestIdleCallback. */
+const idle = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 250 }) : setTimeout(done, 50)));
 /* Every topic file sets the same TOPIC and TOPIC_DATA globals. A file runs and its load event fires in one step, so read them right after it. */
 const loadOverlay = async (cfg) => (cfg.data ? Kapuluan.loadScript(cfg.data).then(() => cfg.loaded = cfg.loaded || { topic: window.TOPIC, items: window.TOPIC_DATA }) : {});
 
+/* The "regions" mode draws nothing from its data, only pages of text. So the map can open first. */
+const textOnly = (cfg) => cfg.mode === 'regions';
+
 Kapuluan.start = async function start() {
-const photos = Kapuluan.loadScript('engine/data/photos.js');
-photos.catch(() => {}); // reported below
 const three = Kapuluan.loadScript('engine/vendor/three.js');
 // ask for what the address names now, so that it comes at the same time as the code
 const first = Kapuluan.parseHash(location.hash);
 for (const f of baseFiles(Kapuluan.bases.find((b) => b.slug === first.base))) Kapuluan.loadScript(f).catch(() => {}); // createWorld reports it
-loadOverlay(Kapuluan.overlays.find((o) => o.slug === first.overlay)).catch(() => {}); // createOverlay reports it
+const firstOverlay = Kapuluan.overlays.find((o) => o.slug === first.overlay);
+if (!textOnly(firstOverlay)) loadOverlay(firstOverlay).catch(() => {}); // createOverlay reports it
 three.catch(() => {}); // reported below
-try { await three; await photos; } catch (e) { emit('error', { message: e.message }); throw e; }
+try { await three; } catch (e) { emit('error', { message: e.message }); throw e; }
 const THREE = window.THREE;
 
 /* ---------------- renderer ---------------- */
@@ -53,9 +61,12 @@ renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 const camera = new THREE.PerspectiveCamera(40, 1, 5, 14000);
-const ui = Kapuluan.createPanel();
+const photos = window.PH_PHOTOS = {}, ui = Kapuluan.createPanel(); // the list of photos comes after the first picture of the map
 const tip = $('#tip');
 
+let showFirst;
+const shown = new Promise((done) => (showFirst = done));
+shown.then(() => Kapuluan.loadScript('engine/data/photos.js')).then(() => { Object.assign(photos, window.PH_PHOTOS); window.PH_PHOTOS = photos; }).catch(() => {});
 let world = null, active = null, mode = null;   // the open base map, the open overlay and its mode
 let time = 0, needPick = false;
 
@@ -156,6 +167,7 @@ function reliefMap(T, elev, rise, alpha) {
   quad.frustumCulled = false;
   const make = () => { renderer.setRenderTarget(target); renderer.render(quad, camera); renderer.setRenderTarget(null); uniforms.uHeights.value.dispose(); if (alpha) uniforms.uAlpha.value.dispose(); }; // 8 MB that nothing else reads
   make(); redraw.add(make);
+  target.texture.release = () => { redraw.delete(make); target.dispose(); };
   return target.texture;
 }
 
@@ -176,25 +188,46 @@ async function createWorld(base) {
     overlays: {},
   };
   /* The heights come last, so a ground does all other work before it waits for them: const { T, terrain, surfaceY, relief } = await W.heights */
-  W.heights = Kapuluan.loadScript(base.terrain.file).then(async () => {
-    const T = window[base.terrain.name], terrain = await decodeTerrain(T), heightAt = heightReader(T, terrain.elev);
-    return Object.assign(W, { T, terrain, surfaceY: (x, z) => 1.0 + W.rise * heightAt(x, z) / 1000, relief: (alpha) => reliefMap(T, terrain.elev, W.rise, alpha) });
+  const early = base.soft || base.terrain;
+  W.heights = Kapuluan.loadScript(early.file).then(() => {
+    let heightAt;
+    W.take = (T) => { W.T = T; W.terrain = decodeTerrain(T); heightAt = heightReader(T, W.terrain.elev); };
+    W.take(base.soft ? window[early.name].terrain : window[early.name]);
+    return Object.assign(W, { surfaceY: (x, z) => 1.0 + W.rise * heightAt(x, z) / 1000, relief: (alpha) => reliefMap(W.T, W.terrain.elev, W.rise, alpha) });
   });
   W.heights.catch(() => {}); // the ground reports it
   W.ground = await Kapuluan.grounds[base.ground](W);
+  if (base.soft) sharpen(W).catch(() => {});
   return W;
+}
+/* The map opened with soft data. Get the sharp data once the first picture shows. surfaceY() then reads the sharp heights, and the ground makes its land again. */
+async function sharpen(W) {
+  const { base } = W, sharp = [base.terrain, base.regions].filter(Boolean);
+  await shown;
+  for (let wait = 2000; ; wait *= 2) { // a phone can lose its connection. The map is complete without this, so just try again later
+    try { await Promise.all(sharp.map((f) => Kapuluan.loadScript(f.file))); break; } catch (e) { await new Promise((done) => setTimeout(done, Math.min(wait, 60000))); }
+  }
+  await idle();
+  W.take(window[base.terrain.name]);
+  await W.ground.sharpen(idle);
+  for (const o of Object.values(W.overlays)) if (o.mode.settle) o.mode.settle(); // lines and marks lie on the ground
+  for (const f of [base.soft, ...sharp]) delete window[f.name]; // the text is not needed again
+  emit('sharp', { base: base.slug });
+  if (saving()) return;
+  for (const o of Kapuluan.overlaysOn(base.slug)) { await idle(); await loadOverlay(o).catch(() => {}); } // a change of topic is then immediate
+  if (W.ground.rest) W.ground.rest();
 }
 
 /* ---------------- overlays: each one draws into its own group and label layer, so switching is show and hide ---------------- */
 async function createOverlay(W, cfg) {
-  const { topic, items } = await loadOverlay(cfg);
+  const { topic, items } = textOnly(cfg) ? {} : await loadOverlay(cfg);
   const own = { scene: new THREE.Group(), labelsEl: document.createElement('div') };
   W.scene.add(own.scene); $('#labels').append(own.labelsEl);
   // The same overlay on a smaller base map shows only what lies on that map.
   const local = { ...cfg, topic, items: items && items.filter((d) => W.contains(d.lon, d.lat)) };
   const K = {
     ...W, ...W.ground, ...own, ui, cur, goal, flyTo, frame, distToFit, onScreen, unitsPerPx, damp, DEG,
-    get time() { return time; },
+    loadText: () => shown.then(() => loadOverlay(cfg)), get time() { return time; },
     showTip(html) { canvas.style.cursor = html ? 'pointer' : 'default'; tip.innerHTML = html; tip.style.opacity = html ? 1 : 0; },
     selected(item) { emit('select', item ? { id: item.id, name: item.name } : null); },
   };
@@ -400,7 +433,7 @@ function draw(now) {
   if (world.ground.update) world.ground.update(cur);
   renderer.render(world.scene, camera);
   mode.updateLabels();
-  if (firstFrame) { firstFrame = false; mode.measureLabels(); emit('ready'); }
+  if (firstFrame) { firstFrame = false; mode.measureLabels(); emit('ready'); setTimeout(showFirst); }
 }
 requestAnimationFrame((t) => { last = t; draw(t); });
 };

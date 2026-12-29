@@ -3,9 +3,10 @@ import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig, transformWithEsbuild, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { bundleKapuluan } from './tools/kapuluan/bundle.mjs';
 
 // Vite copies public/ as it is. This makes the Kapuluan scripts and styles small in dist/; the source stays readable.
-// They are classic scripts that share globals, so each file stays a file and its top-level names stay the same.
+// They are classic scripts that share globals, so their top-level names stay the same.
 function minifyKapuluan(): Plugin {
   let out = '';
   return {
@@ -15,6 +16,7 @@ function minifyKapuluan(): Plugin {
       out = join(config.root, config.build.outDir, 'kapuluan');
     },
     async closeBundle() {
+      await bundleKapuluan(out, (text) => text);
       const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
       await Promise.all(
         files.map(async (name) => {

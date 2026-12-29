@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <!-- The browser loads only what this list names: files of this site and Wikimedia photos. src/kapuluan/security.test.ts checks it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src https://thumb.wikimedia.org https://upload.wikimedia.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://thumb.wikimedia.org https://upload.wikimedia.org; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kapuluan: 3D exploration maps of the Philippines</title>
 <link rel="preload" as="script" href="engine/vendor/three.js">
+<link rel="preload" as="script" href="engine/data/soft.js">
 <link rel="stylesheet" href="engine/engine.css">
 <link rel="stylesheet" href="ui/tokens.css">
 <link rel="stylesheet" href="ui/ui.css">
@@ -19,7 +20,14 @@
 <p id="k-map-help" class="k-sr">Arrow keys move the map. R and F zoom. The List button shows all places as a list. Press the question mark key for all controls.</p>
 <div id="labels" aria-hidden="true"></div>
 <div id="tip" aria-hidden="true"></div>
-<div id="boot" role="status"><div><p id="boot-text">Loading the map</p><button type="button" id="boot-again" class="k-action" hidden>Try again</button></div></div>
+<div id="boot" role="status">
+  <!-- A picture of the first view, so that the map shows before the 3D engine is here. Its height is the height of the page, like the view itself. It has no address here: ui/still.js picks the picture of the map in the link, so that no wrong picture is ever fetched. -->
+  <picture>
+    <source media="(max-aspect-ratio: 3/4)">
+    <img id="k-still" alt="" fetchpriority="high">
+  </picture>
+  <script src="ui/still.js"></script>
+  <div><p id="boot-text">Loading the map</p><button type="button" id="boot-again" class="k-action" hidden>Try again</button></div></div>
 
 <header id="k-top">
   <div id="k-bar">
@@ -92,6 +100,7 @@
 
 <!-- Plain classic scripts, no bundler: this page works when double-clicked (file://) and over http.
      Data files are not listed here: the engine loads the ones that the open map needs. -->
+<script src="engine/unpack.js" defer></script>
 <script src="engine/kit.js" defer></script>
 <script src="engine/registry.js" defer></script>
 <script src="engine/panel.js" defer></script>
